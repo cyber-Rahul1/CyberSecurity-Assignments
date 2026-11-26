@@ -1,0 +1,89 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Node.js dependencies and build output
+node_modules/
+.npm/
+.pnpm-store/
+.vite/
+coverage/
+
+# Downloaded datasets and data artifacts
+# Keep directory placeholders and documentation, but do not commit data files.
+ai-agent/data/raw/**
+ai-agent/data/normalized/**
+ai-agent/data/cleaned/**
+ai-agent/data/train/**
+ai-agent/data/validation/**
+ai-agent/data/evaluation/**
+!ai-agent/data/raw/.gitkeep
+!ai-agent/data/normalized/.gitkeep
+!ai-agent/data/cleaned/.gitkeep
+!ai-agent/data/train/.gitkeep
+!ai-agent/data/validation/.gitkeep
+!ai-agent/data/evaluation/.gitkeep
+
+# Model weights, adapters, checkpoints, and training outputs
+*.safetensors
+*.gguf
+*.ggml
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.model
+*.adapter
+*.lora
+checkpoints/
+adapters/
+wandb/
+mlruns/
+.tensorboard/
+
+# Common large generated files
+*.parquet
+*.arrow
+*.feather
+*.sqlite
+*.db
+
+# IDE and operating-system files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+.tmp/

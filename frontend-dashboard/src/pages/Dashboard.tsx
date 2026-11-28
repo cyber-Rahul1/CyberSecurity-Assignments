@@ -21,7 +21,7 @@ import {
 } from 'recharts';
 import { api } from '../services/api';
 import { Target as TargetType, Scan, Finding } from '../types';
-import { LoadingState, ErrorState } from '../components/CommonUI';
+import { DashboardSkeleton, ErrorState } from '../components/CommonUI';
 import { useTheme } from '../context/ThemeContext';
 
 const SEVERITY_COLORS = {
@@ -63,7 +63,7 @@ export const Dashboard: React.FC = () => {
     loadData();
   }, []);
 
-  if (loading) return <LoadingState message="Synthesizing SecOps posture and vulnerability feeds..." />;
+  if (loading) return <DashboardSkeleton />;
   if (error) return <ErrorState message={error} onRetry={loadData} />;
 
   // Aggregates

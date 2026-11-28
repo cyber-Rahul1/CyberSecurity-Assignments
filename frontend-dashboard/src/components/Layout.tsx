@@ -47,11 +47,11 @@ export const Layout: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen flex app-bg text-app-main">
-      {/* Sidebar Desktop */}
-      <aside className="hidden md:flex flex-col w-64 border-r app-border sidebar-bg shrink-0">
+    <div className="h-screen w-screen flex overflow-hidden app-bg text-app-main">
+      {/* Sidebar Desktop - Fixed viewport height, never scrolls with page content */}
+      <aside className="hidden md:flex flex-col w-64 h-full border-r app-border sidebar-bg shrink-0 z-20 select-none">
         {/* Brand */}
-        <div className="h-16 px-6 flex items-center gap-3 border-b app-border">
+        <div className="h-16 px-6 flex items-center gap-3 border-b app-border shrink-0">
           <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-500 dark:text-emerald-400">
             <ShieldAlert className="w-5 h-5" />
           </div>
@@ -63,8 +63,8 @@ export const Layout: React.FC = () => {
           </div>
         </div>
 
-        {/* Navigation */}
-        <nav className="flex-1 px-3 py-4 space-y-1">
+        {/* Navigation - Internal scroll if viewport is extremely short */}
+        <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -87,7 +87,7 @@ export const Layout: React.FC = () => {
         </nav>
 
         {/* Chaos / Test Error Bar */}
-        <div className="p-3 mx-3 mb-2 rounded-lg subtle-bg border app-border text-xs">
+        <div className="p-3 mx-3 mb-2 rounded-lg subtle-bg border app-border text-xs shrink-0">
           <div className="flex items-center justify-between text-app-muted mb-1">
             <span className="flex items-center gap-1.5 font-mono text-[11px] font-medium text-app-main">
               <AlertTriangle className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" /> Chaos Mode
@@ -106,9 +106,9 @@ export const Layout: React.FC = () => {
         </div>
 
         {/* User footer */}
-        <div className="p-3 border-t app-border flex items-center justify-between">
+        <div className="p-3 border-t app-border flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2 overflow-hidden">
-            <div className="w-8 h-8 rounded-full subtle-bg flex items-center justify-center text-xs font-semibold text-emerald-600 dark:text-emerald-400 border app-border">
+            <div className="w-8 h-8 rounded-full subtle-bg flex items-center justify-center text-xs font-semibold text-emerald-600 dark:text-emerald-400 border app-border shrink-0">
               {user?.name?.slice(0, 2).toUpperCase() || 'SA'}
             </div>
             <div className="overflow-hidden">
@@ -116,7 +116,7 @@ export const Layout: React.FC = () => {
               <p className="text-[10px] text-app-dim truncate">{user?.email || 'analyst@apex.corp'}</p>
             </div>
           </div>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 shrink-0">
             <button
               onClick={toggleTheme}
               className="p-1.5 text-app-muted hover:text-app-main rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50 cursor-pointer transition"
@@ -135,10 +135,10 @@ export const Layout: React.FC = () => {
         </div>
       </aside>
 
-      {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0">
+      {/* Main Content Area - Only this container scrolls */}
+      <div className="flex-1 flex flex-col h-full min-w-0 overflow-hidden">
         {/* Mobile Header */}
-        <header className="md:hidden h-14 border-b app-border px-4 flex items-center justify-between sidebar-bg">
+        <header className="md:hidden h-14 border-b app-border px-4 flex items-center justify-between sidebar-bg shrink-0">
           <div className="flex items-center gap-2">
             <ShieldAlert className="w-5 h-5 text-emerald-500 dark:text-emerald-400" />
             <span className="font-bold text-sm text-app-main">
@@ -157,7 +157,7 @@ export const Layout: React.FC = () => {
 
         {/* Mobile dropdown nav */}
         {mobileMenuOpen && (
-          <div className="md:hidden sidebar-bg border-b app-border px-4 py-3 space-y-1">
+          <div className="md:hidden sidebar-bg border-b app-border px-4 py-3 space-y-1 shrink-0">
             {navItems.map((item) => (
               <NavLink
                 key={item.path}
@@ -178,7 +178,7 @@ export const Layout: React.FC = () => {
           </div>
         )}
 
-        {/* Page Content */}
+        {/* Scrollable Page Content */}
         <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
           <Outlet />
         </main>

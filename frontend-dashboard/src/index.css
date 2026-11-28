@@ -4,16 +4,18 @@
   --bg-app: #f8fafc;
   --bg-sidebar: #ffffff;
   --bg-card: #ffffff;
-  --bg-subtle: #f1f5f9;
+  --bg-subtle: #f8fafc;
   --bg-input: #ffffff;
-  --border-color: #e2e8f0;
-  --border-subtle: #f1f5f9;
+  --border-color: #f1f5f9;
+  --border-subtle: #f8fafc;
   --text-main: #0f172a;
   --text-muted: #64748b;
   --text-dim: #94a3b8;
   --table-header: #f8fafc;
-  --table-hover: #f1f5f9;
-  --badge-bg: #e2e8f0;
+  --table-hover: #f8fafc;
+  --badge-bg: #f1f5f9;
+  --skeleton-base: #e2e8f0;
+  --skeleton-highlight: #f8fafc;
 }
 
 .dark {
@@ -30,6 +32,12 @@
   --table-header: #0a0f1d;
   --table-hover: rgba(30, 41, 59, 0.4);
   --badge-bg: #1e293b;
+  --skeleton-base: #1e293b;
+  --skeleton-highlight: #334155;
+}
+
+html, body, #root {
+  height: 100%;
 }
 
 body {
@@ -39,6 +47,7 @@ body {
   color: var(--text-main);
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s ease, color 0.2s ease;
+  overflow: hidden;
 }
 
 /* Theme utility helper classes */
@@ -88,6 +97,27 @@ body {
 
 .table-row-hover:hover {
   background-color: var(--table-hover);
+}
+
+/* Shimmer Skeletal Animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base) 25%,
+    var(--skeleton-highlight) 50%,
+    var(--skeleton-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite ease-in-out;
 }
 
 /* Custom scrollbars */

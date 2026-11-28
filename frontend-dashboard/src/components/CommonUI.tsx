@@ -33,10 +33,87 @@ export const StatusBadge: React.FC<{ status: FindingStatus }> = ({ status }) => 
   );
 };
 
-export const LoadingState: React.FC<{ message?: string }> = ({ message = 'Loading security data...' }) => (
-  <div className="flex flex-col items-center justify-center p-12 text-center text-app-muted">
-    <div className="w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin mb-4" />
-    <p className="text-sm tracking-wide font-medium">{message}</p>
+// Shimmering Skeletal Loaders
+export const SkeletonBox: React.FC<{ className?: string }> = ({ className = 'h-4 w-full rounded' }) => (
+  <div className={`skeleton-shimmer ${className}`} />
+);
+
+export const TableSkeleton: React.FC<{ rows?: number }> = ({ rows = 6 }) => (
+  <div className="rounded-xl card-bg border app-border shadow-sm overflow-hidden p-4 space-y-4">
+    <div className="flex items-center justify-between pb-3 border-b app-border">
+      <SkeletonBox className="h-5 w-48 rounded" />
+      <SkeletonBox className="h-5 w-24 rounded" />
+    </div>
+    <div className="space-y-3">
+      {Array.from({ length: rows }).map((_, i) => (
+        <div key={i} className="flex items-center gap-4 py-2 border-b app-border-subtle">
+          <SkeletonBox className="h-6 w-16 rounded" />
+          <div className="flex-1 space-y-1.5">
+            <SkeletonBox className="h-4 w-3/4 rounded" />
+            <SkeletonBox className="h-3 w-1/2 rounded" />
+          </div>
+          <SkeletonBox className="h-4 w-28 rounded hidden sm:block" />
+          <SkeletonBox className="h-4 w-12 rounded" />
+          <SkeletonBox className="h-6 w-20 rounded" />
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
+export const DashboardSkeleton: React.FC = () => (
+  <div className="space-y-6">
+    {/* Header */}
+    <div className="flex justify-between items-center">
+      <div className="space-y-2">
+        <SkeletonBox className="h-8 w-64 rounded-lg" />
+        <SkeletonBox className="h-4 w-96 rounded" />
+      </div>
+      <div className="flex gap-2">
+        <SkeletonBox className="h-9 w-28 rounded-lg" />
+        <SkeletonBox className="h-9 w-28 rounded-lg" />
+      </div>
+    </div>
+
+    {/* 4 Cards */}
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {Array.from({ length: 4 }).map((_, i) => (
+        <div key={i} className="p-4 rounded-xl card-bg border app-border shadow-sm flex items-center gap-4">
+          <SkeletonBox className="w-11 h-11 rounded-lg shrink-0" />
+          <div className="flex-1 space-y-2">
+            <SkeletonBox className="h-3 w-20 rounded" />
+            <SkeletonBox className="h-6 w-14 rounded" />
+          </div>
+        </div>
+      ))}
+    </div>
+
+    {/* 2 Chart Boxes */}
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="p-5 rounded-xl card-bg border app-border shadow-sm space-y-4">
+        <SkeletonBox className="h-5 w-48 rounded" />
+        <SkeletonBox className="h-56 w-full rounded-xl" />
+      </div>
+      <div className="p-5 rounded-xl card-bg border app-border shadow-sm space-y-4">
+        <SkeletonBox className="h-5 w-48 rounded" />
+        <SkeletonBox className="h-56 w-full rounded-xl" />
+      </div>
+    </div>
+
+    {/* Table */}
+    <TableSkeleton rows={4} />
+  </div>
+);
+
+export const LoadingState: React.FC<{ message?: string }> = ({ message }) => (
+  <div className="space-y-4 py-2">
+    {message && (
+      <div className="flex items-center gap-2 text-xs font-mono text-app-muted">
+        <div className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+        <span>{message}</span>
+      </div>
+    )}
+    <TableSkeleton rows={5} />
   </div>
 );
 

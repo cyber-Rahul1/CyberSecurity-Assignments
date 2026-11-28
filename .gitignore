@@ -5,6 +5,7 @@
 *.pem
 *.key
 secrets/
+*ground_truth*.json
 
 # Python virtual environments
 .venv/

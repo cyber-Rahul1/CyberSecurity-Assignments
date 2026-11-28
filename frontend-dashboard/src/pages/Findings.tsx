@@ -131,42 +131,42 @@ export const Findings: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-            <Bug className="w-6 h-6 text-emerald-400" /> Vulnerability Findings
+          <h1 className="text-2xl font-bold tracking-tight text-app-main flex items-center gap-2">
+            <Bug className="w-6 h-6 text-emerald-500 dark:text-emerald-400" /> Vulnerability Findings
           </h1>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-app-muted mt-0.5">
             Exploits, software weaknesses, and security misconfigurations identified across authorized perimeter
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300">
+          <span className="px-3 py-1.5 rounded-lg subtle-bg border app-border text-xs font-mono text-app-muted font-medium">
             {filteredFindings.length} of {findings.length} findings
           </span>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="p-4 rounded-xl bg-[#0d1424] border border-slate-800 space-y-3">
+      <div className="p-4 rounded-xl card-bg border app-border shadow-sm space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {/* Search */}
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-500 absolute left-3 top-2.5" />
+            <Search className="w-4 h-4 text-app-dim absolute left-3 top-2.5" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => handleFilterChange(setSearchQuery, e.target.value)}
               placeholder="Search title, CWE, path, target..."
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+              className="w-full input-bg border app-border rounded-lg pl-9 pr-3 py-1.5 text-xs text-app-main placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500"
             />
           </div>
 
           {/* Severity filter */}
           <div className="flex items-center gap-2">
-            <span className="text-[11px] text-slate-400 font-mono">Severity:</span>
+            <span className="text-[11px] text-app-muted font-mono">Severity:</span>
             <select
               value={severityFilter}
               onChange={(e) => handleFilterChange(setSeverityFilter, e.target.value)}
-              className="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
+              className="flex-1 input-bg border app-border rounded-lg px-2 py-1.5 text-xs text-app-main focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500"
             >
               <option value="ALL">All Severities</option>
               <option value="CRITICAL">Critical</option>
@@ -179,11 +179,11 @@ export const Findings: React.FC = () => {
 
           {/* Status filter */}
           <div className="flex items-center gap-2">
-            <span className="text-[11px] text-slate-400 font-mono">Status:</span>
+            <span className="text-[11px] text-app-muted font-mono">Status:</span>
             <select
               value={statusFilter}
               onChange={(e) => handleFilterChange(setStatusFilter, e.target.value)}
-              className="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
+              className="flex-1 input-bg border app-border rounded-lg px-2 py-1.5 text-xs text-app-main focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500"
             >
               <option value="ALL">All Statuses</option>
               <option value="OPEN">Open</option>
@@ -196,11 +196,11 @@ export const Findings: React.FC = () => {
 
           {/* Category filter */}
           <div className="flex items-center gap-2">
-            <span className="text-[11px] text-slate-400 font-mono">Category:</span>
+            <span className="text-[11px] text-app-muted font-mono">Category:</span>
             <select
               value={categoryFilter}
               onChange={(e) => handleFilterChange(setCategoryFilter, e.target.value)}
-              className="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
+              className="flex-1 input-bg border app-border rounded-lg px-2 py-1.5 text-xs text-app-main focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500"
             >
               <option value="ALL">All Categories</option>
               <option value="INJECTION">Injection</option>
@@ -230,20 +230,20 @@ export const Findings: React.FC = () => {
                 setCategoryFilter('ALL');
                 setCurrentPage(1);
               }}
-              className="px-3 py-1.5 bg-slate-800 text-slate-200 text-xs rounded-lg border border-slate-700 hover:bg-slate-700 cursor-pointer"
+              className="px-3 py-1.5 card-bg text-app-main text-xs rounded-lg border app-border hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
             >
               Reset All Filters
             </button>
           }
         />
       ) : (
-        <div className="rounded-xl bg-[#0d1424] border border-slate-800 overflow-hidden">
+        <div className="rounded-xl card-bg border app-border shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-slate-300">
-              <thead className="bg-slate-900/60 border-b border-slate-800 text-slate-400 font-mono uppercase text-[10px]">
+            <table className="w-full text-left text-xs text-app-muted">
+              <thead className="table-header-bg border-b app-border text-app-dim font-mono uppercase text-[10px]">
                 <tr>
                   <th
-                    className="py-3 px-4 cursor-pointer hover:text-white transition select-none"
+                    className="py-3 px-4 cursor-pointer hover:text-app-main transition select-none"
                     onClick={() => toggleSort('severity')}
                   >
                     <span className="flex items-center gap-1">
@@ -251,7 +251,7 @@ export const Findings: React.FC = () => {
                     </span>
                   </th>
                   <th
-                    className="py-3 px-4 cursor-pointer hover:text-white transition select-none"
+                    className="py-3 px-4 cursor-pointer hover:text-app-main transition select-none"
                     onClick={() => toggleSort('title')}
                   >
                     <span className="flex items-center gap-1">
@@ -259,7 +259,7 @@ export const Findings: React.FC = () => {
                     </span>
                   </th>
                   <th
-                    className="py-3 px-4 cursor-pointer hover:text-white transition select-none"
+                    className="py-3 px-4 cursor-pointer hover:text-app-main transition select-none"
                     onClick={() => toggleSort('targetName')}
                   >
                     <span className="flex items-center gap-1">
@@ -267,7 +267,7 @@ export const Findings: React.FC = () => {
                     </span>
                   </th>
                   <th
-                    className="py-3 px-4 cursor-pointer hover:text-white transition select-none"
+                    className="py-3 px-4 cursor-pointer hover:text-app-main transition select-none"
                     onClick={() => toggleSort('cvss')}
                   >
                     <span className="flex items-center gap-1">
@@ -275,7 +275,7 @@ export const Findings: React.FC = () => {
                     </span>
                   </th>
                   <th
-                    className="py-3 px-4 cursor-pointer hover:text-white transition select-none"
+                    className="py-3 px-4 cursor-pointer hover:text-app-main transition select-none"
                     onClick={() => toggleSort('status')}
                   >
                     <span className="flex items-center gap-1">
@@ -283,7 +283,7 @@ export const Findings: React.FC = () => {
                     </span>
                   </th>
                   <th
-                    className="py-3 px-4 cursor-pointer hover:text-white transition select-none"
+                    className="py-3 px-4 cursor-pointer hover:text-app-main transition select-none"
                     onClick={() => toggleSort('discoveredAt')}
                   >
                     <span className="flex items-center gap-1">
@@ -293,39 +293,39 @@ export const Findings: React.FC = () => {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60 font-sans">
+              <tbody className="divide-y app-border-subtle font-sans">
                 {paginatedFindings.map((finding) => (
-                  <tr key={finding.id} className="hover:bg-slate-800/25 transition">
+                  <tr key={finding.id} className="table-row-hover transition">
                     <td className="py-3 px-4">
                       <SeverityBadge severity={finding.severity} />
                     </td>
                     <td className="py-3 px-4 max-w-md">
                       <Link
                         to={`/findings/${finding.id}`}
-                        className="font-medium text-white hover:text-emerald-400 transition block truncate"
+                        className="font-medium text-app-main hover:text-emerald-500 dark:hover:text-emerald-400 transition block truncate"
                       >
                         {finding.title}
                       </Link>
-                      <div className="flex items-center gap-2 mt-1 text-[11px] text-slate-400 font-mono">
-                        <span className="px-1.5 py-0.2 bg-slate-800 rounded text-slate-300 font-bold">{finding.method}</span>
-                        <span className="text-slate-500 truncate">{finding.path}</span>
-                        <span className="text-slate-600">•</span>
-                        <span className="text-slate-400">{finding.cwe}</span>
+                      <div className="flex items-center gap-2 mt-1 text-[11px] text-app-dim font-mono">
+                        <span className="px-1.5 py-0.2 subtle-bg rounded text-app-main font-bold border app-border">{finding.method}</span>
+                        <span className="text-app-muted truncate">{finding.path}</span>
+                        <span className="text-app-dim">•</span>
+                        <span className="text-app-muted">{finding.cwe}</span>
                       </div>
                     </td>
                     <td className="py-3 px-4">
-                      <span className="font-medium text-slate-200 block truncate">{finding.targetName}</span>
+                      <span className="font-medium text-app-main block truncate">{finding.targetName}</span>
                     </td>
                     <td className="py-3 px-4">
                       <span
                         className={`font-mono font-bold text-xs ${
                           finding.cvss >= 9.0
-                            ? 'text-red-400'
+                            ? 'text-red-600 dark:text-red-400'
                             : finding.cvss >= 7.0
-                            ? 'text-orange-400'
+                            ? 'text-orange-600 dark:text-orange-400'
                             : finding.cvss >= 4.0
-                            ? 'text-amber-400'
-                            : 'text-blue-400'
+                            ? 'text-amber-600 dark:text-amber-400'
+                            : 'text-blue-600 dark:text-blue-400'
                         }`}
                       >
                         {finding.cvss.toFixed(1)}
@@ -334,7 +334,7 @@ export const Findings: React.FC = () => {
                     <td className="py-3 px-4">
                       <StatusBadge status={finding.status} />
                     </td>
-                    <td className="py-3 px-4 font-mono text-[11px] text-slate-400">
+                    <td className="py-3 px-4 font-mono text-[11px] text-app-dim">
                       {new Date(finding.discoveredAt).toLocaleDateString([], {
                         month: 'short',
                         day: 'numeric',
@@ -343,7 +343,7 @@ export const Findings: React.FC = () => {
                     <td className="py-3 px-4 text-right">
                       <Link
                         to={`/findings/${finding.id}`}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded subtle-bg hover:bg-slate-200 dark:hover:bg-slate-700 text-app-main text-xs font-medium border app-border transition"
                       >
                         Triage <ExternalLink className="w-3 h-3" />
                       </Link>
@@ -355,29 +355,29 @@ export const Findings: React.FC = () => {
           </div>
 
           {/* Pagination Footer */}
-          <div className="px-4 py-3 bg-slate-900/40 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+          <div className="px-4 py-3 table-header-bg border-t app-border flex items-center justify-between text-xs text-app-muted">
             <div>
-              Showing <span className="text-white font-medium">{(currentPage - 1) * pageSize + 1}</span> to{' '}
-              <span className="text-white font-medium">
+              Showing <span className="text-app-main font-semibold">{(currentPage - 1) * pageSize + 1}</span> to{' '}
+              <span className="text-app-main font-semibold">
                 {Math.min(currentPage * pageSize, filteredFindings.length)}
               </span>{' '}
-              of <span className="text-white font-medium">{filteredFindings.length}</span> results
+              of <span className="text-app-main font-semibold">{filteredFindings.length}</span> results
             </div>
             <div className="flex items-center gap-1.5">
               <button
                 disabled={currentPage <= 1}
                 onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
-                className="p-1 rounded bg-slate-800 border border-slate-700 text-slate-300 disabled:opacity-40 hover:bg-slate-700 transition cursor-pointer"
+                className="p-1 rounded subtle-bg border app-border text-app-main disabled:opacity-40 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <span className="px-2 font-mono text-xs text-slate-300">
+              <span className="px-2 font-mono text-xs text-app-main">
                 Page {currentPage} of {totalPages}
               </span>
               <button
                 disabled={currentPage >= totalPages}
                 onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
-                className="p-1 rounded bg-slate-800 border border-slate-700 text-slate-300 disabled:opacity-40 hover:bg-slate-700 transition cursor-pointer"
+                className="p-1 rounded subtle-bg border app-border text-app-main disabled:opacity-40 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>

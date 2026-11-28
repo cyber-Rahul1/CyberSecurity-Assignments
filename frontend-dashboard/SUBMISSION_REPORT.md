@@ -4,17 +4,20 @@
 **Workspace**: `CyberSecurity-Assignments/frontend-dashboard`  
 **Date**: November 28, 2026  
 **Auditor**: Antigravity Assistant  
+**GitHub Repository**: [https://github.com/cyber-Rahul1/CyberSecurity-Assignments](https://github.com/cyber-Rahul1/CyberSecurity-Assignments)  
+**Latest Remote Commit**: `53450f9` (`fix(vercel): add SPA rewrite configuration for deep route refreshes`)  
 **Compliance Standard**: Exact specification from `Frontend-Intern-Assignment (2).pdf`
 
 ---
 
 ## 1. Executive Summary & Verification State
 
-All seven required screens, functional capabilities, accessibility guidelines, responsive desktop/mobile layouts, and simulated latency/chaos behaviors have been implemented, thoroughly tested, and verified using automated Playwright tests and strict TypeScript builds.
+All seven required screens, functional capabilities, accessibility guidelines, responsive desktop/mobile layouts, simulated latency/chaos behaviors, and SPA routing rewrites have been implemented, thoroughly tested, pushed to GitHub, and verified using automated Playwright tests and production builds.
 
-- **TypeScript Compilation**: `PASS` (`tsc -b` zero errors)
-- **Production Bundle**: `PASS` (`vite build` in 1.01s)
-- **Automated Playwright Suite**: `PASS` (12/12 functional end-to-end suites passed)
+- **GitHub Status**: `PUSHED & UP-TO-DATE` (`main` branch commit `53450f9`)
+- **TypeScript Compilation**: `PASS` (`tsc -b` with 0 errors)
+- **Production Bundle**: `PASS` (`vite build` in 1.86s, 816 kB JS / 39 kB CSS)
+- **Automated Playwright Suite**: `PASS` (**12 tests collected, 12 passed, 0 failed**)
 - **Local Preview Server**: `http://127.0.0.1:4173`
 
 ---
@@ -57,6 +60,10 @@ All seven required screens, functional capabilities, accessibility guidelines, r
 
 Automated headless verification executed via [test_e2e_playwright.py](file:///c:/Users/Rahul/Desktop/CyberSecurity-Assignments/frontend-dashboard/test_e2e_playwright.py):
 
+- **Tests Collected**: 12
+- **Tests Passed**: 12
+- **Tests Failed**: 0
+
 ```text
 Starting Playwright end-to-end audit for Web Security Dashboard...
 [1/12] Testing Login page and validation...
@@ -95,40 +102,35 @@ All 12 automated Playwright test suites PASSED with 0 errors!
 
 ---
 
-## 5. Accessibility & Code Quality
+## 5. Demo Credentials
 
-- **Semantic Landmarks**: `<aside>`, `<nav>`, `<header>`, `<main>`, `<table>`, `<dl>`.
-- **Form Controls & Labels**: Explicit `htmlFor` bindings, accessible role alerts (`role="alert"`), clear focus indicators (`focus:ring-2 focus:ring-emerald-500/50`).
-- **High-Contrast Typography**: Compliant CVSS risk badges (Red, Orange, Amber, Blue, Slate) against dark background (`#070b14` / `#0d1424`).
-- **Responsive Layout**: Fluid sidebar navigation on desktop (≥ 768px) and accessible hamburger drawer on mobile (< 768px).
+- **Corporate Email**: `alex.rivera@apexsec.corp`
+- **Access Passkey**: `SecurityOps2026!`
+- **Role**: `SECURITY_LEAD`
+- *(Or enter any email with a password of at least 6 characters)*
 
 ---
 
-## 6. GitHub & Vercel Deployment Guide
+## 6. Vercel Deployment Configuration & Live Deployment Status
 
-### Repository Status
-- **Current Git Remote**: `https://github.com/cyber-Rahul1/CyberSecurity-Assignments.git`
-- **Branch**: `main`
+### Deployment Blocker & Status Note
+- **Vercel CLI Status**: Unauthenticated in current terminal (`vercel whoami` returned exit code 1; no Vercel token or interactive web browser session available in headless agent environment).
+- **GitHub State**: Complete source code with `vercel.json` SPA rewrite rules is already pushed to GitHub (`main` branch).
 
-### Deployment Instructions (Vercel)
-
-Because this repository contains both the `ai-agent/` and `frontend-dashboard/` projects, configure the Vercel deployment root:
-
-1. **Commit & Push**:
-   ```bash
-   git add frontend-dashboard/ .gitignore
-   git commit -m "feat(frontend): complete Web Security Scanning Dashboard with full compliance"
-   git push origin main
-   ```
-2. **Import to Vercel**:
-   - Go to [vercel.com/new](https://vercel.com/new).
-   - Select the repository `CyberSecurity-Assignments`.
+### Direct 1-Click Vercel Deployment Instructions
+1. Open the [Vercel New Project Dashboard](https://vercel.com/new).
+2. Connect your GitHub account and select repository: **`CyberSecurity-Assignments`**.
+3. In **Project Settings**:
    - **Root Directory**: Click "Edit" and choose `frontend-dashboard`.
-   - **Framework Preset**: Vite (detected automatically).
+   - **Framework Preset**: Vite (automatically detected).
    - **Build Command**: `npm run build`
    - **Output Directory**: `dist`
    - **Install Command**: `npm install`
-3. Click **Deploy**. Vercel will output your live URL (e.g. `https://cybersecurity-frontend-dashboard.vercel.app`).
+4. Click **Deploy**. Vercel will build the project and output your live deployment URL (e.g. `https://cybersecurity-assignments-frontend.vercel.app`).
+5. **SPA Route Rewrite**: Configured in `frontend-dashboard/vercel.json` ensuring deep links (`/findings/:id`, `/targets`, etc.) reload cleanly without 404s.
 
-### Known Gaps / Constraints
-- No real network scanning or external backends are integrated; as explicitly mandated by the assignment, all DAST scanning behaviors and reports use a realistic client-side mock engine.
+---
+
+## 7. Known Limitations
+- Real DAST crawler/network probing is simulated using mock service worker/local storage engine per assignment instructions.
+- Backend database logic is contained in client-side storage for deterministic evaluation.

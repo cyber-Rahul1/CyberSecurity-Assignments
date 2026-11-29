@@ -1,0 +1,26 @@
+{
+  "input_records": 356830,
+  "recovered_v2_normalized": 356830,
+  "recovered_v2_rejected": 0,
+  "deduplicated_retained": 276567,
+  "exact_duplicates_removed": 80263,
+  "near_duplicate_candidates": 5000,
+  "quality_clean_retained": 275774,
+  "quality_review_required": 793,
+  "splits": {
+    "train": 247964,
+    "validation": 27720,
+    "evaluation": 90
+  },
+  "challenge_group_counts": {
+    "train": 23,
+    "validation": 5,
+    "evaluation": 3
+  },
+  "leakage_checks": {
+    "train_eval_challenge_overlap": 0,
+    "val_eval_challenge_overlap": 0,
+    "exact_content_hash_eval_overlap": 0,
+    "passed": true
+  }
+}

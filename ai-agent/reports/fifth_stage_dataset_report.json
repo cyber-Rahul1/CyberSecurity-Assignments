@@ -1,0 +1,35 @@
+{
+  "seed": 42,
+  "seq_limit": 8192,
+  "total_records": 8254,
+  "quarantined_non_tool": 225,
+  "replacements_added": 225,
+  "by_category": {
+    "exploit_agentic": 4952,
+    "cybersecurity_knowledge": 1651,
+    "tool_call_replay": 1651
+  },
+  "by_category_pct": {
+    "exploit_agentic": 60.0,
+    "cybersecurity_knowledge": 20.0,
+    "tool_call_replay": 20.0
+  },
+  "tokens_retained": {
+    "exploit_agentic": 32257890,
+    "cybersecurity_knowledge": 210272,
+    "tool_call_replay": 5485134
+  },
+  "tokens_discarded": {
+    "exploit_agentic": 1468430,
+    "tool_call_replay": 128765
+  },
+  "records_exceeding_seq_limit": {
+    "exploit_agentic": 1026,
+    "tool_call_replay": 49
+  },
+  "leakage_checks": {
+    "train_v2_vs_val_hash_overlap": 0,
+    "train_v2_vs_eval_hash_overlap": 0
+  },
+  "output_file": "C:\\Users\\Rahul\\Desktop\\CyberSecurity-Assignments\\ai-agent\\data\\train_balanced_v2\\train.jsonl"
+}

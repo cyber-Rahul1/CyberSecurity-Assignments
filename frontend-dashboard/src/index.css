@@ -38,6 +38,7 @@
 
 html, body, #root {
   height: 100%;
+  min-height: 100%;
 }
 
 body {
@@ -47,7 +48,6 @@ body {
   color: var(--text-main);
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s ease, color 0.2s ease;
-  overflow: hidden;
 }
 
 /* Theme utility helper classes */

@@ -1,0 +1,31 @@
+{
+  "total_challenges": 118,
+  "solved_count": 0,
+  "by_category": {
+    "Sensitive Data Exposure": 17,
+    "Injection": 14,
+    "Broken Access Control": 13,
+    "Improper Input Validation": 12,
+    "Broken Authentication": 10,
+    "XSS": 9,
+    "Vulnerable Components": 9,
+    "Miscellaneous": 6,
+    "Security Misconfiguration": 5,
+    "Cryptographic Issues": 5,
+    "Observability Failures": 4,
+    "Broken Anti Automation": 4,
+    "Security through Obscurity": 3,
+    "Insecure Deserialization": 3,
+    "Unvalidated Redirects": 2,
+    "XXE": 2
+  },
+  "by_difficulty": {
+    "1": 13,
+    "2": 19,
+    "3": 27,
+    "4": 26,
+    "5": 21,
+    "6": 12
+  },
+  "retrieved_at": "2026-11-27T05:08:44.661141+00:00"
+}

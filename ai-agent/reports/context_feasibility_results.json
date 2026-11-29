@@ -1,0 +1,62 @@
+[
+  {
+    "target_seq_len": 1024,
+    "example_id": "pilot_baseline (train.jsonl)",
+    "source_dataset": "balanced_pilot",
+    "actual_tokens": 1024,
+    "forward_pass": true,
+    "backward_pass": true,
+    "loss": 2.3632,
+    "finite_gradients": true,
+    "peak_vram_allocated_mb": 1473.8,
+    "peak_vram_reserved_mb": 1666.0,
+    "execution_time_seconds": 3.44,
+    "error": null,
+    "status": "PASS (Baseline)"
+  },
+  {
+    "target_seq_len": 2048,
+    "example_id": "agentic_red_team:agentic_red_team_verified.jsonl:2441#seg1",
+    "source_dataset": "agentic_red_team",
+    "actual_tokens": 1995,
+    "forward_pass": true,
+    "backward_pass": true,
+    "loss": 1.453,
+    "finite_gradients": true,
+    "peak_vram_allocated_mb": 1347.9,
+    "peak_vram_reserved_mb": 1432.0,
+    "execution_time_seconds": 80.49,
+    "error": null,
+    "status": "PASS"
+  },
+  {
+    "target_seq_len": 4096,
+    "example_id": "agentic_red_team:agentic_red_team_verified.jsonl:88#seg1",
+    "source_dataset": "agentic_red_team",
+    "actual_tokens": 4040,
+    "forward_pass": true,
+    "backward_pass": true,
+    "loss": 1.1199,
+    "finite_gradients": true,
+    "peak_vram_allocated_mb": 1533.7,
+    "peak_vram_reserved_mb": 1696.0,
+    "execution_time_seconds": 22.2,
+    "error": null,
+    "status": "PASS"
+  },
+  {
+    "target_seq_len": 8192,
+    "example_id": "agentic_red_team:agentic_red_team_verified.jsonl:76",
+    "source_dataset": "agentic_red_team",
+    "actual_tokens": 8151,
+    "forward_pass": true,
+    "backward_pass": true,
+    "loss": 0.8136,
+    "finite_gradients": true,
+    "peak_vram_allocated_mb": 1819.3,
+    "peak_vram_reserved_mb": 1888.0,
+    "execution_time_seconds": 29.87,
+    "error": null,
+    "status": "PASS"
+  }
+]

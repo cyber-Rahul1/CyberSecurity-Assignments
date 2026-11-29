@@ -1,0 +1,12 @@
+{
+  "total_inspected": 276567,
+  "clean_retained": 275774,
+  "clean_with_tool_calls": 224978,
+  "clean_knowledge_or_chat": 50796,
+  "review_required": 793,
+  "issue_reasons": {
+    "partial_recovery_parse_warning": 793
+  },
+  "clean_file": "C:\\Users\\Rahul\\Desktop\\CyberSecurity-Assignments\\ai-agent\\data\\cleaned\\clean.jsonl",
+  "review_file": "C:\\Users\\Rahul\\Desktop\\CyberSecurity-Assignments\\ai-agent\\data\\cleaned\\review_required.jsonl"
+}

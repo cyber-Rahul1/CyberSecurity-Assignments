@@ -1,0 +1,88 @@
+{
+  "mode": "full",
+  "max_records_per_dataset": null,
+  "totals": {
+    "source_files_processed": 132,
+    "inspected": 356830,
+    "normalized": 356830,
+    "rejected": 0,
+    "with_tool_calls": 302338,
+    "without_tool_calls": 54492,
+    "parsing_errors": 0,
+    "validation_errors": 0,
+    "output_size_bytes": 6234008805,
+    "duration_seconds": 129.472
+  },
+  "by_dataset": {
+    "pentestr1_chat": {
+      "source_dataset": "pentestr1_chat",
+      "source_files_processed": 1,
+      "inspected": 535,
+      "normalized": 535,
+      "rejected": 0,
+      "with_tool_calls": 0,
+      "without_tool_calls": 535,
+      "parsing_errors": 0,
+      "validation_errors": 0,
+      "output_size_bytes": 8693439,
+      "duration_seconds": 0.124,
+      "output_file": "ai-agent\\data\\normalized_v2\\pentestr1_chat.jsonl"
+    },
+    "cybersecurity_reasoning": {
+      "source_dataset": "cybersecurity_reasoning",
+      "source_files_processed": 123,
+      "inspected": 4614,
+      "normalized": 4614,
+      "rejected": 0,
+      "with_tool_calls": 0,
+      "without_tool_calls": 4614,
+      "parsing_errors": 0,
+      "validation_errors": 0,
+      "output_size_bytes": 7857541,
+      "duration_seconds": 0.223,
+      "output_file": "ai-agent\\data\\normalized_v2\\cybersecurity_reasoning.jsonl"
+    },
+    "agentic_red_team": {
+      "source_dataset": "agentic_red_team",
+      "source_files_processed": 1,
+      "inspected": 4981,
+      "normalized": 4981,
+      "rejected": 0,
+      "with_tool_calls": 0,
+      "without_tool_calls": 4981,
+      "parsing_errors": 0,
+      "validation_errors": 0,
+      "output_size_bytes": 153478375,
+      "duration_seconds": 1.901,
+      "output_file": "ai-agent\\data\\normalized_v2\\agentic_red_team.jsonl"
+    },
+    "nemotron_agentic": {
+      "source_dataset": "nemotron_agentic",
+      "source_files_processed": 2,
+      "inspected": 335122,
+      "normalized": 335122,
+      "rejected": 0,
+      "with_tool_calls": 295814,
+      "without_tool_calls": 39308,
+      "parsing_errors": 0,
+      "validation_errors": 0,
+      "output_size_bytes": 5990935650,
+      "duration_seconds": 125.686,
+      "output_file": "ai-agent\\data\\normalized_v2\\nemotron_agentic.jsonl"
+    },
+    "hermes_function_calling": {
+      "source_dataset": "hermes_function_calling",
+      "source_files_processed": 5,
+      "inspected": 11578,
+      "normalized": 11578,
+      "rejected": 0,
+      "with_tool_calls": 6524,
+      "without_tool_calls": 5054,
+      "parsing_errors": 0,
+      "validation_errors": 0,
+      "output_size_bytes": 73043800,
+      "duration_seconds": 1.538,
+      "output_file": "ai-agent\\data\\normalized_v2\\hermes_function_calling.jsonl"
+    }
+  }
+}

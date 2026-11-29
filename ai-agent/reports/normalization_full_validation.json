@@ -1,0 +1,47 @@
+[
+  {
+    "file": "ai-agent\\data\\normalized\\agentic_red_team.jsonl",
+    "total": 4981,
+    "valid": 4981,
+    "invalid": 0,
+    "with_tool_calls": 0,
+    "without_tool_calls": 4981,
+    "errors": []
+  },
+  {
+    "file": "ai-agent\\data\\normalized\\cybersecurity_reasoning.jsonl",
+    "total": 4614,
+    "valid": 4614,
+    "invalid": 0,
+    "with_tool_calls": 0,
+    "without_tool_calls": 4614,
+    "errors": []
+  },
+  {
+    "file": "ai-agent\\data\\normalized\\hermes_function_calling.jsonl",
+    "total": 9127,
+    "valid": 9127,
+    "invalid": 0,
+    "with_tool_calls": 6524,
+    "without_tool_calls": 2603,
+    "errors": []
+  },
+  {
+    "file": "ai-agent\\data\\normalized\\nemotron_agentic.jsonl",
+    "total": 62199,
+    "valid": 62199,
+    "invalid": 0,
+    "with_tool_calls": 22891,
+    "without_tool_calls": 39308,
+    "errors": []
+  },
+  {
+    "file": "ai-agent\\data\\normalized\\pentestr1_chat.jsonl",
+    "total": 535,
+    "valid": 535,
+    "invalid": 0,
+    "with_tool_calls": 0,
+    "without_tool_calls": 535,
+    "errors": []
+  }
+]

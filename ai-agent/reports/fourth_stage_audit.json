@@ -1,0 +1,235 @@
+{
+  "sequence_length_comparison": {
+    "4096": {
+      "total_tokens_retained": 24607630,
+      "by_category": {
+        "exploit_agentic": {
+          "total_records": 4952,
+          "truncated_records": 4509,
+          "truncated_pct": 91.05,
+          "fit_completely": 443,
+          "tokens_retained": 19712723,
+          "tokens_discarded": 14013597,
+          "tokens_retained_pct": 58.45,
+          "avg_retained_len": 3980.76,
+          "median_retained": 4096,
+          "p90_retained": 4096,
+          "p95_retained": 4096,
+          "final_token_share_pct": 80.11
+        },
+        "cybersecurity_knowledge": {
+          "total_records": 1651,
+          "truncated_records": 0,
+          "truncated_pct": 0.0,
+          "fit_completely": 1651,
+          "tokens_retained": 210272,
+          "tokens_discarded": 0,
+          "tokens_retained_pct": 100.0,
+          "avg_retained_len": 127.36,
+          "median_retained": 113,
+          "p90_retained": 224,
+          "p95_retained": 253,
+          "final_token_share_pct": 0.85
+        },
+        "tool_call_replay": {
+          "total_records": 1651,
+          "truncated_records": 466,
+          "truncated_pct": 28.23,
+          "fit_completely": 1185,
+          "tokens_retained": 4684635,
+          "tokens_discarded": 839181,
+          "tokens_retained_pct": 84.81,
+          "avg_retained_len": 2837.45,
+          "median_retained": 3135,
+          "p90_retained": 4096,
+          "p95_retained": 4096,
+          "final_token_share_pct": 19.04
+        }
+      }
+    },
+    "8192": {
+      "total_tokens_retained": 37863213,
+      "by_category": {
+        "exploit_agentic": {
+          "total_records": 4952,
+          "truncated_records": 1026,
+          "truncated_pct": 20.72,
+          "fit_completely": 3926,
+          "tokens_retained": 32257890,
+          "tokens_discarded": 1468430,
+          "tokens_retained_pct": 95.65,
+          "avg_retained_len": 6514.11,
+          "median_retained": 6774,
+          "p90_retained": 8192,
+          "p95_retained": 8192,
+          "final_token_share_pct": 85.2
+        },
+        "cybersecurity_knowledge": {
+          "total_records": 1651,
+          "truncated_records": 0,
+          "truncated_pct": 0.0,
+          "fit_completely": 1651,
+          "tokens_retained": 210272,
+          "tokens_discarded": 0,
+          "tokens_retained_pct": 100.0,
+          "avg_retained_len": 127.36,
+          "median_retained": 113,
+          "p90_retained": 224,
+          "p95_retained": 253,
+          "final_token_share_pct": 0.56
+        },
+        "tool_call_replay": {
+          "total_records": 1651,
+          "truncated_records": 49,
+          "truncated_pct": 2.97,
+          "fit_completely": 1602,
+          "tokens_retained": 5395051,
+          "tokens_discarded": 128765,
+          "tokens_retained_pct": 97.67,
+          "avg_retained_len": 3267.75,
+          "median_retained": 3135,
+          "p90_retained": 5771,
+          "p95_retained": 7136,
+          "final_token_share_pct": 14.25
+        }
+      }
+    },
+    "16384": {
+      "total_tokens_retained": 39402232,
+      "by_category": {
+        "exploit_agentic": {
+          "total_records": 4952,
+          "truncated_records": 9,
+          "truncated_pct": 0.18,
+          "fit_completely": 4943,
+          "tokens_retained": 33669253,
+          "tokens_discarded": 57067,
+          "tokens_retained_pct": 99.83,
+          "avg_retained_len": 6799.12,
+          "median_retained": 6774,
+          "p90_retained": 9235,
+          "p95_retained": 10150,
+          "final_token_share_pct": 85.45
+        },
+        "cybersecurity_knowledge": {
+          "total_records": 1651,
+          "truncated_records": 0,
+          "truncated_pct": 0.0,
+          "fit_completely": 1651,
+          "tokens_retained": 210272,
+          "tokens_discarded": 0,
+          "tokens_retained_pct": 100.0,
+          "avg_retained_len": 127.36,
+          "median_retained": 113,
+          "p90_retained": 224,
+          "p95_retained": 253,
+          "final_token_share_pct": 0.53
+        },
+        "tool_call_replay": {
+          "total_records": 1651,
+          "truncated_records": 2,
+          "truncated_pct": 0.12,
+          "fit_completely": 1649,
+          "tokens_retained": 5522707,
+          "tokens_discarded": 1109,
+          "tokens_retained_pct": 99.98,
+          "avg_retained_len": 3345.07,
+          "median_retained": 3135,
+          "p90_retained": 5771,
+          "p95_retained": 7136,
+          "final_token_share_pct": 14.02
+        }
+      }
+    },
+    "32768": {
+      "total_tokens_retained": 39459009,
+      "by_category": {
+        "exploit_agentic": {
+          "total_records": 4952,
+          "truncated_records": 2,
+          "truncated_pct": 0.04,
+          "fit_completely": 4950,
+          "tokens_retained": 33724921,
+          "tokens_discarded": 1399,
+          "tokens_retained_pct": 100.0,
+          "avg_retained_len": 6810.36,
+          "median_retained": 6774,
+          "p90_retained": 9235,
+          "p95_retained": 10150,
+          "final_token_share_pct": 85.47
+        },
+        "cybersecurity_knowledge": {
+          "total_records": 1651,
+          "truncated_records": 0,
+          "truncated_pct": 0.0,
+          "fit_completely": 1651,
+          "tokens_retained": 210272,
+          "tokens_discarded": 0,
+          "tokens_retained_pct": 100.0,
+          "avg_retained_len": 127.36,
+          "median_retained": 113,
+          "p90_retained": 224,
+          "p95_retained": 253,
+          "final_token_share_pct": 0.53
+        },
+        "tool_call_replay": {
+          "total_records": 1651,
+          "truncated_records": 0,
+          "truncated_pct": 0.0,
+          "fit_completely": 1651,
+          "tokens_retained": 5523816,
+          "tokens_discarded": 0,
+          "tokens_retained_pct": 100.0,
+          "avg_retained_len": 3345.74,
+          "median_retained": 3135,
+          "p90_retained": 5771,
+          "p95_retained": 7136,
+          "final_token_share_pct": 14.0
+        }
+      }
+    }
+  },
+  "long_sequences": {
+    "exploit_agentic_top50_summary": {
+      "max_tokens": 33619,
+      "min_tokens_in_top50": 12186,
+      "avg_msg_count": 3.0,
+      "datasets": {
+        "agentic_red_team": 50
+      }
+    },
+    "tool_call_replay_top25_summary": {
+      "max_tokens": 17212,
+      "min_tokens_in_top25": 9765,
+      "avg_msg_count": 16.64,
+      "datasets": {
+        "nemotron_agentic": 25
+      }
+    }
+  },
+  "tool_call_replay_audit": {
+    "total": 1651,
+    "structured_tool_calls_valid": 1426,
+    "structured_tool_calls_invalid": 0,
+    "without_structured_tool_calls_225": {
+      "ordinary_conversation_without_tool_calls": 225
+    }
+  },
+  "mixture_proposals": {
+    "A_record_balanced_60_20_20": {
+      "records": {
+        "exploit_agentic": 4952,
+        "cybersecurity_knowledge": 1651,
+        "tool_call_replay": 1651
+      },
+      "note": "No oversampling needed; cybersecurity_knowledge accounts for only ~0.53% of raw tokens (0.85% at 4096)."
+    },
+    "B_token_balanced_60_20_20": {
+      "note": "At 8192 seq_limit, exploit_agentic has ~30.6M tokens. Matching 20% knowledge tokens (~10.2M) with 1,651 knowledge records (210k tokens) would require ~48x oversampling, risking severe overfitting."
+    }
+  },
+  "recommendation": {
+    "recommended_seq_limit": 8192,
+    "rationale": "8192 retains >90% of exploit_agentic and >95% of tool_call_replay tokens while keeping truncation low; cloud GPU VRAM compatibility must be verified with an actual training memory test."
+  }
+}

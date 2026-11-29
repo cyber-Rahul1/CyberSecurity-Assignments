@@ -1,0 +1,91 @@
+{
+  "total_rejected": 275374,
+  "by_dataset": {
+    "nemotron_agentic": 272923,
+    "hermes_function_calling": 2451
+  },
+  "by_source_file": {
+    "nemotron_agentic/tool_calling.jsonl": 272923,
+    "hermes_function_calling/func-calling-singleturn.json": 793,
+    "hermes_function_calling/func-calling.json": 793,
+    "hermes_function_calling/glaive-function-calling-5k.json": 865
+  },
+  "reason_distribution": {
+    "nemotron_agentic:ValidationError:1 validation error for NormalizedMessage\ncontent\n  Input should be a valid strin": 272923,
+    "hermes_function_calling:JSONDecodeError:Expecting value: line 1 column 1 (char 0)": 1586,
+    "hermes_function_calling:ValueError:Parsed 'tools' string is neither list nor dict": 865
+  },
+  "nemotron_sampled_content_types": {
+    "str": 13450,
+    "dict": 4768,
+    "list[str]:keys=[]": 3,
+    "list[dict]:keys=['date', 'source', 'summary', 'title']": 3,
+    "list[dict]:keys=['airport_name', 'iata_code']": 2,
+    "list[dict]:keys=['name', 'symbol']": 2,
+    "bool": 2,
+    "list[dict]:keys=['average_viewers', 'game_name', 'streamer_count', 'viewer_count']": 1,
+    "list[dict]:keys=['code', 'cross_border_support', 'iso_symbol', 'last_updated', 'name', 'region']": 1,
+    "list[dict]:keys=['code', 'name', 'symbol']": 1,
+    "list[dict]:keys=['aircraft_type', 'arrival_airport', 'arrival_time', 'carrier', 'delay_minutes', 'departure_airport', 'departure_time', 'flight_number', 'gate', 'status', 'terminal']": 1,
+    "list[dict]:keys=['blockchain', 'description', 'integration_details', 'project_name', 'status']": 1,
+    "list[dict]:keys=['date', 'details', 'impact', 'title']": 1,
+    "list[dict]:keys=['active', 'career_ppg', 'current_team', 'index', 'name']": 1,
+    "list[dict]:keys=['coordinates', 'depth_range', 'difficulty', 'name', 'region']": 1,
+    "list[dict]:keys=['accessibility', 'coordinates', 'depth_range', 'difficulty', 'marine_life', 'site_name']": 1,
+    "list[dict]:keys=['coordinates', 'country', 'depth_range_meters', 'difficulty_level', 'region', 'site_name']": 1,
+    "list[dict]:keys=['compatibility', 'date_range', 'element', 'name', 'personality_traits']": 1,
+    "list[dict]:keys=['competition_index', 'competition_level', 'keyword', 'search_volume', 'top_page_bid_range']": 1,
+    "list[dict]:keys=['date', 'description', 'impact', 'title']": 1
+  },
+  "hermes_sampled_errors": [
+    {
+      "source_dataset": "hermes_function_calling",
+      "source_file": "func-calling-singleturn.json",
+      "line_number": 1101,
+      "record_id": null,
+      "error_type": "JSONDecodeError",
+      "error_message": "Expecting value: line 1 column 1 (char 0)",
+      "raw_preview": "{'id': 'a8b2710b-2d5b-4e7f-bd21-319fddb3d726', 'conversations': [{'from': 'system', 'value': 'You are an expert structured information extraction AI model. You will be provided with documents to extra"
+    },
+    {
+      "source_dataset": "hermes_function_calling",
+      "source_file": "func-calling-singleturn.json",
+      "line_number": 1102,
+      "record_id": null,
+      "error_type": "JSONDecodeError",
+      "error_message": "Expecting value: line 1 column 1 (char 0)",
+      "raw_preview": "{'id': '0a84b63a-e32d-4583-9fe7-3c45f516cc56', 'conversations': [{'from': 'system', 'value': 'You are an expert structured information extraction AI model. You will be provided with documents to extra"
+    },
+    {
+      "source_dataset": "hermes_function_calling",
+      "source_file": "func-calling-singleturn.json",
+      "line_number": 1103,
+      "record_id": null,
+      "error_type": "JSONDecodeError",
+      "error_message": "Expecting value: line 1 column 1 (char 0)",
+      "raw_preview": "{'id': '8bed96d9-04b9-429e-ae85-abeda950ce11', 'conversations': [{'from': 'system', 'value': 'You are an expert structured information extraction AI model. You will be provided with documents to extra"
+    },
+    {
+      "source_dataset": "hermes_function_calling",
+      "source_file": "func-calling-singleturn.json",
+      "line_number": 1104,
+      "record_id": null,
+      "error_type": "JSONDecodeError",
+      "error_message": "Expecting value: line 1 column 1 (char 0)",
+      "raw_preview": "{'id': 'ad105e11-f880-42f8-858d-26ffee84b4f1', 'conversations': [{'from': 'system', 'value': 'You are an expert structured information extraction AI model. You will be provided with documents to extra"
+    },
+    {
+      "source_dataset": "hermes_function_calling",
+      "source_file": "func-calling-singleturn.json",
+      "line_number": 1105,
+      "record_id": null,
+      "error_type": "JSONDecodeError",
+      "error_message": "Expecting value: line 1 column 1 (char 0)",
+      "raw_preview": "{'id': 'cb8ee7a7-0628-4a35-95d6-249237b28314', 'conversations': [{'from': 'system', 'value': 'You are an expert structured information extraction AI model. You will be provided with documents to extra"
+    }
+  ],
+  "recovery_assessment": {
+    "nemotron_agentic": "List-of-text-blocks content can be joined preserving order; non-text/multimodal blocks remain quarantined.",
+    "hermes_function_calling": "Valid conversations with unparseable tools or malformed <tool_call> can be recovered as text/partial records with warnings."
+  }
+}

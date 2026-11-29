@@ -1,0 +1,13 @@
+{
+  "bundle_dir": "ai-agent\\colab_pilot_bundle",
+  "zip_file": "ai-agent\\colab_pilot_bundle.zip",
+  "zip_size_bytes": 30519,
+  "juice_shop_commit": "c9f99228d9d56afb5f5ca7925376292f7fa44b13",
+  "ground_truth_flags_included": false,
+  "ground_truth_note": "No private ground_truth_flags.json exists in workspace; supply privately at runtime for ExactFlagVerifier.",
+  "ready": true,
+  "webhook_verification_ready": true,
+  "ground_truth_bootstrap_ready": true,
+  "tests_passed": 24,
+  "expected_app_version": "20.4.0-SNAPSHOT"
+}

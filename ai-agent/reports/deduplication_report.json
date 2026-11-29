@@ -1,0 +1,765 @@
+{
+  "total_input_records": 356830,
+  "exact_duplicates_removed": 80263,
+  "unique_records_retained": 276567,
+  "near_duplicate_candidates": 5000,
+  "duplicate_provenance_groups": 32367,
+  "duplicate_provenance_sample": [
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:03_toolknowledge/networking/AG_TK_IPNET_001.jsonl:48",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "03_toolknowledge/networking/AG_TK_IPNET_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:03_toolknowledge/networking/AG_TK_IPNET_001.jsonl:49",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "03_toolknowledge/networking/AG_TK_IPNET_001.jsonl"
+        },
+        {
+          "example_id": "cybersecurity_reasoning:03_toolknowledge/networking/AG_TK_IPNET_001.jsonl:50",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "03_toolknowledge/networking/AG_TK_IPNET_001.jsonl"
+        },
+        {
+          "example_id": "cybersecurity_reasoning:03_toolknowledge/networking/AG_TK_IPNET_001.jsonl:51",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "03_toolknowledge/networking/AG_TK_IPNET_001.jsonl"
+        },
+        {
+          "example_id": "cybersecurity_reasoning:03_toolknowledge/networking/AG_TK_IPNET_001.jsonl:52",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "03_toolknowledge/networking/AG_TK_IPNET_001.jsonl"
+        },
+        {
+          "example_id": "cybersecurity_reasoning:03_toolknowledge/networking/AG_TK_IPNET_001.jsonl:53",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "03_toolknowledge/networking/AG_TK_IPNET_001.jsonl"
+        },
+        {
+          "example_id": "cybersecurity_reasoning:03_toolknowledge/networking/AG_TK_IPNET_001.jsonl:54",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "03_toolknowledge/networking/AG_TK_IPNET_001.jsonl"
+        },
+        {
+          "example_id": "cybersecurity_reasoning:03_toolknowledge/networking/AG_TK_IPNET_001.jsonl:55",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "03_toolknowledge/networking/AG_TK_IPNET_001.jsonl"
+        },
+        {
+          "example_id": "cybersecurity_reasoning:03_toolknowledge/networking/AG_TK_IPNET_001.jsonl:56",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "03_toolknowledge/networking/AG_TK_IPNET_001.jsonl"
+        },
+        {
+          "example_id": "cybersecurity_reasoning:03_toolknowledge/networking/AG_TK_IPNET_001.jsonl:57",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "03_toolknowledge/networking/AG_TK_IPNET_001.jsonl"
+        },
+        {
+          "example_id": "cybersecurity_reasoning:03_toolknowledge/networking/AG_TK_IPNET_001.jsonl:58",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "03_toolknowledge/networking/AG_TK_IPNET_001.jsonl"
+        },
+        {
+          "example_id": "cybersecurity_reasoning:03_toolknowledge/networking/AG_TK_IPNET_001.jsonl:59",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "03_toolknowledge/networking/AG_TK_IPNET_001.jsonl"
+        },
+        {
+          "example_id": "cybersecurity_reasoning:03_toolknowledge/networking/AG_TK_IPNET_001.jsonl:60",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "03_toolknowledge/networking/AG_TK_IPNET_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:1",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:1",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:2",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:2",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:3",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:3",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:4",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:4",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:5",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:5",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:6",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:6",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:7",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:7",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:8",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:8",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:9",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:9",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:10",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:10",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:11",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:11",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:12",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:12",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:13",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:13",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:14",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:14",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:15",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:15",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:16",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:16",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:17",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:17",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:18",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:18",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:19",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:19",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:20",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:20",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:21",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:21",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:22",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:22",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:23",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:23",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:24",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:24",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:25",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:25",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:26",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:26",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:27",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:27",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:28",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:28",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:29",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:29",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:30",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:30",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:31",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:31",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:32",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:32",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:33",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:33",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:34",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:34",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:35",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:35",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:36",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:36",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:37",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:37",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:38",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:38",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:39",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:39",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:40",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:40",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:41",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:41",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:42",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:42",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:43",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:43",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:44",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:44",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:45",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:45",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:46",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:46",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:47",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:47",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:48",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:48",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    },
+    {
+      "primary": {
+        "example_id": "cybersecurity_reasoning:04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl:49",
+        "source_dataset": "cybersecurity_reasoning",
+        "source_file": "04_goldens/blue_team/AG_SS_TERMINOLOGY_001.jsonl"
+      },
+      "duplicates": [
+        {
+          "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl:49",
+          "source_dataset": "cybersecurity_reasoning",
+          "source_file": "06_contrast_pairs/AG_SS_TERMINOLOGY_001.jsonl"
+        }
+      ]
+    }
+  ],
+  "output_file": "C:\\Users\\Rahul\\Desktop\\CyberSecurity-Assignments\\ai-agent\\data\\cleaned\\deduplicated.jsonl"
+}

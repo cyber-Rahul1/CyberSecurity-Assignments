@@ -1,0 +1,46 @@
+{
+  "tokenizer": {
+    "model": "Qwen/Qwen3-8B",
+    "loaded": false,
+    "error": "ModuleNotFoundError: No module named 'transformers'",
+    "stats_by_category": {}
+  },
+  "tool_call_integrity": {
+    "exploit_agentic": {
+      "missing_tool_calls": 4952
+    },
+    "cybersecurity_knowledge": {
+      "missing_tool_calls": 1651
+    },
+    "tool_call_replay": {
+      "valid_tool_calls": 1426,
+      "missing_tool_calls": 225
+    }
+  },
+  "sample_quality_audit": {
+    "exploit_agentic": {
+      "sampled": 100,
+      "empty_message_records": 0,
+      "very_long_records_gt_32k_chars": 29
+    },
+    "cybersecurity_knowledge": {
+      "sampled": 100,
+      "empty_message_records": 0,
+      "very_long_records_gt_32k_chars": 0
+    },
+    "tool_call_replay": {
+      "sampled": 100,
+      "empty_message_records": 87,
+      "very_long_records_gt_32k_chars": 0
+    }
+  },
+  "leakage_and_provenance": {
+    "missing_provenance_records": 0,
+    "train_vs_val_hash_overlap": 0,
+    "train_vs_eval_hash_overlap": 0
+  },
+  "evaluation_tracks": {
+    "track_1_static_dataset": "ai-agent/data/evaluation/evaluation.jsonl (90 records, 3 cybersecurity_reasoning groups)",
+    "track_2_live_juice_shop": "ai-agent/data/generated/challenge_manifest.json (8 reserved OWASP Juice Shop challenges)"
+  }
+}

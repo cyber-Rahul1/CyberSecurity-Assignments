@@ -1,0 +1,66 @@
+{
+  "seed": 42,
+  "before": {
+    "total_records": 247964,
+    "by_dataset": {
+      "agentic_red_team": 4469,
+      "cybersecurity_reasoning": 3601,
+      "hermes_function_calling": 8966,
+      "nemotron_agentic": 230445,
+      "pentestr1_chat": 483
+    },
+    "by_category": {
+      "exploit_agentic": 4952,
+      "cybersecurity_knowledge": 3601,
+      "tool_call_replay": 239411
+    },
+    "by_category_pct": {
+      "exploit_agentic": 2.0,
+      "cybersecurity_knowledge": 1.45,
+      "tool_call_replay": 96.55
+    },
+    "with_tool_calls": 202425,
+    "approx_tokens_by_category": {
+      "exploit_agentic": 32698142,
+      "cybersecurity_knowledge": 453140,
+      "tool_call_replay": 203151481
+    }
+  },
+  "after": {
+    "total_records": 8254,
+    "by_dataset": {
+      "agentic_red_team": 4469,
+      "cybersecurity_reasoning": 1651,
+      "hermes_function_calling": 62,
+      "nemotron_agentic": 1589,
+      "pentestr1_chat": 483
+    },
+    "by_category": {
+      "exploit_agentic": 4952,
+      "cybersecurity_knowledge": 1651,
+      "tool_call_replay": 1651
+    },
+    "by_category_pct": {
+      "exploit_agentic": 60.0,
+      "cybersecurity_knowledge": 20.0,
+      "tool_call_replay": 20.0
+    },
+    "approx_tokens_by_category": {
+      "exploit_agentic": 32698142,
+      "cybersecurity_knowledge": 208460,
+      "tool_call_replay": 1447848
+    },
+    "approx_tokens_pct": {
+      "exploit_agentic": 95.18,
+      "cybersecurity_knowledge": 0.61,
+      "tool_call_replay": 4.21
+    },
+    "with_tool_calls": 1426
+  },
+  "leakage_checks": {
+    "balanced_train_vs_val_hash_overlap": 0,
+    "balanced_train_vs_eval_hash_overlap": 0
+  },
+  "manifest_discrepancy": "challenge_manifest.json reserves 8 OWASP Juice Shop challenges for live agentic evaluation, whereas data/evaluation/evaluation.jsonl contains 90 static knowledge records across 3 cybersecurity_reasoning challenge groups. These are two distinct evaluation suites.",
+  "output_file": "C:\\Users\\Rahul\\Desktop\\CyberSecurity-Assignments\\ai-agent\\data\\train_balanced\\train.jsonl"
+}

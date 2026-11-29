@@ -1,0 +1,53 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "seq_limit": 4096,
+  "total_records_processed": 8254,
+  "total_failures": 0,
+  "total_tokens_raw": 39460408,
+  "total_tokens_capped_4096": 24607630,
+  "by_category": {
+    "exploit_agentic": {
+      "count": 4952,
+      "total_tokens": 33726320,
+      "pct_tokens_raw": 85.47,
+      "mean": 6810.65,
+      "median": 6774,
+      "p90": 9235,
+      "p95": 10150,
+      "p99": 12186,
+      "max": 33619,
+      "exceeding_4096": 4509,
+      "total_tokens_capped_4096": 19712723,
+      "pct_tokens_capped_4096": 80.11
+    },
+    "cybersecurity_knowledge": {
+      "count": 1651,
+      "total_tokens": 210272,
+      "pct_tokens_raw": 0.53,
+      "mean": 127.36,
+      "median": 113,
+      "p90": 224,
+      "p95": 253,
+      "p99": 311,
+      "max": 371,
+      "exceeding_4096": 0,
+      "total_tokens_capped_4096": 210272,
+      "pct_tokens_capped_4096": 0.85
+    },
+    "tool_call_replay": {
+      "count": 1651,
+      "total_tokens": 5523816,
+      "pct_tokens_raw": 14.0,
+      "mean": 3345.74,
+      "median": 3135,
+      "p90": 5771,
+      "p95": 7136,
+      "p99": 10857,
+      "max": 17212,
+      "exceeding_4096": 466,
+      "total_tokens_capped_4096": 4684635,
+      "pct_tokens_capped_4096": 19.04
+    }
+  },
+  "failures_sample": []
+}

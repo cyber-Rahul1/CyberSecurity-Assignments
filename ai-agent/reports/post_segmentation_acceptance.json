@@ -1,0 +1,47 @@
+{
+  "total_segments": 9249,
+  "total_tokens": 34165382,
+  "max_tokens": 8192,
+  "original_source_records_represented": {
+    "cybersecurity_knowledge": 1651,
+    "exploit_agentic": 4916,
+    "tool_call_replay": 1644
+  },
+  "segment_counts_by_category": {
+    "exploit_agentic": 5906,
+    "cybersecurity_knowledge": 1651,
+    "tool_call_replay": 1692
+  },
+  "segment_pct_by_category": {
+    "exploit_agentic": 63.86,
+    "cybersecurity_knowledge": 17.85,
+    "tool_call_replay": 18.29
+  },
+  "token_counts_by_category": {
+    "exploit_agentic": 28373478,
+    "cybersecurity_knowledge": 210272,
+    "tool_call_replay": 5581632
+  },
+  "token_pct_by_category": {
+    "exploit_agentic": 83.05,
+    "cybersecurity_knowledge": 0.62,
+    "tool_call_replay": 16.34
+  },
+  "quarantined_43": {
+    "by_dataset": {
+      "agentic_red_team": 36,
+      "nemotron_agentic": 7
+    },
+    "by_reason": {
+      "single_atomic_unit_exceeds_8192": 43
+    }
+  },
+  "verdicts": {
+    "seq_limit_8192": "PASS",
+    "dedup_segments": "PASS",
+    "leakage_val_eval": "PASS",
+    "tool_call_integrity": "PASS",
+    "provenance": "PASS",
+    "serializer_consistency": "PASS"
+  }
+}

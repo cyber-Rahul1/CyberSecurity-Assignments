@@ -1,0 +1,29 @@
+[
+  {
+    "file": "ai-agent\\data\\train\\train.jsonl",
+    "total": 247964,
+    "valid": 247964,
+    "invalid": 0,
+    "with_tool_calls": 202425,
+    "without_tool_calls": 45539,
+    "errors": []
+  },
+  {
+    "file": "ai-agent\\data\\validation\\validation.jsonl",
+    "total": 27720,
+    "valid": 27720,
+    "invalid": 0,
+    "with_tool_calls": 22553,
+    "without_tool_calls": 5167,
+    "errors": []
+  },
+  {
+    "file": "ai-agent\\data\\evaluation\\evaluation.jsonl",
+    "total": 90,
+    "valid": 90,
+    "invalid": 0,
+    "with_tool_calls": 0,
+    "without_tool_calls": 90,
+    "errors": []
+  }
+]

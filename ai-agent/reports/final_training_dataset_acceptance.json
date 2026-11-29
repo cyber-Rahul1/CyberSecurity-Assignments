@@ -1,0 +1,27 @@
+{
+  "dataset": "C:\\Users\\Rahul\\Desktop\\CyberSecurity-Assignments\\ai-agent\\data\\train_balanced_v2\\train.jsonl",
+  "total_records": 8254,
+  "sections": {
+    "1_internal_deduplication": {
+      "verdict": "PASS",
+      "duplicate_example_ids": 0,
+      "duplicate_content_hashes": 0
+    },
+    "2_leakage_validation": {
+      "verdict": "PASS",
+      "train_vs_val_hash_overlap": 0,
+      "train_vs_eval_hash_overlap": 0,
+      "train_vs_eval_challenge_overlap": 0,
+      "missing_provenance": 0
+    },
+    "3_tool_call_integrity": {
+      "verdict": "PASS",
+      "valid_tool_call_records": 1651,
+      "invalid_tool_call_records": 0
+    },
+    "4_sequence_truncation": {
+      "verdict": "NEEDS REVIEW",
+      "note": "fifth_stage_prepare.py measured 8192-token coverage and preserved full untruncated records in train_balanced_v2/train.jsonl. 1,075 records exceed 8192 tokens and will be truncated by the trainer's max_seq_length=8192 setting."
+    }
+  }
+}

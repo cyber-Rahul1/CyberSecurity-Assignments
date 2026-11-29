@@ -1,0 +1,65 @@
+{
+  "mode": "sample",
+  "max_records_per_dataset": 50,
+  "totals": {
+    "inspected": 250,
+    "normalized": 250,
+    "rejected": 0,
+    "with_tool_calls": 87,
+    "without_tool_calls": 163,
+    "parsing_errors": 0,
+    "validation_failures": 0
+  },
+  "by_dataset": {
+    "pentestr1_chat": {
+      "inspected": 50,
+      "normalized": 50,
+      "rejected": 0,
+      "with_tool_calls": 0,
+      "without_tool_calls": 50,
+      "parsing_errors": 0,
+      "validation_failures": 0,
+      "output_file": "C:\\Users\\Rahul\\Desktop\\CyberSecurity-Assignments\\ai-agent\\data\\normalized\\samples\\pentestr1_chat.jsonl"
+    },
+    "cybersecurity_reasoning": {
+      "inspected": 50,
+      "normalized": 50,
+      "rejected": 0,
+      "with_tool_calls": 0,
+      "without_tool_calls": 50,
+      "parsing_errors": 0,
+      "validation_failures": 0,
+      "output_file": "C:\\Users\\Rahul\\Desktop\\CyberSecurity-Assignments\\ai-agent\\data\\normalized\\samples\\cybersecurity_reasoning.jsonl"
+    },
+    "agentic_red_team": {
+      "inspected": 50,
+      "normalized": 50,
+      "rejected": 0,
+      "with_tool_calls": 0,
+      "without_tool_calls": 50,
+      "parsing_errors": 0,
+      "validation_failures": 0,
+      "output_file": "C:\\Users\\Rahul\\Desktop\\CyberSecurity-Assignments\\ai-agent\\data\\normalized\\samples\\agentic_red_team.jsonl"
+    },
+    "nemotron_agentic": {
+      "inspected": 50,
+      "normalized": 50,
+      "rejected": 0,
+      "with_tool_calls": 37,
+      "without_tool_calls": 13,
+      "parsing_errors": 0,
+      "validation_failures": 0,
+      "output_file": "C:\\Users\\Rahul\\Desktop\\CyberSecurity-Assignments\\ai-agent\\data\\normalized\\samples\\nemotron_agentic.jsonl"
+    },
+    "hermes_function_calling": {
+      "inspected": 50,
+      "normalized": 50,
+      "rejected": 0,
+      "with_tool_calls": 50,
+      "without_tool_calls": 0,
+      "parsing_errors": 0,
+      "validation_failures": 0,
+      "output_file": "C:\\Users\\Rahul\\Desktop\\CyberSecurity-Assignments\\ai-agent\\data\\normalized\\samples\\hermes_function_calling.jsonl"
+    }
+  }
+}

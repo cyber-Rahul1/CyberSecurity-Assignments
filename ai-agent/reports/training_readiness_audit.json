@@ -1,0 +1,234 @@
+{
+  "verified_counts": {
+    "deduplicated": 276567,
+    "clean": 275774,
+    "train": 247964,
+    "validation": 27720,
+    "evaluation": 90,
+    "split_sum": 275774
+  },
+  "independent_leakage_check": {
+    "train_eval_hash_overlap": 0,
+    "val_eval_hash_overlap": 0
+  },
+  "splits": {
+    "train": {
+      "total": 247964,
+      "by_dataset": {
+        "nemotron_agentic": 230445,
+        "hermes_function_calling": 8966,
+        "agentic_red_team": 4469,
+        "cybersecurity_reasoning": 3601,
+        "pentestr1_chat": 483
+      },
+      "pct_by_dataset": {
+        "nemotron_agentic": 92.93,
+        "hermes_function_calling": 3.62,
+        "agentic_red_team": 1.8,
+        "cybersecurity_reasoning": 1.45,
+        "pentestr1_chat": 0.19
+      },
+      "by_file_top20": {
+        "nemotron_agentic/tool_calling.jsonl": 216544,
+        "nemotron_agentic/interactive_agent.jsonl": 13901,
+        "hermes_function_calling/glaive-function-calling-5k.json": 4716,
+        "agentic_red_team/agentic_red_team_verified.jsonl": 4469,
+        "hermes_function_calling/json-mode-agentic.json": 1171,
+        "hermes_function_calling/json-mode-singleturn.json": 1110,
+        "hermes_function_calling/func-calling.json": 985,
+        "hermes_function_calling/func-calling-singleturn.json": 984,
+        "pentestr1_chat/pentestr1_chat.jsonl": 483,
+        "cybersecurity_reasoning/06_contrast_pairs/AG_SS_DEPTH_001.jsonl": 116,
+        "cybersecurity_reasoning/04_goldens/net_anomaly/AG_NET_ANOMALY_001.jsonl": 104,
+        "cybersecurity_reasoning/06_contrast_pairs/AG_CS_FORMAT_REPAIR_001.jsonl": 99,
+        "cybersecurity_reasoning/03_toolknowledge/ipv6_adv/AG_IPV6_ADV_001.jsonl": 97,
+        "cybersecurity_reasoning/03_toolknowledge/powershell/AG_TK_PS_NET_001.jsonl": 92,
+        "cybersecurity_reasoning/06_contrast_pairs/AG_TC_DEPTH_001.jsonl": 92,
+        "cybersecurity_reasoning/06_contrast_pairs/AG_FD_DEPTH_001.jsonl": 84,
+        "cybersecurity_reasoning/03_toolknowledge/wireshark/AG_TK_WIRESHARK_FILTERS_001.jsonl": 75,
+        "cybersecurity_reasoning/04_goldens/blue_team/AG_BLUETEAM_SOC_001.jsonl": 70,
+        "cybersecurity_reasoning/03_toolknowledge/powershell/AG_TK_PS_ADMIN_BATCH_002.jsonl": 68,
+        "cybersecurity_reasoning/04_goldens/linux_privesc/AG_LNX_PRIVESC_002.jsonl": 68
+      },
+      "by_category_top20": {
+        "none": 235397,
+        "06_contrast_pairs": 1393,
+        "Stocks and Orders": 581,
+        "Movie": 523,
+        "Flight Services": 517,
+        "Request Management": 496,
+        "DSPy Agents": 389,
+        "Loan and Financial Calculations": 378,
+        "Productivity": 323,
+        "Location Services": 311,
+        "Recipe Collections": 286,
+        "03_toolknowledge/powershell": 234,
+        "API Call": 210,
+        "Mathematics": 144,
+        "03_toolknowledge": 139,
+        "Materials": 136,
+        "04_goldens/blue_team": 125,
+        "History and Culture": 122,
+        "Machine Learning": 116,
+        "Industrial Software": 115
+      },
+      "unique_challenge_groups": 23,
+      "by_challenge_group": {
+        "challenge:fd_005": 55,
+        "challenge:ss_005": 50,
+        "challenge:ss_008": 50,
+        "challenge:ar_001": 45,
+        "challenge:cs_003": 30,
+        "challenge:cs_009": 30,
+        "challenge:fd_003": 30,
+        "challenge:fd_004": 30,
+        "challenge:tc_009": 30,
+        "challenge:ar_005": 25,
+        "challenge:ar_007": 25,
+        "challenge:cs_004": 25,
+        "challenge:fd_007": 25,
+        "challenge:ss_001": 25,
+        "challenge:ss_002": 25,
+        "challenge:ss_006": 25,
+        "challenge:ss_007": 25,
+        "challenge:tc_001": 25,
+        "challenge:tc_004": 25,
+        "challenge:tc_005": 25,
+        "challenge:tc_010": 25,
+        "challenge:ar_003": 24,
+        "challenge:ar_006": 20
+      },
+      "with_tool_calls": 202425,
+      "with_tools_def": 233047,
+      "by_verified": {
+        "True": 4469,
+        "None": 243495
+      },
+      "by_license": {
+        "cc-by-4.0": 230445
+      },
+      "message_count_stats": {
+        "min": 2,
+        "max": 169,
+        "avg": 8.23
+      }
+    },
+    "validation": {
+      "total": 27720,
+      "by_dataset": {
+        "nemotron_agentic": 25701,
+        "hermes_function_calling": 983,
+        "agentic_red_team": 512,
+        "cybersecurity_reasoning": 472,
+        "pentestr1_chat": 52
+      },
+      "pct_by_dataset": {
+        "nemotron_agentic": 92.72,
+        "hermes_function_calling": 3.55,
+        "agentic_red_team": 1.85,
+        "cybersecurity_reasoning": 1.7,
+        "pentestr1_chat": 0.19
+      },
+      "by_file_top20": {
+        "nemotron_agentic/tool_calling.jsonl": 24159,
+        "nemotron_agentic/interactive_agent.jsonl": 1542,
+        "agentic_red_team/agentic_red_team_verified.jsonl": 512,
+        "hermes_function_calling/glaive-function-calling-5k.json": 491,
+        "hermes_function_calling/json-mode-singleturn.json": 131,
+        "hermes_function_calling/json-mode-agentic.json": 130,
+        "hermes_function_calling/func-calling-singleturn.json": 116,
+        "hermes_function_calling/func-calling.json": 115,
+        "pentestr1_chat/pentestr1_chat.jsonl": 52,
+        "cybersecurity_reasoning/06_contrast_pairs/AG_AR_009_REPAIR.jsonl": 30,
+        "cybersecurity_reasoning/06_contrast_pairs/AG_CS_010_REPAIR.jsonl": 30,
+        "cybersecurity_reasoning/06_contrast_pairs/AG_SS_004_REPAIR_R2.jsonl": 30,
+        "cybersecurity_reasoning/06_contrast_pairs/AG_FD_009_REPAIR.jsonl": 25,
+        "cybersecurity_reasoning/06_contrast_pairs/AG_SS_004_REPAIR.jsonl": 25,
+        "cybersecurity_reasoning/06_contrast_pairs/AG_CS_006_REPAIR.jsonl": 20,
+        "cybersecurity_reasoning/06_contrast_pairs/AG_FD_DEPTH_001.jsonl": 16,
+        "cybersecurity_reasoning/04_goldens/red_team/AG_REDTEAM_002.jsonl": 14,
+        "cybersecurity_reasoning/06_contrast_pairs/AG_SS_DEPTH_001.jsonl": 14,
+        "cybersecurity_reasoning/06_contrast_pairs/AG_FD_EXPANSION_001.jsonl": 12,
+        "cybersecurity_reasoning/03_toolknowledge/powershell/AG_TK_PS_ADMIN_BATCH_001.jsonl": 11
+      },
+      "by_category_top20": {
+        "none": 26265,
+        "06_contrast_pairs": 248,
+        "Stocks and Orders": 64,
+        "Movie": 55,
+        "Request Management": 51,
+        "Loan and Financial Calculations": 50,
+        "DSPy Agents": 48,
+        "Location Services": 46,
+        "Flight Services": 34,
+        "API Call": 28,
+        "Productivity": 27,
+        "Recipe Collections": 27,
+        "03_toolknowledge/powershell": 26,
+        "03_toolknowledge": 16,
+        "05_seedcases": 16,
+        "Machine Learning": 16,
+        "04_goldens/blue_team": 15,
+        "Industrial Software": 15,
+        "04_goldens/red_team": 14,
+        "JSON Schema": 14
+      },
+      "unique_challenge_groups": 5,
+      "by_challenge_group": {
+        "challenge:ss_004": 55,
+        "challenge:ar_009": 30,
+        "challenge:cs_010": 30,
+        "challenge:fd_009": 25,
+        "challenge:cs_006": 20
+      },
+      "with_tool_calls": 22553,
+      "with_tools_def": 26004,
+      "by_verified": {
+        "True": 512,
+        "None": 27208
+      },
+      "by_license": {
+        "cc-by-4.0": 25701
+      },
+      "message_count_stats": {
+        "min": 2,
+        "max": 189,
+        "avg": 8.21
+      }
+    },
+    "evaluation": {
+      "total": 90,
+      "by_dataset": {
+        "cybersecurity_reasoning": 90
+      },
+      "pct_by_dataset": {
+        "cybersecurity_reasoning": 100.0
+      },
+      "by_file_top20": {
+        "cybersecurity_reasoning/06_contrast_pairs/AG_CS_002_REPAIR.jsonl": 30,
+        "cybersecurity_reasoning/06_contrast_pairs/AG_FD_008_REPAIR.jsonl": 30,
+        "cybersecurity_reasoning/06_contrast_pairs/AG_TC_006_REPAIR.jsonl": 30
+      },
+      "by_category_top20": {
+        "06_contrast_pairs": 90
+      },
+      "unique_challenge_groups": 3,
+      "by_challenge_group": {
+        "challenge:cs_002": 30,
+        "challenge:fd_008": 30,
+        "challenge:tc_006": 30
+      },
+      "with_tool_calls": 0,
+      "with_tools_def": 0,
+      "by_verified": {
+        "None": 90
+      },
+      "by_license": {},
+      "message_count_stats": {
+        "min": 2,
+        "max": 2,
+        "avg": 2.0
+      }
+    }
+  }
+}

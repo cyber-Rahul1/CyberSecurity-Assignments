@@ -1,0 +1,88 @@
+{
+  "mode": "full",
+  "max_records_per_dataset": null,
+  "totals": {
+    "source_files_processed": 132,
+    "inspected": 356830,
+    "normalized": 81456,
+    "rejected": 275374,
+    "with_tool_calls": 29415,
+    "without_tool_calls": 52041,
+    "parsing_errors": 1586,
+    "validation_errors": 273788,
+    "output_size_bytes": 854975716,
+    "duration_seconds": 83.064
+  },
+  "by_dataset": {
+    "pentestr1_chat": {
+      "source_dataset": "pentestr1_chat",
+      "source_files_processed": 1,
+      "inspected": 535,
+      "normalized": 535,
+      "rejected": 0,
+      "with_tool_calls": 0,
+      "without_tool_calls": 535,
+      "parsing_errors": 0,
+      "validation_errors": 0,
+      "output_size_bytes": 8693439,
+      "duration_seconds": 0.138,
+      "output_file": "C:\\Users\\Rahul\\Desktop\\CyberSecurity-Assignments\\ai-agent\\data\\normalized\\pentestr1_chat.jsonl"
+    },
+    "cybersecurity_reasoning": {
+      "source_dataset": "cybersecurity_reasoning",
+      "source_files_processed": 123,
+      "inspected": 4614,
+      "normalized": 4614,
+      "rejected": 0,
+      "with_tool_calls": 0,
+      "without_tool_calls": 4614,
+      "parsing_errors": 0,
+      "validation_errors": 0,
+      "output_size_bytes": 7857541,
+      "duration_seconds": 0.349,
+      "output_file": "C:\\Users\\Rahul\\Desktop\\CyberSecurity-Assignments\\ai-agent\\data\\normalized\\cybersecurity_reasoning.jsonl"
+    },
+    "agentic_red_team": {
+      "source_dataset": "agentic_red_team",
+      "source_files_processed": 1,
+      "inspected": 4981,
+      "normalized": 4981,
+      "rejected": 0,
+      "with_tool_calls": 0,
+      "without_tool_calls": 4981,
+      "parsing_errors": 0,
+      "validation_errors": 0,
+      "output_size_bytes": 153478375,
+      "duration_seconds": 2.134,
+      "output_file": "C:\\Users\\Rahul\\Desktop\\CyberSecurity-Assignments\\ai-agent\\data\\normalized\\agentic_red_team.jsonl"
+    },
+    "nemotron_agentic": {
+      "source_dataset": "nemotron_agentic",
+      "source_files_processed": 2,
+      "inspected": 335122,
+      "normalized": 62199,
+      "rejected": 272923,
+      "with_tool_calls": 22891,
+      "without_tool_calls": 39308,
+      "parsing_errors": 0,
+      "validation_errors": 272923,
+      "output_size_bytes": 640268622,
+      "duration_seconds": 78.908,
+      "output_file": "C:\\Users\\Rahul\\Desktop\\CyberSecurity-Assignments\\ai-agent\\data\\normalized\\nemotron_agentic.jsonl"
+    },
+    "hermes_function_calling": {
+      "source_dataset": "hermes_function_calling",
+      "source_files_processed": 5,
+      "inspected": 11578,
+      "normalized": 9127,
+      "rejected": 2451,
+      "with_tool_calls": 6524,
+      "without_tool_calls": 2603,
+      "parsing_errors": 1586,
+      "validation_errors": 865,
+      "output_size_bytes": 44677739,
+      "duration_seconds": 1.533,
+      "output_file": "C:\\Users\\Rahul\\Desktop\\CyberSecurity-Assignments\\ai-agent\\data\\normalized\\hermes_function_calling.jsonl"
+    }
+  }
+}

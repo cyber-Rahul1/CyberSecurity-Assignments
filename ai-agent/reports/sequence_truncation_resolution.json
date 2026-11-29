@@ -1,0 +1,10 @@
+{
+  "seq_limit": 8192,
+  "original_records": 8254,
+  "emitted_segments": 9249,
+  "quarantined_records": 43,
+  "max_emitted_tokens": 8192,
+  "verdict": "PASS",
+  "output_file": "C:\\Users\\Rahul\\Desktop\\CyberSecurity-Assignments\\ai-agent\\data\\train_ready_8192\\train.jsonl",
+  "quarantine_file": "C:\\Users\\Rahul\\Desktop\\CyberSecurity-Assignments\\ai-agent\\data\\train_ready_8192\\quarantined_oversized.jsonl"
+}

@@ -35,18 +35,13 @@ coverage/
 
 # Downloaded datasets and data artifacts
 # Keep directory placeholders and documentation, but do not commit data files.
-ai-agent/data/raw/**
-ai-agent/data/normalized/**
-ai-agent/data/cleaned/**
-ai-agent/data/train/**
-ai-agent/data/validation/**
-ai-agent/data/evaluation/**
-!ai-agent/data/raw/.gitkeep
-!ai-agent/data/normalized/.gitkeep
-!ai-agent/data/cleaned/.gitkeep
-!ai-agent/data/train/.gitkeep
-!ai-agent/data/validation/.gitkeep
-!ai-agent/data/evaluation/.gitkeep
+ai-agent/data/**
+!ai-agent/data/**/.gitkeep
+*.jsonl
+*.zip
+unsloth_compiled_cache/
+ai-agent/outputs/
+outputs/
 
 # Model weights, adapters, checkpoints, and training outputs
 *.safetensors

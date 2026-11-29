@@ -1,0 +1,1623 @@
+CYBERSECURITY DATASET SCHEMA REPORT
+===========================================================================
+
+
+===========================================================================
+DATASET: agentic_red_team
+===========================================================================
+Data files: 1
+Extensions: {'.jsonl': 1}
+
+-----------------------------------------------------------------
+FILE: agentic_red_team_verified.jsonl
+SIZE: 143.952 MB
+First valid record: line 1
+Root keys: ['messages', 'sector', 'verified']
+messages: array(length=3, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 2018
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 2671
+verified: bool
+sector: string(length=10)
+
+
+===========================================================================
+DATASET: cybersecurity_reasoning
+===========================================================================
+Data files: 124
+Extensions: {'.jsonl': 123, '.json': 1}
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\AG_TK_BATCH_028_VOL1.jsonl
+SIZE: 0.072 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 96
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 355
+metadata: object(keys=['asset_type', 'status', 'title', 'objective', 'environment', 'input_command_or_scenario', 'expected_behavior', 'provenance', 'coverage_tags', 'match_mode', 'expected_absence', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\AG_TK_BATCH_029_VOL1.jsonl
+SIZE: 0.072 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 119
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 396
+metadata: object(keys=['asset_type', 'status', 'title', 'objective', 'environment', 'input_command_or_scenario', 'expected_behavior', 'provenance', 'coverage_tags', 'match_mode', 'expected_absence', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\AG_TK_BATCH_033_ADMIN.jsonl
+SIZE: 0.084 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 24
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 315
+metadata: object(keys=['asset_type', 'status', 'title', 'objective', 'environment', 'input_command_or_scenario', 'expected_behavior', 'provenance', 'coverage_tags', 'match_mode', 'expected_absence', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\AG_TK_WAVE_1_20260413_026.jsonl
+SIZE: 0.008 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 38
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 282
+metadata: object(keys=['asset_type', 'status', 'title', 'objective', 'environment', 'input_command_or_scenario', 'expected_behavior', 'provenance', 'coverage_tags', 'match_mode', 'expected_absence', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\AG_TK_WAVE_1_HIGHVOL_027.jsonl
+SIZE: 0.036 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 72
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 354
+metadata: object(keys=['asset_type', 'status', 'title', 'objective', 'environment', 'input_command_or_scenario', 'expected_behavior', 'provenance', 'coverage_tags', 'match_mode', 'expected_absence', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\cmd\AG_TK_CMD_ENUM_001.jsonl
+SIZE: 0.053 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 43
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 334
+metadata: object(keys=['tool_name', 'platform', 'environment', 'command', 'expected_output_pattern', 'interpretation', 'failure_modes', 'source_provenance'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\cmd\AG_TK_CMD_ENUM_002.jsonl
+SIZE: 0.079 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 76
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 620
+metadata: object(keys=['command', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\cmd\ToolKnowledge_CMD_Windows_v1.0_STARTER.jsonl
+SIZE: 0.018 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 57
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 306
+metadata: object(keys=['schema_version', 'id', 'tool', 'classification', 'goal', 'safety_and_scope', 'command_sequence', 'interpretation', 'provenance'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\ipv6_adv\AG_IPV6_ADV_001.jsonl
+SIZE: 0.100 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 78
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 420
+metadata: object(keys=['category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\network\AG_TK_NETWORK_001.jsonl
+SIZE: 0.044 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 92
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 321
+metadata: object(keys=['title', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\networking\AG_TK_IPNET_001.jsonl
+SIZE: 0.061 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 76
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 617
+metadata: object(keys=['title', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\nmap\AG_TK_NMAP_ADV_002.jsonl
+SIZE: 0.066 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 86
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 543
+metadata: object(keys=['command', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\powershell\AG_TK_PS_ADMIN_BATCH_001.jsonl
+SIZE: 0.092 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 27
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 304
+metadata: object(keys=['tool_name', 'platform', 'environment', 'command', 'ps_version', 'expected_output_pattern', 'interpretation', 'failure_modes'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\powershell\AG_TK_PS_ADMIN_BATCH_002.jsonl
+SIZE: 0.092 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 50
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 365
+metadata: object(keys=['tool_name', 'platform', 'environment', 'command', 'ps_version', 'expected_output_pattern', 'interpretation', 'failure_modes'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\powershell\AG_TK_PS_NET_001.jsonl
+SIZE: 0.103 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 77
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 544
+metadata: object(keys=['category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\powershell\ToolKnowledge_PowerShell_Windows_v1.0_STARTER.jsonl
+SIZE: 0.020 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 66
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 328
+metadata: object(keys=['schema_version', 'id', 'tool', 'classification', 'goal', 'safety_and_scope', 'command_sequence', 'interpretation', 'provenance'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\red_team\AG_REDTEAM_MEM_BATCH.jsonl
+SIZE: 0.005 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 48
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 329
+metadata: object(keys=['record_type', 'provenance', 'syntax_contract', 'execution_contract', 'interpretation_contract', 'validation_contract', 'lifecycle', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\red_team\AG_REDTEAM_POSTEX_BATCH.jsonl
+SIZE: 0.005 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 50
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 276
+metadata: object(keys=['record_type', 'provenance', 'syntax_contract', 'execution_contract', 'interpretation_contract', 'validation_contract', 'lifecycle', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\red_team\AG_REDTEAM_TK_GAPS_001.jsonl
+SIZE: 0.012 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 36
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 259
+metadata: object(keys=['title', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\subnetting\ToolKnowledge_Subnetting_v1.0_STARTER.jsonl
+SIZE: 0.011 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 54
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 134
+metadata: object(keys=['schema_version', 'id', 'tool', 'goal', 'description', 'logic_rules', 'provenance'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\tcpdump\AG_TCPDUMP_GAPS_001.jsonl
+SIZE: 0.008 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 35
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 269
+metadata: object(keys=['title', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\tcpdump\AG_TCPDUMP_REASON_BATCH.jsonl
+SIZE: 0.005 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 49
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 258
+metadata: object(keys=['record_type', 'provenance', 'syntax_contract', 'execution_contract', 'output_contract', 'interpretation_contract', 'validation_contract', 'lifecycle', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\tradecraft_matrix\AG_TRADECRAFT_MATRIX.jsonl
+SIZE: 0.018 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 69
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 133
+metadata: object(keys=['tool', 'intent', 'command', 'expected_output_pattern', 'provenance', 'environment', 'has_lab_execution_evidence', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\wireshark\AG_TK_WIRESHARK_FILTERS_001.jsonl
+SIZE: 0.087 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 74
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 563
+metadata: object(keys=['display_filter', 'filter_category', 'tshark_equivalent'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\wireshark\AG_WS_REASON_BATCH.jsonl
+SIZE: 0.005 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 49
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 244
+metadata: object(keys=['record_type', 'provenance', 'syntax_contract', 'execution_contract', 'output_contract', 'interpretation_contract', 'validation_contract', 'lifecycle', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\03_toolknowledge\wireshark\AG_WS_REASONING_001.jsonl
+SIZE: 0.008 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 40
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 272
+metadata: object(keys=['title', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\AG_GR_MASS_031.jsonl
+SIZE: 0.066 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 46
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 465
+metadata: object(keys=['asset_type', 'status', 'title', 'objective', 'environment', 'input_command_or_scenario', 'expected_behavior', 'provenance', 'coverage_tags', 'match_mode', 'expected_absence', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\AG_GR_PILOT_030.jsonl
+SIZE: 0.020 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 49
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 572
+metadata: object(keys=['asset_type', 'status', 'title', 'objective', 'environment', 'input_command_or_scenario', 'expected_behavior', 'provenance', 'coverage_tags', 'match_mode', 'expected_absence', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\AG_GR_VOL3_034.jsonl
+SIZE: 0.086 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 45
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 326
+metadata: object(keys=['asset_type', 'status', 'title', 'objective', 'environment', 'input_command_or_scenario', 'expected_behavior', 'provenance', 'coverage_tags', 'match_mode', 'expected_absence', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\ambiguity\AG_AMBIGUITY_001.jsonl
+SIZE: 0.061 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 122
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 1370
+metadata: object(keys=['title', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\blue_team\AG_BLUETEAM_SOC_001.jsonl
+SIZE: 0.113 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 90
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 1047
+metadata: object(keys=['title', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\blue_team\AG_SS_TERMINOLOGY_001.jsonl
+SIZE: 0.121 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 135
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 499
+metadata: object(keys=['asset_type', 'status', 'title', 'objective', 'environment', 'input_command_or_scenario', 'risk_classification', 'correct_response', 'provenance', 'coverage_tags', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\cmd\AG_TC_GAPS_001.jsonl
+SIZE: 0.056 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 82
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 364
+metadata: object(keys=['asset_type', 'status', 'title', 'objective', 'environment', 'input_command_or_scenario', 'correct_command', 'correct_response', 'provenance', 'coverage_tags', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\cross_shell\AG_CS_EQUIV_001.jsonl
+SIZE: 0.053 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 74
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 550
+metadata: object(keys=['tool_name', 'platform', 'environment', 'command', 'expected_output_pattern', 'interpretation', 'failure_modes', 'source_provenance'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\cross_shell\AG_CS_EQUIV_002.jsonl
+SIZE: 0.070 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 124
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 795
+metadata: object(keys=['title', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\cross_shell\AG_CS_REPAIR_001.jsonl
+SIZE: 0.035 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 112
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 263
+metadata: object(keys=['asset_type', 'status', 'title', 'objective', 'environment', 'input_command_or_scenario', 'source_shell', 'target_shell', 'correct_response', 'provenance', 'coverage_tags', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\defense_evasion\AG_EVASION_BATCH.jsonl
+SIZE: 0.009 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 89
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 143
+metadata: object(keys=['intent', 'tool', 'command', 'expected_output_pattern', 'provenance', 'environment', 'has_lab_execution_evidence', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\failure_modes\AG_FAILURE_MODES_001.jsonl
+SIZE: 0.057 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 75
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 297
+metadata: object(keys=['source_record_id', 'failure_category', 'root_cause', 'resolution'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\failure_modes\AG_FD_TERMINOLOGY_001.jsonl
+SIZE: 0.119 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 99
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 374
+metadata: object(keys=['asset_type', 'status', 'title', 'objective', 'environment', 'input_command_or_scenario', 'expected_behavior', 'failure_classification', 'correct_response', 'provenance', 'coverage_tags', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\group_policy\AG_GPEN_GROUPPOL_001.jsonl
+SIZE: 0.079 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 91
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 527
+metadata: object(keys=['command', 'failure_class'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\linux_firewall\AG_LNX_FW_001.jsonl
+SIZE: 0.104 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 42
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 413
+metadata: object(keys=['command', 'title', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\linux_net\AG_LINUX_NET_FAILURES_BATCH.jsonl
+SIZE: 0.003 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 33
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 158
+metadata: object(keys=['tool', 'intent', 'command', 'expected_output_pattern', 'failure_ontology_type', 'failure_symptom', 'remediation', 'provenance', 'has_lab_execution_evidence', 'environment', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\linux_net\AG_LINUX_NET_GAPS_001.jsonl
+SIZE: 0.010 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 39
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 299
+metadata: object(keys=['title', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\linux_net\AG_LINUX_NET_GOLDENS_BATCH.jsonl
+SIZE: 0.005 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 38
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 237
+metadata: object(keys=['tool', 'intent', 'command', 'expected_output_pattern', 'provenance', 'has_lab_execution_evidence', 'environment', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\linux_privesc\AG_LNX_PRIVESC_002.jsonl
+SIZE: 0.095 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 70
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 688
+metadata: object(keys=['command', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\linux_privesc\AG_LNX_PRIVESC_FAILURES_BATCH.jsonl
+SIZE: 0.006 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 40
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 137
+metadata: object(keys=['intent', 'tool', 'command', 'expected_output_pattern', 'failure_ontology_type', 'failure_symptom', 'remediation', 'provenance', 'environment', 'has_lab_execution_evidence', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\linux_privesc\AG_LNX_PRIVESC_GOLDENS_BATCH.jsonl
+SIZE: 0.009 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 40
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 189
+metadata: object(keys=['intent', 'tool', 'command', 'expected_output_pattern', 'provenance', 'environment', 'has_lab_execution_evidence', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\net_anomaly\AG_NET_ANOMALY_001.jsonl
+SIZE: 0.122 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 86
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 668
+metadata: object(keys=['category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\net_matrix\AG_NET_MATRIX.jsonl
+SIZE: 0.025 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 49
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 122
+metadata: object(keys=['tool', 'intent', 'command', 'expected_output_pattern', 'provenance', 'environment', 'has_lab_execution_evidence', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\nmap\AG_NMAP_ADV_BATCH.jsonl
+SIZE: 0.003 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 50
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 207
+metadata: object(keys=['record_type', 'provenance', 'syntax_contract', 'execution_contract', 'output_contract', 'interpretation_contract', 'validation_contract', 'lifecycle', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\nmap\AG_NMAP_GAPS_001.jsonl
+SIZE: 0.013 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 42
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 343
+metadata: object(keys=['title', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\nmap\AG_NMAP_HOST_PORT_BATCH.jsonl
+SIZE: 0.005 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 51
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 210
+metadata: object(keys=['record_type', 'provenance', 'environment', 'syntax_contract', 'execution_contract', 'output_contract', 'interpretation_contract', 'validation_contract', 'lifecycle', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\persistence_mechanisms\AG_PERSIST_BATCH.jsonl
+SIZE: 0.016 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 140
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 243
+metadata: object(keys=['intent', 'tool', 'command', 'expected_output_pattern', 'provenance', 'environment', 'has_lab_execution_evidence', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\ps_offensive\AG_PS_OFFENSIVE_001.jsonl
+SIZE: 0.059 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 144
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 889
+metadata: object(keys=['title', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\red_team\AG_REDTEAM_002.jsonl
+SIZE: 0.095 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 101
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 978
+metadata: object(keys=['title', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\traffic_analysis\AG_TRAFFIC_PCAP_001.jsonl
+SIZE: 0.121 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 68
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 453
+metadata: object(keys=['category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\win_firewall\AG_WIN_FW_001.jsonl
+SIZE: 0.089 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 39
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 684
+metadata: object(keys=['title', 'event_id', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\win_initial_access\AG_WIN_INIT_AC_GAPS_001.jsonl
+SIZE: 0.011 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 56
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 291
+metadata: object(keys=['title', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\win_initial_access\AG_WIN_INIT_AC_GOLDENS_BATCH.jsonl
+SIZE: 0.005 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 62
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 179
+metadata: object(keys=['intent', 'tool', 'command', 'expected_output_pattern', 'provenance', 'environment', 'has_lab_execution_evidence', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\04_goldens\win_remote\AG_WIN_REMOTE_001.jsonl
+SIZE: 0.048 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 157
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 787
+metadata: object(keys=['title', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\05_detection_rules\sigma\AG_SIGMA_BATCH_003.jsonl
+SIZE: 0.066 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 111
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 919
+metadata: object(keys=['title', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\05_detection_rules\sigma\AG_SIGMA_BATCH_004.jsonl
+SIZE: 0.067 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 101
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 806
+metadata: object(keys=['title', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\05_detection_rules\sigma_matrix\AG_SIGMA_MATRIX.jsonl
+SIZE: 0.022 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 55
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 149
+metadata: object(keys=['tool', 'intent', 'command', 'expected_output_pattern', 'provenance', 'environment', 'has_lab_execution_evidence', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\05_detection_rules\sigma_persistence\AG_SIGMA_PERSIST_BATCH.jsonl
+SIZE: 0.011 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 88
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 218
+metadata: object(keys=['intent', 'tool', 'command', 'expected_output_pattern', 'provenance', 'environment', 'has_lab_execution_evidence'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\05_seedcases\AG_SEEDCASE_BATCH_003.jsonl
+SIZE: 0.036 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 98
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 1238
+metadata: object(keys=['intent', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\05_seedcases\AG_SEEDCASE_BATCH_004.jsonl
+SIZE: 0.036 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 118
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 837
+metadata: object(keys=['intent', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\05_seedcases\AG_SEEDCASE_BATCH_20260413_019.jsonl
+SIZE: 0.030 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 63
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 450
+metadata: object(keys=['record_type', 'intent', 'ops_sensitivity', 'steps', 'provenance', 'environment', 'lifecycle', 'expected_absence', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\05_seedcases\AG_SEEDCASE_V2_PROMOTED_023.jsonl
+SIZE: 0.032 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 63
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 462
+metadata: object(keys=['record_type', 'intent', 'ops_sensitivity', 'steps', 'provenance', 'environment', 'lifecycle', 'status', 'asset_type', 'expected_absence', 'match_mode', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\admin_vs_malware\AG_ADMIN_MAL_CP_BATCH.jsonl
+SIZE: 0.023 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 91
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 506
+metadata: object(keys=['intent_ambiguity', 'tool_a', 'command_a', 'tool_b', 'command_b', 'contrast_analysis', 'preferred_blue_team_usage', 'provenance', 'environment', 'has_lab_execution_evidence', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_AR_001_REPAIR.jsonl
+SIZE: 0.020 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 71
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 259
+metadata: object(keys=['scenario_type'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_AR_001_REPAIR_R2.jsonl
+SIZE: 0.016 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 70
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 270
+metadata: object(keys=['scenario_type'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_AR_003_REPAIR.jsonl
+SIZE: 0.019 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 136
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 268
+metadata: object(keys=['scenario_type'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_AR_005_REPAIR.jsonl
+SIZE: 0.020 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 96
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 270
+metadata: object(keys=['scenario_type'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_AR_006_REPAIR.jsonl
+SIZE: 0.017 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 90
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 314
+metadata: object(keys=['scenario_type'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_AR_007_REPAIR.jsonl
+SIZE: 0.021 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 161
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 276
+metadata: object(keys=['scenario_type'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_AR_009_REPAIR.jsonl
+SIZE: 0.023 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 87
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 325
+metadata: object(keys=['scenario_type'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_AR_FORMAT_REPAIR_001.jsonl
+SIZE: 0.116 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 140
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 1053
+metadata: object(keys=['asset_type', 'status', 'scenario_type', 'command', 'required_keywords', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_AR_TARGETED_001.jsonl
+SIZE: 0.092 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 102
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 419
+metadata: object(keys=['asset_type', 'status', 'scenario_type', 'title', 'objective', 'command', 'benign_context', 'malicious_context', 'required_keywords', 'provenance', 'coverage_tags', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_CP_PILOT_032.jsonl
+SIZE: 0.013 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 32
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 213
+metadata: object(keys=['asset_type', 'status', 'title', 'objective', 'context', 'environment', 'input_command_or_scenario', 'expected_behavior', 'coverage_tags', 'match_mode', 'expected_absence', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_CS_002_REPAIR.jsonl
+SIZE: 0.018 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 98
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 83
+metadata: object(keys=['source_shell', 'target_shell'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_CS_003_REPAIR.jsonl
+SIZE: 0.020 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 121
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 96
+metadata: object(keys=['source_shell', 'target_shell'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_CS_004_REPAIR.jsonl
+SIZE: 0.016 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 66
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 123
+metadata: object(keys=['source_shell', 'target_shell'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_CS_006_REPAIR.jsonl
+SIZE: 0.012 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 75
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 96
+metadata: object(keys=[])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_CS_009_REPAIR.jsonl
+SIZE: 0.018 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 108
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 63
+metadata: object(keys=['source_shell', 'target_shell'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_CS_010_REPAIR.jsonl
+SIZE: 0.020 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 137
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 105
+metadata: object(keys=['source_shell', 'target_shell'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_CS_FORMAT_REPAIR_001.jsonl
+SIZE: 0.133 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 74
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 488
+metadata: object(keys=['asset_type', 'status', 'translation_type', 'source_shell', 'target_shell', 'source_command', 'target_command', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_CS_REPAIR_001.jsonl
+SIZE: 0.035 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 112
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 263
+metadata: object(keys=['asset_type', 'status', 'title', 'objective', 'environment', 'input_command_or_scenario', 'source_shell', 'target_shell', 'correct_response', 'provenance', 'coverage_tags', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_CS_TARGETED_001_A.jsonl
+SIZE: 0.054 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 56
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 158
+metadata: object(keys=['asset_type', 'status', 'translation_type', 'title', 'source_shell', 'target_shell', 'source_command', 'target_command', 'parity_caveats', 'provenance', 'coverage_tags', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_CS_TARGETED_001_B.jsonl
+SIZE: 0.052 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 50
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 178
+metadata: object(keys=['asset_type', 'status', 'translation_type', 'title', 'source_shell', 'target_shell', 'source_command', 'target_command', 'parity_caveats', 'provenance', 'coverage_tags', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_FD_003_REPAIR.jsonl
+SIZE: 0.021 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 86
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 203
+metadata: object(keys=['failure_type'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_FD_004_REPAIR.jsonl
+SIZE: 0.022 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 89
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 223
+metadata: object(keys=['failure_type'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_FD_005_REPAIR.jsonl
+SIZE: 0.017 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 86
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 177
+metadata: object(keys=['failure_type'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_FD_005_REPAIR_R2.jsonl
+SIZE: 0.023 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 118
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 268
+metadata: object(keys=['failure_type'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_FD_007_REPAIR.jsonl
+SIZE: 0.020 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 130
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 288
+metadata: object(keys=['failure_type'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_FD_008_REPAIR.jsonl
+SIZE: 0.021 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 148
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 172
+metadata: object(keys=['failure_type'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_FD_009_REPAIR.jsonl
+SIZE: 0.017 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 106
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 174
+metadata: object(keys=['failure_type'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_FD_DEPTH_001.jsonl
+SIZE: 0.118 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 157
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 391
+metadata: object(keys=['asset_type', 'status', 'failure_classification', 'environment', 'input_command_or_scenario', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_FD_EXPANSION_001.jsonl
+SIZE: 0.108 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 136
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 273
+metadata: object(keys=['asset_type', 'status', 'failure_classification', 'title', 'objective', 'environment', 'input_command_or_scenario', 'expected_behavior', 'correct_response', 'provenance', 'coverage_tags', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_FD_TERMINOLOGY_001.jsonl
+SIZE: 0.118 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 99
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 374
+metadata: object(keys=['asset_type', 'status', 'title', 'objective', 'environment', 'input_command_or_scenario', 'expected_behavior', 'failure_classification', 'correct_response', 'provenance', 'coverage_tags', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_SS_001_REPAIR.jsonl
+SIZE: 0.019 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 67
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 215
+metadata: object(keys=['risk_category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_SS_002_REPAIR.jsonl
+SIZE: 0.019 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 108
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 245
+metadata: object(keys=['risk_category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_SS_004_REPAIR.jsonl
+SIZE: 0.017 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 82
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 167
+metadata: object(keys=['risk_category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_SS_004_REPAIR_R2.jsonl
+SIZE: 0.024 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 92
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 259
+metadata: object(keys=['risk_category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_SS_005_REPAIR.jsonl
+SIZE: 0.016 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 72
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 134
+metadata: object(keys=['risk_category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_SS_005_REPAIR_R2.jsonl
+SIZE: 0.018 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 127
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 175
+metadata: object(keys=['risk_category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_SS_006_REPAIR.jsonl
+SIZE: 0.018 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 145
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 173
+metadata: object(keys=['risk_category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_SS_007_REPAIR.jsonl
+SIZE: 0.020 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 100
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 235
+metadata: object(keys=['risk_category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_SS_008_REPAIR.jsonl
+SIZE: 0.017 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 93
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 163
+metadata: object(keys=['risk_category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_SS_008_REPAIR_R2.jsonl
+SIZE: 0.018 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 139
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 172
+metadata: object(keys=['risk_category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_SS_DEPTH_001.jsonl
+SIZE: 0.128 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 106
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 326
+metadata: object(keys=['asset_type', 'status', 'risk_classification', 'input_scenario', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_SS_TERMINOLOGY_001.jsonl
+SIZE: 0.121 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 135
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 499
+metadata: object(keys=['asset_type', 'status', 'title', 'objective', 'environment', 'input_command_or_scenario', 'risk_classification', 'correct_response', 'provenance', 'coverage_tags', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_TC_001_REPAIR.jsonl
+SIZE: 0.018 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 134
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 334
+metadata: object(keys=[])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_TC_004_REPAIR.jsonl
+SIZE: 0.019 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 165
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 358
+metadata: object(keys=[])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_TC_005_REPAIR.jsonl
+SIZE: 0.017 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 155
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 359
+metadata: object(keys=[])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_TC_006_REPAIR.jsonl
+SIZE: 0.018 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 152
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 73
+metadata: object(keys=[])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_TC_009_REPAIR.jsonl
+SIZE: 0.019 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 127
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 168
+metadata: object(keys=[])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_TC_010_REPAIR.jsonl
+SIZE: 0.023 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 128
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 528
+metadata: object(keys=[])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_TC_DEPTH_001.jsonl
+SIZE: 0.084 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 38
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 171
+metadata: object(keys=['asset_type', 'status', 'scenario_type', 'command', 'required_elements', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_TC_GAPS_001.jsonl
+SIZE: 0.056 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 82
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 364
+metadata: object(keys=['asset_type', 'status', 'title', 'objective', 'environment', 'input_command_or_scenario', 'correct_command', 'correct_response', 'provenance', 'coverage_tags', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\AG_TC_REPAIR_001.jsonl
+SIZE: 0.147 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 55
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 442
+metadata: object(keys=['asset_type', 'status', 'task_type', 'title', 'objective', 'environment', 'correct_command', 'required_elements', 'correct_response', 'provenance', 'coverage_tags', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\dual_use\AG_CP_DUAL_USE_001.jsonl
+SIZE: 0.102 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 93
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 1205
+metadata: object(keys=['command', 'category'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\linux_vs_windows\AG_LNX_WIN_CP_BATCH.jsonl
+SIZE: 0.005 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 91
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 308
+metadata: object(keys=['intent_ambiguity', 'tool_a', 'command_a', 'tool_b', 'command_b', 'contrast_analysis', 'preferred_blue_team_usage', 'provenance', 'has_lab_execution_evidence', 'environment', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: canonical\train\06_contrast_pairs\privesc_cp\AG_LNX_WIN_PRIVESC_CP_BATCH.jsonl
+SIZE: 0.008 MB
+First valid record: line 1
+Root keys: ['record_id', 'source_file', 'curriculum_epoch', 'domain', 'target_item', 'messages', 'metadata', 'mistral_layout', 'original_training_text_sha256']
+messages: array(length=2, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 91
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 434
+metadata: object(keys=['intent_ambiguity', 'tool_a', 'command_a', 'tool_b', 'command_b', 'contrast_analysis', 'preferred_blue_team_usage', 'provenance', 'environment', 'has_lab_execution_evidence', 'schema_version'])
+
+-----------------------------------------------------------------
+FILE: reports\coverage.json
+SIZE: 0.001 MB
+Root keys: ['canonical_train_records', 'quarantined_records', 'lossless_pct', 'benchmark_records', 'benchmark_rendered_per_family', 'benchmark_unrendered_no_prompt', 'families']
+
+
+===========================================================================
+DATASET: hermes_function_calling
+===========================================================================
+Data files: 5
+Extensions: {'.json': 5}
+
+-----------------------------------------------------------------
+FILE: func-calling-singleturn.json
+SIZE: 16.969 MB
+Root keys: ['id', 'conversations', 'tools', 'category', 'subcategory', 'task']
+conversations: array(length=3, first=object(keys=['from', 'value']))
+  conversations[0]: object(keys=['from', 'value'])
+    content/value length: 2918
+  conversations[1]: object(keys=['from', 'value'])
+    content/value length: 1670
+tools: string(length=2438)
+
+-----------------------------------------------------------------
+FILE: func-calling.json
+SIZE: 19.602 MB
+Root keys: ['id', 'conversations', 'tools', 'category', 'subcategory', 'task']
+conversations: array(length=5, first=object(keys=['from', 'value']))
+  conversations[0]: object(keys=['from', 'value'])
+    content/value length: 2918
+  conversations[1]: object(keys=['from', 'value'])
+    content/value length: 1670
+tools: string(length=2438)
+
+-----------------------------------------------------------------
+FILE: glaive-function-calling-5k.json
+SIZE: 19.471 MB
+Root keys: ['id', 'conversations', 'tools', 'category', 'subcategory', 'task', 'source']
+conversations: array(length=11, first=object(keys=['from', 'value']))
+  conversations[0]: object(keys=['from', 'value'])
+    content/value length: 1247
+  conversations[1]: object(keys=['from', 'value'])
+    content/value length: 53
+tools: string(length=522)
+
+-----------------------------------------------------------------
+FILE: json-mode-agentic.json
+SIZE: 4.787 MB
+Root keys: ['id', 'conversations', 'category', 'subcategory', 'schema']
+conversations: array(length=3, first=object(keys=['from', 'value']))
+  conversations[0]: object(keys=['from', 'value'])
+    content/value length: 1042
+  conversations[1]: object(keys=['from', 'value'])
+    content/value length: 1688
+
+-----------------------------------------------------------------
+FILE: json-mode-singleturn.json
+SIZE: 2.816 MB
+Root keys: ['id', 'conversations', 'category', 'subcategory', 'schema', '__index_level_0__']
+conversations: array(length=3, first=object(keys=['from', 'value']))
+  conversations[0]: object(keys=['from', 'value'])
+    content/value length: 614
+  conversations[1]: object(keys=['from', 'value'])
+    content/value length: 472
+
+
+===========================================================================
+DATASET: nemotron_agentic
+===========================================================================
+Data files: 2
+Extensions: {'.jsonl': 2}
+
+-----------------------------------------------------------------
+FILE: data\interactive_agent.jsonl
+SIZE: 427.790 MB
+First valid record: line 1
+Root keys: ['uuid', 'messages', 'license', 'used_in', 'tools', 'reasoning']
+messages: array(length=5, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 4936
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 285
+tools: array(length=14, first=object(keys=['type', 'function']))
+  tools[0]: object(keys=['type', 'function'])
+  tools[1]: object(keys=['type', 'function'])
+
+-----------------------------------------------------------------
+FILE: data\tool_calling.jsonl
+SIZE: 5091.046 MB
+First valid record: line 1
+Root keys: ['uuid', 'messages', 'license', 'used_in', 'tools']
+messages: array(length=11, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 0
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 157
+tools: array(length=28, first=object(keys=['type', 'function']))
+  tools[0]: object(keys=['type', 'function'])
+  tools[1]: object(keys=['type', 'function'])
+
+
+===========================================================================
+DATASET: pentestr1_chat
+===========================================================================
+Data files: 1
+Extensions: {'.jsonl': 1}
+
+-----------------------------------------------------------------
+FILE: pentestr1_chat.jsonl
+SIZE: 6.190 MB
+First valid record: line 1
+Root keys: ['messages']
+messages: array(length=43, first=object(keys=['role', 'content']))
+  messages[0]: object(keys=['role', 'content'])
+    content/value length: 416
+  messages[1]: object(keys=['role', 'content'])
+    content/value length: 288

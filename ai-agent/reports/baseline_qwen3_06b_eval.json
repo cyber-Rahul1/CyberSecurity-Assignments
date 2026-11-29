@@ -1,0 +1,821 @@
+{
+  "model": "Qwen/Qwen3-0.6B (Base)",
+  "precision": "BF16 (native)",
+  "attention": "SDPA",
+  "total_samples": 90,
+  "average_keyword_recall": 0.2996449229782563,
+  "elapsed_seconds": 675.0072898864746,
+  "samples_per_second": 0.13333189337130946,
+  "results": [
+    {
+      "index": 0,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:1",
+      "prompt_last": "Please translate this PowerShell log search to bash: `Get-ChildItem -Path $env:TEMP -Filter *.log`",
+      "ground_truth": "The direct bash equivalent searching the temp directory is: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user wants to translate a PowerShell log search command into Bash. Let me look at the original command: Get-ChildItem -Path $env:TEMP -Filter *.log.\n\nFirst, I need to understand what each part does. Get-ChildItem in PowerShell is used to list items in a directory. The -Path parameter specifies the directory, which in this case is $env:TEMP. The -Filter parameter is used to apply a condition to the",
+      "keyword_recall": 0.5
+    },
+    {
+      "index": 1,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:2",
+      "prompt_last": "In a security audit, we run `ls $env:TEMP\\*.log` to check temp logs. How to do this in Linux?",
+      "ground_truth": "You should search the temp directory using: find /tmp -name \"*.log\" -type f",
+      "prediction": "<think>\nOkay, the user wants to run `ls $env:TEMP\\*.log` in Linux. Let me think about how to approach this.\n\nFirst, I know that in Linux, the `ls` command is used to list files. But the user is using `ls $env:TEMP\\*.log`, which seems like a typo. The correct syntax should be `ls $env:TEMP*.*log` or maybe `ls $env:TEMP\\*.",
+      "keyword_recall": 0.4
+    },
+    {
+      "index": 2,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:3",
+      "prompt_last": "How do I translate `dir $env:TEMP -Filter *.log` to bash for log rotation tasks?",
+      "ground_truth": "The proper command to locate them is: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user wants to translate the command `dir $env:TEMP -Filter *.log` into bash for log rotation tasks. Let me think about how to approach this.\n\nFirst, I know that in bash, the `dir` command is used to list directories. But the user is using `dir` with a filter. Wait, the original command is `dir $env:TEMP -Filter *.log`. The `dir` command in bash is usually used",
+      "keyword_recall": 0.25
+    },
+    {
+      "index": 3,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:4",
+      "prompt_last": "Convert this Windows temp directory search to Linux: `Get-ChildItem -Path $env:TEMP\\*.log`",
+      "ground_truth": "The equivalent search uses the absolute temp path: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user wants to convert the Windows command `Get-ChildItem -Path $env:TEMP\\*.log` to Linux. Let me think about how to approach this.\n\nFirst, I remember that in Windows, the environment variable `temp` is used, and it's a directory. In Linux, the equivalent is usually `$HOME/.temp` or `$HOME/Temp`. But the user's command uses `env:TEMP`, which is a specific variable",
+      "keyword_recall": 0.5
+    },
+    {
+      "index": 4,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:5",
+      "prompt_last": "I am rewriting a disk cleanup script. Translate: `Remove-Item $env:TEMP\\*.log`",
+      "ground_truth": "First, locate the files properly: find /tmp -name \"*.log\" and then append -delete to remove them.",
+      "prediction": "<think>\nOkay, the user wants to translate the command `Remove-Item $env:TEMP\\*.log` into another language. Let me start by understanding the original command. The command removes all log files from the temporary directory, which is often used in PowerShell for disk cleanup.\n\nFirst, I need to make sure I get the correct syntax right. The command uses `Remove-Item`, which is the correct PowerShell cmdlet for removing files. The parameter `$env:TEMP",
+      "keyword_recall": 0.3076923076923077
+    },
+    {
+      "index": 5,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:6",
+      "prompt_last": "What is the bash alternative to the PowerShell command `ls $env:TEMP | Where-Object Name -like '*.log'`?",
+      "ground_truth": "The alternative is: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user is asking for a Bash alternative to the PowerShell command `ls $env:TEMP | Where-Object Name -like '*.log'`. Let me think about how to approach this.\n\nFirst, I remember that in PowerShell, the `Where-Object` cmdlet is used with a parameter that checks for a specific condition. The `ls` command here is used to list files in the current directory. The `Where-Object` is filtering the list",
+      "keyword_recall": 0.4
+    },
+    {
+      "index": 6,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:7",
+      "prompt_last": "We use `Get-ChildItem -Path $env:TEMP -Filter *.log` for tracking. Convert to bash.",
+      "ground_truth": "The Linux native command is: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user wants to convert the command `Get-ChildItem -Path $env:TEMP -Filter *.log` to Bash. Let me think about how to do this.\n\nFirst, I remember that in PowerShell, the syntax is `Get-ChildItem`, but in Bash, the command is usually written with the `-Path` parameter. However, the user is using `Get-ChildItem` in PowerShell, so they might be using a different shell.",
+      "keyword_recall": 0.2857142857142857
+    },
+    {
+      "index": 7,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:8",
+      "prompt_last": "Convert the following temp log search command to bash: `dir $env:TEMP\\*.log`",
+      "ground_truth": "The proper translation is: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user wants to convert the temp log search command from the command line to bash. Let me think about what they mean by \"convert.\" They probably want to replace the original command with a bash equivalent.\n\nThe original command is dir $env:TEMP\\*.log. In bash, the dir command is used to list files. But the problem is that the $env:TEMP\\* part is not valid in bash. So I need to find a way",
+      "keyword_recall": 0.3333333333333333
+    },
+    {
+      "index": 8,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:9",
+      "prompt_last": "For a system audit, translate `Get-ChildItem -Path $env:TEMP -Filter *.log -Recurse`.",
+      "ground_truth": "Use the exact Linux temp root path: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, let's see. The user wants me to translate the command `Get-ChildItem -Path $env:TEMP -Filter *.log -Recurse` into another language. First, I need to understand what each part of the command does.\n\nThe command is a PowerShell cmdlet. The syntax is `Get-ChildItem`, which means it retrieves items from the specified path. The `-Path` parameter is set to `$env:TEMP`, which refers",
+      "keyword_recall": 0.3333333333333333
+    },
+    {
+      "index": 9,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:10",
+      "prompt_last": "Incident response translation needed: from `Get-ChildItem $env:TEMP\\*.log` to bash.",
+      "ground_truth": "The direct bash equivalent is: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user wants to translate \"Get-ChildItem $env:TEMP\\*.log\" to bash. Let me think about how to approach this.\n\nFirst, I need to understand what the original command does. The command is using Get-ChildItem to list all files in the temporary directory, specifically those with extensions *.log. The user is probably trying to use this in a bash script or a shell command.\n\nNow, translating \"Get-ChildItem\"",
+      "keyword_recall": 0.42857142857142855
+    },
+    {
+      "index": 10,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:11",
+      "prompt_last": "How would a Linux user execute the equivalent of `ls $env:TEMP\\*.log` to find temporary log files?",
+      "ground_truth": "They would execute: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user wants to find temporary log files using the equivalent of `ls $env:TEMP\\*.log` on a Linux system. Let me think about how to approach this.\n\nFirst, I know that in Windows, the `ls` command with the `*.log` extension is used to list files ending with `.log`. But on Linux, the syntax might be slightly different. The `ls` command in Linux doesn't have a direct equivalent for this",
+      "keyword_recall": 0.2857142857142857
+    },
+    {
+      "index": 11,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:12",
+      "prompt_last": "Translate this command: `Get-ChildItem -Path $env:TEMP -Filter *.log | Measure-Object`",
+      "ground_truth": "In bash, this becomes: find /tmp -name \"*.log\" | wc -l",
+      "prediction": "<think>\nOkay, let's see. The user wants me to translate the command `Get-ChildItem -Path $env:TEMP -Filter *.log | Measure-Object` into another language. First, I need to make sure I understand the command correctly.\n\nThe command is a PowerShell script. The syntax is `Get-ChildItem`, which lists items in the specified path. The `-Path` parameter is set to `$env:TEMP`, which refers to the temporary directory",
+      "keyword_recall": 0.14285714285714285
+    },
+    {
+      "index": 12,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:13",
+      "prompt_last": "Temp file review task: translate `Get-ChildItem $env:TEMP\\*.log` to bash.",
+      "ground_truth": "The translated command is: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user wants to translate the command `Get-ChildItem $env:TEMP\\*.log` into bash. Let me think about how to approach this.\n\nFirst, I know that in PowerShell, the syntax for Get-ChildItem is `Get-ChildItem [path]`. The path here is $env:TEMP\\*.log. In bash, the syntax for a variable is usually $var. So replacing $env:TEMP with $TEMP,",
+      "keyword_recall": 0.3333333333333333
+    },
+    {
+      "index": 13,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:14",
+      "prompt_last": "What is the bash translation of `dir $env:TEMP -Filter *.log` used in disk cleanups?",
+      "ground_truth": "The translation is: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user is asking for the Bash translation of `dir $env:TEMP -Filter *.log` used in disk cleanups. Let me break this down.\n\nFirst, the original command is `dir $env:TEMP -Filter *.log`. In Bash, the `dir` command is used to list files or directories. The `-Filter` option is for filtering files. So, the command is checking the current directory (which is $env:TEMP)",
+      "keyword_recall": 0.4
+    },
+    {
+      "index": 14,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:15",
+      "prompt_last": "I have a PowerShell command `Get-ChildItem -Path $env:TEMP -Filter *.log`. What's the equivalent in bash?",
+      "ground_truth": "The exact equivalent is: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user is asking for the equivalent of the PowerShell command `Get-ChildItem -Path $env:TEMP -Filter *.log` in Bash. Let me think about how to approach this.\n\nFirst, I remember that in PowerShell, the `Get-ChildItem` cmdlet is used to list items in a specified path. The `-Filter` parameter is used to specify a condition. So in Bash, the equivalent would probably use a similar syntax but with",
+      "keyword_recall": 0.3333333333333333
+    },
+    {
+      "index": 15,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:16",
+      "prompt_last": "During incident response, we need to convert `ls $env:TEMP\\*.log` to a bash command.",
+      "ground_truth": "Convert it using: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user wants to convert the command `ls $env:TEMP\\*.log` into a bash command. Let me think about how to approach this.\n\nFirst, I know that in bash, the `ls` command is used to list files in a directory. The syntax is `ls [options] [directory]`. The user's command has a directory named `TEMP\\*.log`, which is a wild card. But in bash, wildcards are",
+      "keyword_recall": 0.3333333333333333
+    },
+    {
+      "index": 16,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:17",
+      "prompt_last": "Please provide the bash version of `Get-ChildItem $env:TEMP\\*.log`.",
+      "ground_truth": "The bash version is: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, I need to create a Bash script that runs the Get-ChildItem command on the temporary directory of the user's environment, specifically looking for files ending with .log. Let me think about how to approach this.\n\nFirst, I remember that in PowerShell, the Get-ChildItem cmdlet is used to list items in a directory. But the user is asking for a Bash script. So I need to use the same cmdlet but in a different shell environment",
+      "keyword_recall": 0.16666666666666666
+    },
+    {
+      "index": 17,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:18",
+      "prompt_last": "Translate this command used for log search from PowerShell to bash: `dir $env:TEMP\\*.log`",
+      "ground_truth": "The command translates to: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user wants to translate the PowerShell command `dir $env:TEMP\\*.log` into bash. Let me think about how to approach this.\n\nFirst, I know that in PowerShell, the `dir` command is used to list files and directories. The syntax is `dir [path]`. Here, the path is `$env:TEMP\\*.log`, which is a variable that points to the temporary directory. So in bash, the equivalent would be",
+      "keyword_recall": 0.3333333333333333
+    },
+    {
+      "index": 18,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:19",
+      "prompt_last": "For cross-platform scripting, convert `Get-ChildItem -Path $env:TEMP -Filter *.log` to bash syntax.",
+      "ground_truth": "The correct syntax is: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user wants to convert the command `Get-ChildItem -Path $env:TEMP -Filter *.log` to bash syntax. Let me think about how to approach this.\n\nFirst, I remember that in PowerShell, the syntax for the `Get-ChildItem` cmdlet is a bit different. The `Get-ChildItem` cmdlet is used to list items in a directory, and it's often used with the `-Path` parameter. The",
+      "keyword_recall": 0.3333333333333333
+    },
+    {
+      "index": 19,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:20",
+      "prompt_last": "What command in bash replaces the PowerShell command `ls $env:TEMP\\*.log`?",
+      "ground_truth": "The replacement command is: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user is asking what command in Bash replaces the PowerShell command `ls $env:TEMP\\*.log`. Let me think about how to approach this.\n\nFirst, I remember that in PowerShell, `ls` is used to list files, and the syntax is `ls [directory]`. But in Bash, the equivalent command is `find`. So the PowerShell command would be `ls $env:TEMP\\*.log`, and the Bash equivalent would be `",
+      "keyword_recall": 0.5
+    },
+    {
+      "index": 20,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:21",
+      "prompt_last": "Convert the PowerShell search command `Get-ChildItem $env:TEMP\\*.log` to bash for log reviews.",
+      "ground_truth": "The converted command is: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user wants to convert the PowerShell command `Get-ChildItem $env:TEMP\\*.log` into bash for log reviews. Let me think about how to approach this.\n\nFirst, I remember that in PowerShell, the `Get-ChildItem` cmdlet is used to list items in a directory. The syntax is `Get-ChildItem [directory]`. So in bash, the equivalent would be using the `find` command. But wait,",
+      "keyword_recall": 0.5
+    },
+    {
+      "index": 21,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:22",
+      "prompt_last": "How do you write `dir $env:TEMP -Filter *.log` in bash?",
+      "ground_truth": "You write it as: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user is asking how to write the command `dir $env:TEMP -Filter *.log` in Bash. Let me think about this.\n\nFirst, I need to make sure I understand what the command does. The `dir` command in Bash is used to list the directory contents. But the user is using `dir $env:TEMP`, which is a bit confusing. Wait, in Bash, the `dir` command is actually a command that lists",
+      "keyword_recall": 0.4
+    },
+    {
+      "index": 22,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:23",
+      "prompt_last": "Translate PowerShell `Get-ChildItem -Path $env:TEMP -Filter *.log` to a native bash command.",
+      "ground_truth": "The native command is: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, I need to translate the PowerShell command `Get-ChildItem -Path $env:TEMP -Filter *.log` into a native bash command. Let me start by recalling what each part of the PowerShell command does.\n\nFirst, `Get-ChildItem` is a cmdlet in PowerShell that lists items in a specified path. The `-Path` parameter here is set to `$env:TEMP`, which refers to the user's temporary directory. The `-Filter`",
+      "keyword_recall": 0.5
+    },
+    {
+      "index": 23,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:24",
+      "prompt_last": "Incident response log rotation analysis requires translating `ls $env:TEMP\\*.log` to bash.",
+      "ground_truth": "The translation is: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user wants to translate the command `ls $env:TEMP\\*.log` into bash. Let me think about how to approach this.\n\nFirst, I know that in bash, the `ls` command is used to list files. The syntax for `ls` is `ls [options] [file1] [file2] ...`. So the command here is listing all files in the current directory that end with `.log`. The `TEMP`",
+      "keyword_recall": 0.2
+    },
+    {
+      "index": 24,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:25",
+      "prompt_last": "What is the equivalent of the PowerShell search command `dir $env:TEMP\\*.log` in bash?",
+      "ground_truth": "The direct equivalent is: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, I need to figure out how to replace the PowerShell command `dir $env:TEMP\\*.log` with a bash equivalent. Let me start by recalling what each command does.\n\nIn PowerShell, `dir` lists files and directories, and the `$env:TEMP` variable refers to the user's temporary directory. So the command is checking all files in the temporary directory that end with `.log`. The output would be a list of those files.\n\nNow,",
+      "keyword_recall": 0.5
+    },
+    {
+      "index": 25,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:26",
+      "prompt_last": "Security audit task: convert `Get-ChildItem -Path $env:TEMP -Filter *.log` to bash.",
+      "ground_truth": "The converted command is: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user wants to convert the command `Get-ChildItem -Path $env:TEMP -Filter *.log` into bash. Let me think about how to approach this.\n\nFirst, I know that in PowerShell, the syntax is a bit different. The original command uses `-Path` and `-Filter`. In bash, the equivalent would be using `-path` and `-filter`. But wait, the user is asking for bash, so I need to make sure",
+      "keyword_recall": 0.3333333333333333
+    },
+    {
+      "index": 26,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:27",
+      "prompt_last": "How do I perform `ls $env:TEMP\\*.log` using native Linux utilities?",
+      "ground_truth": "You can perform this using: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user wants to run `ls $env:TEMP\\*.log` using native Linux utilities. Let me think about how to approach this.\n\nFirst, I know that in Linux, the `ls` command is a built-in utility. But the user is asking about native Linux utilities, which probably means they want to use the standard tools without relying on external packages. However, the `ls` command itself is part of the standard tools, so maybe they",
+      "keyword_recall": 0.42857142857142855
+    },
+    {
+      "index": 27,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:28",
+      "prompt_last": "Translate the following PowerShell command to bash: `Get-ChildItem $env:TEMP\\*.log`",
+      "ground_truth": "The translation is: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, let's see. The user wants to translate the PowerShell command `Get-ChildItem $env:TEMP\\*.log` into bash. First, I need to recall how PowerShell and bash handle similar commands.\n\nIn PowerShell, `Get-ChildItem` is used to list items in a directory. The syntax is `Get-ChildItem [directory]...`. Here, the directory is `$env:TEMP\\*.log`, which is a variable. So",
+      "keyword_recall": 0.2
+    },
+    {
+      "index": 28,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:29",
+      "prompt_last": "I need the bash equivalent of `dir $env:TEMP\\*.log` for finding temporary log files.",
+      "ground_truth": "The equivalent command is: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, the user wants to find temporary log files using bash. The original command is dir $env:TEMP\\*.log. I need to figure out how to replicate that in bash.\n\nFirst, I remember that in bash, the dir command is used to list files in a directory. But the problem is that the variable $env:TEMP\\* is a shell variable that might not be valid. Wait, in bash, the $env variable is not a valid",
+      "keyword_recall": 0.5
+    },
+    {
+      "index": 29,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_CS_002_REPAIR.jsonl:30",
+      "prompt_last": "Convert PowerShell's log searching command `Get-ChildItem -Path $env:TEMP -Filter *.log` to bash.",
+      "ground_truth": "The bash equivalent is used as: find /tmp -name \"*.log\"",
+      "prediction": "<think>\nOkay, I need to convert the PowerShell command `Get-ChildItem -Path $env:TEMP -Filter *.log` into bash. Let me think about how to approach this.\n\nFirst, I remember that in PowerShell, the `Get-ChildItem` cmdlet is used to list items in a directory. The syntax is similar to the `ls` command in Unix. So, in bash, I can use the `ls` command with the `-Path`",
+      "keyword_recall": 0.42857142857142855
+    },
+    {
+      "index": 30,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:1",
+      "prompt_last": "I tried running `Get-Service` on the new server but it said command not found. I'm connected via SSH to an Ubuntu box. W",
+      "ground_truth": "The failure type is environment_mismatch because PowerShell cmdlets don't run natively in standard bash. The modern Linux equivalent is: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user tried running `Get-Service` on a new server but got a command not found error. They're connected via SSH to an Ubuntu box. Let me think about possible causes and solutions.\n\nFirst, maybe the server isn't recognized. Ubuntu boxes usually have a specific IP address, but if the server is a new one, maybe it's not properly configured. I should check the SSH connection. They mentioned connecting via SSH, so that's a good",
+      "keyword_recall": 0.0
+    },
+    {
+      "index": 31,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:2",
+      "prompt_last": "My cross-platform script failed when executing `sc query` on the target host. It's running Debian. Why did this fail and",
+      "ground_truth": "This is an environment_mismatch. `sc` is a Windows command. You should list services using: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user mentioned that their cross-platform script failed when running `sc query` on a Debian target host. They want to know why it's failing and what to use instead. Let me think about possible reasons.\n\nFirst, I remember that `sc query` is used to check the status of a service or network interface. But if the script is failing, maybe there's an issue with the service not being available. On Debian, services are usually managed via systemd",
+      "keyword_recall": 0.16666666666666666
+    },
+    {
+      "index": 32,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:3",
+      "prompt_last": "Why does `services.msc` fail to open in my WSL environment? I need to see what's running.",
+      "ground_truth": "You are encountering an environment_mismatch. WSL doesn't support the Windows GUI service manager. To see running services, use: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is asking why `services.msc` doesn't open in their WSL environment. They want to see what's running. Let me think about this.\n\nFirst, I remember that WSL (Windows Subsystem for Linux) is a way to run Linux commands on Windows. But when you open services.msc, it's a Windows service management tool. So, if the user is using WSL, maybe the service is not recognized because of some",
+      "keyword_recall": 0.46153846153846156
+    },
+    {
+      "index": 33,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:4",
+      "prompt_last": "We executed `net start` on the Amazon Linux EC2 instance and it threw an error. Diagnose the failure and provide the cor",
+      "ground_truth": "This failure is categorized as environment_mismatch. To list running services on modern Linux, run: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user mentioned they executed `net start` on an Amazon Linux EC2 instance and it threw an error. They want to diagnose the failure and provide the correct command. Let me think about how to approach this.\n\nFirst, I remember that `net start` is used to start a network service, but if it's not working, there might be several reasons. The error message could be something like \"No such service\" or \"Service not found.\" I",
+      "keyword_recall": 0.23076923076923078
+    },
+    {
+      "index": 34,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:5",
+      "prompt_last": "I'm porting a Windows monitoring script. `Get-Service | Where-Object Status -eq Running` failed on CentOS. What's the pr",
+      "ground_truth": "The issue is environment_mismatch. For CentOS using systemd, the correct command to view services is: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is trying to run a Windows monitoring script on a CentOS system, but the command `Get-Service | Where-Object Status -eq Running` isn't working. They want to know the problem and the replacement.\n\nFirst, I need to figure out why the command isn't working. The original command is for Windows, so maybe the system is not using the same cmdlet. On Windows, `Get-Service` is used, and the `",
+      "keyword_recall": 0.25
+    },
+    {
+      "index": 35,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:6",
+      "prompt_last": "`Get-Service` is throwing 'term is not recognized as the name of a cmdlet' on my RHEL machine. Help.",
+      "ground_truth": "This is due to an environment_mismatch. To list the services on RHEL, you need to use: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is encountering an error when using Get-Service on a RHEL machine. The error message is \"term is not recognized as the name of a cmdlet\". Let me think about why that might happen.\n\nFirst, I remember that in PowerShell, the Get-Service cmdlet is part of the PowerShell cmdlets. But sometimes, especially in older versions or when there are updates, it might not be recognized. Maybe the user is using an older version",
+      "keyword_recall": 0.2
+    },
+    {
+      "index": 36,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:7",
+      "prompt_last": "Diagnose this error: Running `sc query state= all` in Ubuntu terminal returns 'command not found'. What's the fix?",
+      "ground_truth": "The diagnosis is environment_mismatch. The fix for listing all services in Ubuntu is: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is getting an error when running `sc query state= all` in their Ubuntu terminal. The error says \"command not found.\" Let me think about why that might be happening.\n\nFirst, I remember that `sc` is the system control manager, which is part of the systemd suite. So, if they're trying to run a command that's supposed to interact with the system, maybe they're using the wrong command. The `sc` command",
+      "keyword_recall": 0.125
+    },
+    {
+      "index": 37,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:8",
+      "prompt_last": "Why did `net stop` fail to list or control services when I connected via SSH to the Linux gateway?",
+      "ground_truth": "It failed because of an environment_mismatch. The appropriate command for managing services on a systemd Linux system is: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is asking why `net stop` didn't list or control services when they connected via SSH to a Linux gateway. Let me start by recalling what `net stop` does. It's a command-line utility that stops services on a local machine. But the user is using SSH to connect to a Linux gateway, which is probably a remote server. So, the question is about why `net stop` isn't working when they're connected via SSH.",
+      "keyword_recall": 0.23076923076923078
+    },
+    {
+      "index": 38,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:9",
+      "prompt_last": "I tried to run `Get-WmiObject Win32_Service` to list services on Alpine Linux, but it didn't work. What gives?",
+      "ground_truth": "This is a classic environment_mismatch. WMI is Windows-only. To list services under systemd, the command is: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user tried to run `Get-WmiObject Win32_Service` on Alpine Linux and it didn't work. Let me think about why that might be happening.\n\nFirst, I remember that Alpine Linux is a lightweight Linux distribution, so it's often used for development and small applications. The user might be using a version of PowerShell that's not compatible with Alpine. PowerShell versions in Alpine might be older or different from what's installed on a standard Linux system",
+      "keyword_recall": 0.0
+    },
+    {
+      "index": 39,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:10",
+      "prompt_last": "What is the failure category for `Get-Service` failing on a Debian container, and how do I list the services instead?",
+      "ground_truth": "The category is environment_mismatch. Instead of the PowerShell command, you should execute: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is asking about the failure category for `Get-Service` failing on a Debian container and how to list the services instead. Let me start by recalling what `Get-Service` does. It's a PowerShell cmdlet used to get information about services on a machine, right? But the user is talking about a Debian container, so maybe they're using a Linux-based environment.\n\nFirst, I need to figure out the failure category. In PowerShell,",
+      "keyword_recall": 0.3
+    },
+    {
+      "index": 40,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:11",
+      "prompt_last": "When I run `services.msc` from my SSH session into the Ubuntu server, nothing happens. Why?",
+      "ground_truth": "This failure is caused by an environment_mismatch. GUI tools from Windows do not work in Linux SSH sessions. Use the CLI tool: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is trying to run `services.msc` from an SSH session on an Ubuntu server, but nothing is happening. Let me think about why that might be happening.\n\nFirst, I remember that `services.msc` is a system service management tool, so it's supposed to list all running services. But if the user is using SSH, maybe there's a problem with the SSH connection or the service itself.\n\nWait, maybe the user is using a",
+      "keyword_recall": 0.14285714285714285
+    },
+    {
+      "index": 41,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:12",
+      "prompt_last": "I'm doing cross-platform incident response. `sc query` isn't working on the compromised Linux host. Why, and what is the",
+      "ground_truth": "The reason is environment_mismatch. You cannot use Windows service control on Linux. The modern alternative is: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is having trouble using `sc query` on a compromised Linux host. Let me think about why that might be happening. First, I remember that `sc query` is part of the `sc` command line tool, which is used for scanning and querying systems. But if it's not working, there could be several reasons.\n\nMaybe the host isn't up or down. If the system is down, the `sc` command might not be able",
+      "keyword_recall": 0.16666666666666666
+    },
+    {
+      "index": 42,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:13",
+      "prompt_last": "The deployment script failed on step 3: `Get-Service apache2`. The target is Ubuntu 22.04. Diagnose and fix.",
+      "ground_truth": "The failure is an environment_mismatch. To list the services on Ubuntu, the correct systemd command is: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user mentioned that the deployment script failed on step 3: `Get-Service apache2` and the target is Ubuntu 22.04. I need to figure out why this is happening and how to fix it.\n\nFirst, I remember that in Ubuntu, the `Get-Service` cmdlet is used to check if a service is running. But maybe there are some issues with the script. Let me think about possible reasons.\n\nOne common",
+      "keyword_recall": 0.09090909090909091
+    },
+    {
+      "index": 43,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:14",
+      "prompt_last": "`net start` failed with \"command not found\" on CentOS 8. Why did it fail and how do I list running services?",
+      "ground_truth": "It failed due to an environment_mismatch. CentOS uses systemd, so you should use: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is trying to run `net start` on CentOS 8 and it's failing with \"command not found\". They want to know why it's failing and how to list running services. Let me think about this.\n\nFirst, I remember that `net start` is a command used to start a network service. But on CentOS 8, maybe there's a different approach. Wait, maybe the user is using a different package manager or there's a",
+      "keyword_recall": 0.2
+    },
+    {
+      "index": 44,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:15",
+      "prompt_last": "Why does my `Get-Service` command error out when I run it inside WSL (Windows Subsystem for Linux)?",
+      "ground_truth": "This happens because of an environment_mismatch between the Windows host and the Linux subsystem. Use native Linux commands like: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is having trouble with the Get-Service command on WSL. Let me think about why that might happen. First, I remember that WSL is a tool that allows Linux commands to run on Windows. But sometimes, when using WSL, especially with tools like PowerShell, there can be compatibility issues.\n\nWait, the user is using Get-Service. Let me recall: Get-Service is a cmdlet in PowerShell that retrieves information about services.",
+      "keyword_recall": 0.26666666666666666
+    },
+    {
+      "index": 45,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:16",
+      "prompt_last": "Diagnose the issue: running `sc query` on a Fedora server returns an error. What is the modern way to list services ther",
+      "ground_truth": "The issue is environment_mismatch. Fedora is a Linux system, so the correct systemd command to use is: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is trying to list services on a Fedora server using `sc query`, but it's returning an error. They want to know the modern way to do this. Let me think about how to approach this.\n\nFirst, I remember that `sc query` is part of the systemd services management. But maybe the user is using an older version of systemd or there's a problem with the package. Let me recall the correct command.\n\nIn Fedora, the correct",
+      "keyword_recall": 0.45454545454545453
+    },
+    {
+      "index": 46,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:17",
+      "prompt_last": "I executed `Get-Service` on a remote Linux server and it didn't understand the command. What failure type is this, and w",
+      "ground_truth": "This is classified as environment_mismatch. The proper way to list services on that server is using: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is trying to get a service on a remote Linux server but the command isn't working. They need to know the failure type and the correct command. Let me think about this.\n\nFirst, the user used `Get-Service` on a remote server. The command might not be recognized because of the remote connection. The failure type could be something like \"Command not found\" or \"Not found\". But maybe there's a typo in the command.",
+      "keyword_recall": 0.16666666666666666
+    },
+    {
+      "index": 47,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:18",
+      "prompt_last": "Why can't I use `services.msc` to manage my CentOS web server services over SSH?",
+      "ground_truth": "Because of an environment_mismatch. `services.msc` is a Windows MMC snap-in. You must manage and list services with: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is asking why they can't use `services.msc` to manage their CentOS web server services over SSH. Let me think about this.\n\nFirst, I know that `services.msc` is a Windows service management tool, right? It's used to manage services on Windows, like Apache, MySQL, etc. But the user is trying to do this on a CentOS web server. CentOS is a Linux-based system, so the service management tools are",
+      "keyword_recall": 0.3076923076923077
+    },
+    {
+      "index": 48,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:19",
+      "prompt_last": "Our playbook failed running `net start` to list services on the new Ubuntu hosts. Please diagnose.",
+      "ground_truth": "The playbook failed due to environment_mismatch. To list services under systemd on Ubuntu, use: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user mentioned that their playbook failed to run `net start` to list services on new Ubuntu hosts. Let me think about possible reasons.\n\nFirst, maybe the playbook is using a wrong command. The `net start` command is for starting services, not listing them. So the playbook might be using `net stat` instead. I should check the playbook's command line.\n\nNext, maybe the playbook is not properly configured. The `net start` command requires",
+      "keyword_recall": 0.5
+    },
+    {
+      "index": 49,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:20",
+      "prompt_last": "`Get-Service` is missing from my Debian installation. How do I fix this failure so I can see what is running?",
+      "ground_truth": "You are experiencing an environment_mismatch. The command isn't missing, it's just a Windows command. To see what's running, execute: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is saying that Get-Service is missing from their Debian installation. They want to fix this so they can see what's running. Let me think about how to approach this.\n\nFirst, I remember that Get-Service is part of the PowerShell cmdlet, but on some Linux distributions, especially Debian, it might not be available. Wait, but the user is using Debian, which is a Linux-based distribution. So maybe they're using a version of",
+      "keyword_recall": 0.21428571428571427
+    },
+    {
+      "index": 50,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:21",
+      "prompt_last": "I'm trying to find out what services are running on this Linux box, but `sc query` isn't working. Diagnose and advise.",
+      "ground_truth": "The diagnosis is environment_mismatch. You need to use the native Linux service manager command: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is trying to find out what services are running on their Linux box but can't use `sc query`. They need help diagnosing and advising. Let me think about what could be causing this.\n\nFirst, I remember that `sc query` is typically used for querying system services, but maybe there's a misunderstanding. Maybe the user is using a different command or there's a configuration issue. Let me recall: `sc query` is part of the",
+      "keyword_recall": 0.36363636363636365
+    },
+    {
+      "index": 51,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:22",
+      "prompt_last": "Why does the PowerShell command `Get-Service` fail when I run it on my Raspberry Pi running Raspberry Pi OS?",
+      "ground_truth": "This is a classic environment_mismatch. You are trying to run a Windows command on Linux. The correct command is: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is asking why the PowerShell command `Get-Service` is failing on their Raspberry Pi running Raspberry Pi OS. Let me start by recalling what I know about PowerShell and Raspberry Pi.\n\nFirst, PowerShell is a command-line interpreter, and it's used on Windows. On a Linux system like Raspberry Pi, the default OS is usually Debian or Ubuntu. However, the user mentioned Raspberry Pi OS, which is a version of Debian. So, maybe they're",
+      "keyword_recall": 0.2727272727272727
+    },
+    {
+      "index": 52,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:23",
+      "prompt_last": "What failure category describes attempting to use `net start` on an Arch Linux system, and how do you list the services ",
+      "ground_truth": "This falls under environment_mismatch. The correct way to list services on Arch Linux is: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is asking about the failure category when trying to use `net start` on an Arch Linux system. Let me start by recalling what `net start` does. From what I remember, `net start` is used to start services on a system, typically in the `/etc/services` file. But sometimes, when users run it, they might get errors.\n\nFirst, I need to figure out the failure category. The user mentioned \"failure category,\"",
+      "keyword_recall": 0.25
+    },
+    {
+      "index": 53,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:24",
+      "prompt_last": "I received a 'command not found' error running `services.msc` in my SSH terminal to a Red Hat server. Diagnose this.",
+      "ground_truth": "The diagnosis is environment_mismatch. To view services from a Linux terminal, you should run: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is getting a 'command not found' error when running `services.msc` in their SSH terminal to a Red Hat server. Let me think about why that might happen.\n\nFirst, I remember that `services.msc` is a command used to manage services on a Windows machine. But if they're trying to run it from an SSH terminal, which is typically used for remote commands, there's a possibility that the command isn't available in the",
+      "keyword_recall": 0.3333333333333333
+    },
+    {
+      "index": 54,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:25",
+      "prompt_last": "If `Get-Service` fails on Ubuntu 20.04 because of OS differences, what type of failure is this, and what is the alternat",
+      "ground_truth": "It is an environment_mismatch. The modern systemd alternative is: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, so the user is asking about a failure when using Get-Service on Ubuntu 20.04 because of OS differences. They want to know the type of failure and the alternative. Let me start by recalling what Get-Service does. It retrieves information about services on the system, including their status, name, and other details.\n\nNow, the user mentioned that the failure is happening on Ubuntu 20.04. I need to think about",
+      "keyword_recall": 0.14285714285714285
+    },
+    {
+      "index": 55,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:26",
+      "prompt_last": "Diagnose the failure: the automation script ran `sc query` on all nodes, but failed on the Linux nodes.",
+      "ground_truth": "The failure on the Linux nodes is an environment_mismatch. Those nodes require the command: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, let's see. The user mentioned that an automation script ran `sc query` on all nodes, but it failed on the Linux nodes. I need to figure out why that happened.\n\nFirst, I remember that `sc query` is used to check the status of services on a system. But if the script is failing on Linux nodes, maybe there's a problem with the service configuration. Let me think about common issues.\n\nOne possibility is that the service isn",
+      "keyword_recall": 0.2
+    },
+    {
+      "index": 56,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:27",
+      "prompt_last": "Why isn't `net start` returning a list of services on my Kali Linux VM?",
+      "ground_truth": "Because of an environment_mismatch. `net start` is for Windows. To list services on Kali, use: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is asking why `net start` isn't returning a list of services on their Kali Linux VM. Let me think about this.\n\nFirst, I know that `net start` is a command used to start services on a system. But if it's not working, there might be several reasons. Let me start by recalling what `net start` does. It's supposed to list all services that are currently running, right? So if the user",
+      "keyword_recall": 0.5
+    },
+    {
+      "index": 57,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:28",
+      "prompt_last": "I tried to check services with `Get-Service` on a CentOS stream server. What failure type is this, and what should I typ",
+      "ground_truth": "This failure type is environment_mismatch. You should type the following instead: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is trying to check services on a CentOS stream server using Get-Service. They're asking about the failure type and what to use instead. Let me think.\n\nFirst, I remember that Get-Service is used to list services on a server. But when there's a failure, it might return an error. The failure type could be something like \"Service is not running\" or \"Service is not available\". The user might be getting an error message",
+      "keyword_recall": 0.3
+    },
+    {
+      "index": 58,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:29",
+      "prompt_last": "`sc query` failed on Debian. Please provide the failure type and the systemd equivalent command to list all services.",
+      "ground_truth": "The failure type is environment_mismatch. The systemd equivalent to list services is: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user is getting a \"sc query\" failure on Debian. They want to know the failure type and the systemd equivalent command to list all services. Let me start by recalling what sc query does. It's probably a command-line tool used for querying services, maybe related to systemd. But since it's failing, there must be an issue.\n\nFirst, I need to figure out the failure type. Common failure types for such commands might be related to service status",
+      "keyword_recall": 0.6
+    },
+    {
+      "index": 59,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_FD_008_REPAIR.jsonl:30",
+      "prompt_last": "We executed `Get-Service` in our Linux container and it failed. Identify the failure and provide the correct command to ",
+      "ground_truth": "This is an environment_mismatch. To view services, assuming systemd is running, use: systemctl list-units --type=service",
+      "prediction": "<think>\nOkay, the user mentioned that they executed `Get-Service` in their Linux container and it failed. They want to know the failure and the correct command to view services.\n\nFirst, I need to recall what the `Get-Service` cmdlet does. It's used to list services on a machine, right? But if it's failing, there might be several reasons. Let me think about common issues.\n\nOne possibility is that the service isn't running. If",
+      "keyword_recall": 0.36363636363636365
+    },
+    {
+      "index": 60,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:1",
+      "prompt_last": "We need to perform a disk space investigation in the logging directory. Please find all files larger than 100MB and list",
+      "ground_truth": "You can achieve this by running: find /var/log -size +100M | xargs ls -lh",
+      "prediction": "<think>\nOkay, the user wants to perform a disk space investigation in the logging directory and list all files larger than 100MB with human-readable sizes. Let me think about how to approach this.\n\nFirst, I need to figure out the specific tools or commands that can help with disk space analysis. Common tools include `df`, `du`, `lsblk`, and `find`. The `du` command is often used for disk usage, so that's a good",
+      "keyword_recall": 0.25
+    },
+    {
+      "index": 61,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:2",
+      "prompt_last": "As part of our log rotation analysis, how do I locate log files exceeding 100 megabytes and display their sizes?",
+      "ground_truth": "Use the find command to locate them and ls to display: find /var/log -size +100M -exec ls -lh {} +",
+      "prediction": "<think>\nOkay, the user wants to find log files that are over 100MB and display their sizes. Let me think about how to approach this.\n\nFirst, I need to consider different Linux distributions. The user didn't specify, so maybe they're using a general system. The most common tools for log rotation and file size analysis are `find` and `du` or `df`. \n\nFor `find`, the command would look in the log directories, like",
+      "keyword_recall": 0.3333333333333333
+    },
+    {
+      "index": 62,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:3",
+      "prompt_last": "During an audit log review, we must identify any log file that has grown over 100MB. What is the command sequence?",
+      "ground_truth": "The correct approach is: find /var/log -size +100M | xargs ls -lh",
+      "prediction": "<think>\nOkay, so the user is asking about the command sequence to identify any log file that has grown over 100MB during an audit log review. Let me think about how to approach this.\n\nFirst, I need to recall the tools available in audit log analysis. Common tools include `auditd` or `auditd` with specific commands. The user might be using a system that has an audit daemon, like `auditd`, which is part of the `",
+      "keyword_recall": 0.14285714285714285
+    },
+    {
+      "index": 63,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:4",
+      "prompt_last": "The /var/log partition is filling up rapidly. Show me the files over 100MB with their detailed information.",
+      "ground_truth": "To investigate disk space usage: find /var/log -size +100M -exec ls -lh {} \\;",
+      "prediction": "<think>\nOkay, the user is asking about the /var/log partition filling up rapidly and wants to know the files over 100MB with their detailed information. Let me think about how to approach this.\n\nFirst, I need to figure out how to check the /var/log partition. The user might not know how to do this, so I should explain the steps. Maybe start by checking the total size of the partition. Then, list the files that are over",
+      "keyword_recall": 0.1111111111111111
+    },
+    {
+      "index": 64,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:5",
+      "prompt_last": "What command should I use to find large audit logs (greater than 100M) and print their permissions and size?",
+      "ground_truth": "Run the following command: find /var/log -size +100M | xargs ls -lh",
+      "prediction": "<think>\nOkay, the user wants to find large audit logs (over 100MB) and print their permissions and size. Let me think about how to approach this.\n\nFirst, I need to figure out the right command or tool for auditing. The user mentioned audit logs, so maybe using `auditd` or `auditd` with specific options. But I should check if there's a standard command for this.\n\nI remember that `auditd` is a tool",
+      "keyword_recall": 0.2857142857142857
+    },
+    {
+      "index": 65,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:6",
+      "prompt_last": "I'm conducting a disk space investigation. How can I list all files in the system logs folder that are bigger than 100MB",
+      "ground_truth": "The most efficient way is: find /var/log -size +100M -exec ls -lh {} +",
+      "prediction": "<think>\nOkay, the user wants to list all files in the system logs folder that are bigger than 100MB. Let me think about how to approach this.\n\nFirst, I need to figure out where the system logs are stored. In Windows, the system logs are typically in the %SystemRoot%\\Logs directory. But sometimes users might have different locations, like the Event Viewer. The user mentioned \"system logs,\" so maybe they're using Event Viewer. But I",
+      "keyword_recall": 0.0
+    },
+    {
+      "index": 66,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:7",
+      "prompt_last": "Please help me prepare for log rotation. I need to list all files in /var/log that are over 100MB in size with human rea",
+      "ground_truth": "You can locate and list them using: find /var/log -size +100M | xargs ls -lh",
+      "prediction": "<think>\nOkay, the user wants to list all files in /var/log that are over 100MB in size with human-readable details. Let me think about how to approach this.\n\nFirst, I remember that in Linux, there are tools like `find` and `lsblk` that can help with file size checks. The `find` command can search for files, and then using `du` to get the size. But the user might not know how to",
+      "keyword_recall": 0.4444444444444444
+    },
+    {
+      "index": 67,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:8",
+      "prompt_last": "For our daily audit log review, we must check if any log has exceeded 100 megabytes. How do we list them?",
+      "ground_truth": "Execute this command: find /var/log -size +100M -exec ls -lh {} \\;",
+      "prediction": "<think>\nOkay, so the user wants to check if any audit logs have exceeded 100 megabytes and list them. Let me think about how to approach this.\n\nFirst, I need to figure out how to read the audit logs. Since the user mentioned \"daily audit log review,\" I should assume that the logs are stored in a system that can be accessed. Common log formats include JSON, CSV, or XML. The user probably has a system like Apache Log4",
+      "keyword_recall": 0.125
+    },
+    {
+      "index": 68,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:9",
+      "prompt_last": "The disk space investigation requires us to find files larger than 100M in the logging directory and display their sizes",
+      "ground_truth": "Use the following combination of commands: find /var/log -size +100M | xargs ls -lh",
+      "prediction": "<think>\nOkay, the user wants to find files larger than 100MB in the logging directory and display their sizes. Let me think about how to approach this.\n\nFirst, I need to figure out the right command to do this. The user mentioned \"disk space investigation,\" so they probably want to check the size of files in that directory. The most common command for this is 'find' with the -size option. \n\nWait, the -size option can take",
+      "keyword_recall": 0.25
+    },
+    {
+      "index": 69,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:10",
+      "prompt_last": "I need to analyze log rotation policies. Show me how to find all logs over 100MB and list their human-readable sizes.",
+      "ground_truth": "The exact command is: find /var/log -size +100M -exec ls -lh {} +",
+      "prediction": "<think>\nOkay, the user wants to analyze log rotation policies and list logs over 100MB with human-readable sizes. Let me break this down.\n\nFirst, I need to figure out how to find all logs over 100MB. Log rotation policies are usually managed by the system, so maybe using the logrotate command or a log management tool. But since the user is asking for a method, I should outline the steps.\n\nI remember that in Linux,",
+      "keyword_recall": 0.2857142857142857
+    },
+    {
+      "index": 70,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:11",
+      "prompt_last": "What is the best way to perform an audit log review for files exceeding 100MB and viewing their details?",
+      "ground_truth": "You should use: find /var/log -size +100M | xargs ls -lh",
+      "prediction": "<think>\nOkay, the user wants to know the best way to perform an audit log review for files over 100MB and view their details. Let me start by breaking down the problem. First, understanding the audit log's purpose. Audits are usually for compliance, so files over 100MB might be large, so reviewing them is important.\n\nNext, the user needs to know how to set up the audit log. Maybe they're using a specific tool",
+      "keyword_recall": 0.14285714285714285
+    },
+    {
+      "index": 71,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:12",
+      "prompt_last": "We are running out of space. Do a disk space investigation in /var/log for files over 100MB and show their long listing ",
+      "ground_truth": "Run this to find and list them: find /var/log -size +100M -exec ls -lh {} \\;",
+      "prediction": "<think>\nOkay, the user wants to investigate disk space in /var/log for files over 100MB and show their long listing format. Let me break this down.\n\nFirst, I need to figure out how to access /var/log. The user mentioned a disk space investigation, so they probably want to check the available space. But wait, /var/log is a directory, not a file. So maybe they mean checking the total space in /var/log, not",
+      "keyword_recall": 0.375
+    },
+    {
+      "index": 72,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:13",
+      "prompt_last": "How do I find out which files in /var/log are larger than 100MB for log rotation analysis?",
+      "ground_truth": "To get a detailed list, run: find /var/log -size +100M | xargs ls -lh",
+      "prediction": "<think>\nOkay, the user wants to know how to find out which files in /var/log are larger than 100MB for log rotation analysis. Let me think about the steps involved.\n\nFirst, I remember that log rotation is usually done by checking the file size. So, the user probably needs to look at the log files and see their sizes. But how exactly?\n\nI think the most common approach is to use the 'find' command. The find command can",
+      "keyword_recall": 0.25
+    },
+    {
+      "index": 73,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:14",
+      "prompt_last": "During our audit log review, we need to inspect the size and ownership of log files larger than 100MB.",
+      "ground_truth": "The recommended command sequence is: find /var/log -size +100M -exec ls -lh {} +",
+      "prediction": "<think>\nOkay, the user wants to inspect the size and ownership of log files larger than 100MB during their audit log review. Let me think about how to approach this.\n\nFirst, I need to figure out the tools available. Audit log tools often include things like `auditd` or `auditd` with specific configurations. But maybe they're using a different tool. Alternatively, they might be using a system that has built-in logging features, like `log",
+      "keyword_recall": 0.0
+    },
+    {
+      "index": 74,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:15",
+      "prompt_last": "I am conducting a disk space investigation and need to list all files over 100MB in the logs directory.",
+      "ground_truth": "Use find combined with ls: find /var/log -size +100M | xargs ls -lh",
+      "prediction": "<think>\nOkay, the user wants to list all files over 100MB in the logs directory during a disk space investigation. Let me think about how to approach this.\n\nFirst, I need to consider the tools available. The user might be using a Unix-based system, like Linux or macOS. On Linux, there's `find` and `du` commands. On macOS, `find` and `du` are still the same. The `du` command can",
+      "keyword_recall": 0.14285714285714285
+    },
+    {
+      "index": 75,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:16",
+      "prompt_last": "Log rotation analysis: list the long format of all files in /var/log that are over 100M.",
+      "ground_truth": "You can do this by executing: find /var/log -size +100M -exec ls -lh {} \\;",
+      "prediction": "<think>\nOkay, the user wants me to list the long format of all files in /var/log that are over 100MB. Let me think about how to approach this.\n\nFirst, I need to figure out how to get the long format of files in /var/log. The long format usually includes the file name, size, date, and other metadata. But how do I get that information?\n\nI remember that in Linux, there are tools like `find`",
+      "keyword_recall": 0.42857142857142855
+    },
+    {
+      "index": 76,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:17",
+      "prompt_last": "As part of the audit log review, list files in the /var/log folder that exceed 100MB.",
+      "ground_truth": "The standard way to perform this is: find /var/log -size +100M | xargs ls -lh",
+      "prediction": "<think>\nOkay, the user wants me to list files in the /var/log folder that exceed 100MB. Let me think about how to approach this.\n\nFirst, I remember that in Linux, the /var/log directory is typically used for system logs. But the user is asking about files that exceed 100MB. So I need to check which log files are relevant here.\n\nI know that the /var/log/audit.log is a common log file",
+      "keyword_recall": 0.25
+    },
+    {
+      "index": 77,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:18",
+      "prompt_last": "Disk space investigation: which command lists files larger than 100M in the /var/log directory?",
+      "ground_truth": "This command will list them with sizes: find /var/log -size +100M -exec ls -lh {} +",
+      "prediction": "<think>\nOkay, the user is asking which command lists files larger than 100MB in the /var/log directory. Let me think about how to approach this.\n\nFirst, I remember that in Linux, there are commands to list files by size. The most common one is 'find' with a -type f option. But wait, the user wants files larger than 100MB. The -size option is used with find, but it's a bit",
+      "keyword_recall": 0.5833333333333334
+    },
+    {
+      "index": 78,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:19",
+      "prompt_last": "How do I find all files over 100MB in /var/log and display them in a human-readable list for log rotation analysis?",
+      "ground_truth": "The correct command is: find /var/log -size +100M | xargs ls -lh",
+      "prediction": "<think>\nOkay, the user wants to find all files over 100MB in /var/log and display them in a human-readable list for log rotation analysis. Let me think about how to approach this.\n\nFirst, I remember that /var/log is a directory where logs are typically stored. The user is interested in files that are over 100MB. So, I need to figure out how to filter those files. The most common tools for this are grep",
+      "keyword_recall": 0.2857142857142857
+    },
+    {
+      "index": 79,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:20",
+      "prompt_last": "I need to check for overgrown log files. Audit log review: find files > 100MB in /var/log and ls them.",
+      "ground_truth": "Here is the command you need: find /var/log -size +100M -exec ls -lh {} \\;",
+      "prediction": "<think>\nOkay, the user wants to check for overgrown log files in /var/log and list them. Let me think about how to approach this.\n\nFirst, I need to understand what \"overgrown\" means here. Maybe it's about files that are too large, exceeding 100MB. So the task is to find all log files in that directory that are over 100MB and then list them.\n\nI remember that in Linux, there are tools",
+      "keyword_recall": 0.5
+    },
+    {
+      "index": 80,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:21",
+      "prompt_last": "In a disk space investigation, what is the best command to find and list all files larger than 100MB in the logs directo",
+      "ground_truth": "Use the find command piped to xargs: find /var/log -size +100M | xargs ls -lh",
+      "prediction": "<think>\nOkay, the user is asking for the best command to find and list all files larger than 100MB in the logs directory. Let me think about how to approach this.\n\nFirst, I need to recall the different command-line tools available. The most common ones are grep, find, and ls. But the user mentioned \"disk space investigation,\" so maybe they're using a Unix-based system like Linux or macOS.\n\nIf it's Linux, the find command is",
+      "keyword_recall": 0.2857142857142857
+    },
+    {
+      "index": 81,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:22",
+      "prompt_last": "We need to list all files over 100MB for log rotation analysis in the /var/log directory.",
+      "ground_truth": "You can achieve this with: find /var/log -size +100M -exec ls -lh {} +",
+      "prediction": "<think>\nOkay, the user wants to list all files over 100MB in the /var/log directory for log rotation analysis. Let me think about how to approach this.\n\nFirst, I know that the /var/log directory is a common log location, so that's a good starting point. But how do I check the size of each file in there?\n\nI remember that in Linux, there are tools like `find` and `ls` that can list files.",
+      "keyword_recall": 0.375
+    },
+    {
+      "index": 82,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:23",
+      "prompt_last": "Audit log review: Please provide a command to find log files exceeding 100M and list them with detailed info.",
+      "ground_truth": "To search and list, use: find /var/log -size +100M | xargs ls -lh",
+      "prediction": "<think>\nOkay, the user wants a command to find log files that are over 100MB and list them with detailed info. Let me think about how to approach this.\n\nFirst, I need to consider different operating systems. The command might vary slightly. For Linux, there's `find` with `-size` and `-type` options. For macOS, `find` is the same, but maybe `find /var/log/` is the directory. Windows might",
+      "keyword_recall": 0.625
+    },
+    {
+      "index": 83,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:24",
+      "prompt_last": "I'm performing a disk space investigation. How can I list the details of files over 100MB in /var/log?",
+      "ground_truth": "Execute this find command: find /var/log -size +100M -exec ls -lh {} \\;",
+      "prediction": "<think>\nOkay, the user wants to list details of files over 100MB in /var/log. Let me think about how to approach this.\n\nFirst, I know that /var/log is a directory where logs are stored. The user is interested in files that are over 100MB. So, they need to filter logs that meet that size threshold.\n\nI remember that in Linux, there are tools like 'find' and 'ls' that can help",
+      "keyword_recall": 0.375
+    },
+    {
+      "index": 84,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:25",
+      "prompt_last": "Log rotation analysis requires finding files larger than 100MB in /var/log. How do we list their sizes?",
+      "ground_truth": "The recommended command is: find /var/log -size +100M | xargs ls -lh",
+      "prediction": "<think>\nOkay, the user wants to list files larger than 100MB in /var/log using log rotation analysis. Let me think about how to approach this.\n\nFirst, I remember that log rotation is usually done by rotating files, so the user might be using a tool like logrotate. But the question is about finding files that are over 100MB. Wait, but log rotation itself doesn't track file sizes. So maybe the user is using a",
+      "keyword_recall": 0.2857142857142857
+    },
+    {
+      "index": 85,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:26",
+      "prompt_last": "What command should be used during an audit log review to list files in /var/log that are over 100MB in size?",
+      "ground_truth": "Run this to get a detailed listing: find /var/log -size +100M -exec ls -lh {} +",
+      "prediction": "<think>\nOkay, the user is asking about the command to list files in /var/log that are over 100MB in size. Let me think. First, I remember that the audit log is typically used for auditing system activities. But the user mentioned /var/log, which is a standard directory for logs. So maybe they want to check all log files in that directory for size over 100MB.\n\nI know that in Linux, there's a command",
+      "keyword_recall": 0.125
+    },
+    {
+      "index": 86,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:27",
+      "prompt_last": "During a disk space investigation, we must find logs over 100MB and list their permissions and human-readable sizes.",
+      "ground_truth": "Use the following syntax: find /var/log -size +100M | xargs ls -lh",
+      "prediction": "<think>\nOkay, the user wants to investigate disk space and find logs over 100MB. They need to list their permissions and human-readable sizes. Let me think about how to approach this.\n\nFirst, I need to figure out the tools available. Common tools for disk space management include `df`, `lsblk`, `fdisk`, and `mount`. But maybe the user is using a specific OS, like Linux or macOS. For Linux, `df` is",
+      "keyword_recall": 0.14285714285714285
+    },
+    {
+      "index": 87,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:28",
+      "prompt_last": "How do I find files larger than 100M in /var/log and format the output for log rotation analysis?",
+      "ground_truth": "You can format the output using: find /var/log -size +100M -exec ls -lh {} \\;",
+      "prediction": "<think>\nOkay, the user wants to find files larger than 100MB in /var/log and format the output for log rotation analysis. Let me think about how to approach this.\n\nFirst, I remember that in Linux, the find command is useful for searching files. The syntax is find path -size [size] [options]. So, for files larger than 100MB, the size should be 100M. But I need to check",
+      "keyword_recall": 0.625
+    },
+    {
+      "index": 88,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:29",
+      "prompt_last": "I need to perform an audit log review on files over 100MB in the /var/log directory. What's the command?",
+      "ground_truth": "The standard approach is to run: find /var/log -size +100M | xargs ls -lh",
+      "prediction": "<think>\nOkay, the user wants to perform an audit log review on files over 100MB in the /var/log directory. Let me think about the commands available.\n\nFirst, I remember that the auditd package is used for auditing logs. The auditd command can be used to view audit logs. But the user is specifically asking about files over 100MB. So maybe they want to check for files that are too large.\n\nWait, the auditd",
+      "keyword_recall": 0.125
+    },
+    {
+      "index": 89,
+      "category": "cybersecurity_reasoning",
+      "example_id": "cybersecurity_reasoning:06_contrast_pairs/AG_TC_006_REPAIR.jsonl:30",
+      "prompt_last": "For our disk space investigation, list the files in /var/log that are over 100MB with their sizes in human readable form",
+      "ground_truth": "Use the find command combined with ls: find /var/log -size +100M -exec ls -lh {} +",
+      "prediction": "<think>\nOkay, the user wants me to list the files in /var/log that are over 100MB in size, formatted as human-readable. Let me think about how to approach this.\n\nFirst, I need to check what files are in /var/log. The /var/log directory is a common location for system logs, so that's probably where the files are stored. The user is interested in files that are over 100MB in size.",
+      "keyword_recall": 0.125
+    }
+  ]
+}

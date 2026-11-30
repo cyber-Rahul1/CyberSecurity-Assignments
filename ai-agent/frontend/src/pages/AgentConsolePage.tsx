@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, Bot, User, BookOpen, Layers, Terminal, Sparkles, Copy, Check, Shield, Cpu, RefreshCw } from 'lucide-react';
+import { Send, Bot, User, BookOpen, Layers, Terminal, Sparkles, Copy, Check, Shield, Cpu, RefreshCw, Loader2 } from 'lucide-react';
 import { sendChatMessage } from '../services/api';
 import { ChatMessage, RetrievedReference } from '../types';
 
@@ -136,17 +136,14 @@ export const AgentConsolePage: React.FC = () => {
             </div>
           ))}
 
-          {/* User Request Requirement: Spinning Robot Icon instead of generic loader */}
+          {/* Loading state with clean circular spinner */}
           {isLoading && (
             <div className="flex items-start space-x-3.5 animate-fadeIn">
               <div className="p-2.5 rounded-xl bg-gradient-to-br from-emerald-500/20 via-cyan-500/20 to-blue-500/20 border border-cyan-500/40 text-cyan-300 shadow-lg shadow-cyan-500/15">
-                <Bot className="w-5 h-5 text-cyan-400 animate-spin" />
+                <Bot className="w-5 h-5 text-cyan-400" />
               </div>
               <div className="p-4 rounded-2xl rounded-tl-sm bg-[#0D1221]/90 backdrop-blur-md border border-cyan-500/30 text-xs text-slate-300 flex items-center space-x-3 shadow-md shadow-cyan-500/5">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-500"></span>
-                </span>
+                <Loader2 className="w-4 h-4 text-cyan-400 animate-spin flex-shrink-0" />
                 <span className="font-mono text-cyan-300 font-medium">Generating response with fine-tuned adapter...</span>
               </div>
             </div>
@@ -173,7 +170,7 @@ export const AgentConsolePage: React.FC = () => {
             >
               {isLoading ? (
                 <>
-                  <Bot className="w-4 h-4 animate-spin text-slate-950" />
+                  <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
                   <span>Thinking...</span>
                 </>
               ) : (

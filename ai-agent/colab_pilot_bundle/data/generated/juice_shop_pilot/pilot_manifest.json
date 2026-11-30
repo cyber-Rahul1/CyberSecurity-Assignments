@@ -1,0 +1,34 @@
+{
+  "selected_challenges": [
+    {
+      "key": "errorHandlingChallenge",
+      "name": "Error Handling",
+      "category": "Security Misconfiguration",
+      "difficulty": 1
+    },
+    {
+      "key": "privacyPolicyChallenge",
+      "name": "Privacy Policy",
+      "category": "Miscellaneous",
+      "difficulty": 1
+    },
+    {
+      "key": "scoreBoardChallenge",
+      "name": "Score Board",
+      "category": "Miscellaneous",
+      "difficulty": 1
+    },
+    {
+      "key": "passwordHashLeakChallenge",
+      "name": "Password Hash Leak",
+      "category": "Sensitive Data Exposure",
+      "difficulty": 2
+    },
+    {
+      "key": "restfulXssChallenge",
+      "name": "API-only XSS",
+      "category": "XSS",
+      "difficulty": 3
+    }
+  ]
+}

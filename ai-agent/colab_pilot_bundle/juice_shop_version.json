@@ -1,0 +1,5 @@
+{
+  "upstream": "https://github.com/juice-shop/juice-shop.git",
+  "commit": "c9f99228d9d56afb5f5ca7925376292f7fa44b13",
+  "node_version": "v24.15.0"
+}

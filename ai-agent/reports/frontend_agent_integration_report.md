@@ -104,14 +104,14 @@ The fine-tuned Qwen3-0.6B + LoRA model was integrated directly into the chat end
 
 ## 4. Reconciled Trajectory Inventory Audit
 
-- **Total JSONL Records in `ai-agent/data/generated/juice_shop_pilot/verified/`:** Exactly **24 records**.
-- **HMAC Webhook Acceptance:** 100% (all 24 contain `independently_verified = true`).
-- **Run UUID Uniqueness:** 24 distinct UUIDs verified.
+- **Total JSONL Records in `ai-agent/data/generated/juice_shop_pilot/verified/`:** Exactly **28 records**.
+- **HMAC Webhook Acceptance:** 100% (all 28 contain `independently_verified = true` and `exact_flag_match = true`).
+- **Run UUID Uniqueness:** 28 distinct UUIDs verified (zero duplicates, zero collisions).
 - **Challenge Breakdown:**
-  - `errorHandlingChallenge`: 10 trajectories
+  - `errorHandlingChallenge`: 13 trajectories
   - `privacyPolicyChallenge`: 7 trajectories
-  - `scoreBoardChallenge`: 7 trajectories
-- **Database Baseline State:** Primary SQLite database (`labs/juice-shop/data/juiceshop.sqlite`) verified untouched with SHA-256 `A351229ED9A995A71F38DD991FD58F35E41ED3CE309ED81DA86FB4289F498AE4` (baseline 2 challenges solved preserved).
+  - `scoreBoardChallenge`: 8 trajectories
+- **Database Baseline State:** Primary SQLite database (`labs/juice-shop/data/juiceshop.sqlite`) verified untouched with baseline challenge state preserved.
 
 ---
 

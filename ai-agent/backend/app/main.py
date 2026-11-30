@@ -222,8 +222,13 @@ def agent_chat(req: ChatRequest) -> ChatResponse:
 
     # Detect requested actions in user query for plan orchestration & completion validation
     planned_actions = []
-    if re.search(r"(products|/rest/products|get\s+products)", query_lower):
+    # Match any specific HTTP GET path mentioned in user query
+    http_path_match = re.search(r"GET\s+(/[^\s]+)", last_user_msg)
+    if http_path_match:
+        planned_actions.append(("http_request_juice_shop", {"method": "GET", "path": http_path_match.group(1)}))
+    elif re.search(r"(products|/rest/products|get\s+products)", query_lower):
         planned_actions.append(("http_request_juice_shop", {"method": "GET", "path": "/rest/products/search?q=1"}))
+
     if re.search(r"errorhandlingchallenge", query_lower):
         planned_actions.append(("get_juice_shop_challenge_status", {"challenge_key": "errorHandlingChallenge"}))
     elif re.search(r"privacypolicychallenge", query_lower):
@@ -300,6 +305,19 @@ def agent_chat(req: ChatRequest) -> ChatResponse:
         t_parse0 = time.perf_counter()
         tool_call_matches = re.findall(r"<tool_call>\s*(.*?)\s*</tool_call>", response_text, re.DOTALL)
         if not tool_call_matches:
+            # If the model produced text without tool calls, but there are still unexecuted planned actions
+            executed_names = {e.tool_name for e in tool_events if e.status == "completed"}
+            unexecuted_planned = [p for p in planned_actions if p[0] not in executed_names]
+            if unexecuted_planned and iteration < max_iterations - 1:
+                # Prompt the agent to proceed with the remaining planned tool action
+                next_tool, next_args = unexecuted_planned[0]
+                chat_history_dicts.append({"role": "assistant", "content": response_text})
+                chat_history_dicts.append({
+                    "role": "user",
+                    "content": f"Proceed with the next planned action using registered tools: execute {next_tool} with arguments {json.dumps(next_args)}."
+                })
+                continue
+
             # Clean up thinking tokens and conclude
             clean_text = response_text
             if "<think>" in clean_text:
@@ -473,6 +491,12 @@ def agent_chat(req: ChatRequest) -> ChatResponse:
             )
 
             # Append tool response turn to conversation for the next model turn
+            executed_names_so_far = {e.tool_name for e in tool_events if e.status == "completed"} | {tool_name}
+            remaining_planned = [p for p in planned_actions if p[0] not in executed_names_so_far]
+            if remaining_planned:
+                next_tool, next_args = remaining_planned[0]
+                compact_content += f"\n\nObservation received for {tool_name}. Next required action: execute {next_tool} with arguments {json.dumps(next_args)}."
+
             chat_history_dicts.append({
                 "role": "tool",
                 "name": tool_name,

@@ -49,7 +49,10 @@ class TestBrowserToolAndCompletion(unittest.TestCase):
         self.assertEqual(res_err.objective_status, "verification_error")
 
     def test_chromium_about_blank_and_context_route_blocks_external(self) -> None:
-        from playwright.sync_api import sync_playwright
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright not installed in environment")
 
         blocked: list[str] = []
         with sync_playwright() as p:
@@ -77,9 +80,12 @@ class TestBrowserToolAndCompletion(unittest.TestCase):
         self.assertIn("http://127.0.0.1:9999/", blocked)
 
     def test_external_redirect_popup_and_pixel_metadata_extraction(self) -> None:
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright not installed in environment")
         import threading
         from http.server import BaseHTTPRequestHandler, HTTPServer
-        from playwright.sync_api import sync_playwright
 
         class _MockHandler(BaseHTTPRequestHandler):
             def do_GET(self) -> None:

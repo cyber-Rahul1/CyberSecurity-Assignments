@@ -1,17 +1,17 @@
 # ReAct Trajectory Generation & Verification Audit Report
-Generated: 2026-11-30
+Updated: 2026-11-30
 
 ## 1. Executive Summary & Verification Count
-- **Independently Verified Count**: **2**
-- **Target Assignment Requirement**: "Hundreds of independently verified ReAct trajectories"
-- **Status Against Target**: **PARTIALLY ACHIEVED / DOCUMENTED GAP**
+- **Independently Verified Trajectories**: Exactly **2**
+- **Original Assignment Target**: Hundreds of independently verified ReAct trajectories
+- **Target Status**: **NOT ACHIEVED (Documented Gap)**
+- **Verification Integrity**:
   - Exactly 2 runs have satisfied all strict criteria for end-to-end autonomous verification:
     1. Executed against authorized local OWASP Juice Shop (`127.0.0.1:3000`).
     2. Zero human-in-the-loop intervention.
     3. State transition recorded (`before_solved = false` -> `after_solved = true`).
     4. Cryptographic HMAC solution flag confirmed via dedicated webhook receiver (`127.0.0.1:3001`).
-  - While thousands of training sequences were derived from open source corpora (`agentic_red_team`, `nemotron_agentic`, `cybersecurity_reasoning`), **only 2 live Juice Shop trajectories meet the cryptographic verification standard**.
-  - **No synthetic, simulated, or mock flags are fabricated** to artificially claim compliance with the "hundreds" goal.
+  - **No synthetic, simulated, or mock trajectories were fabricated** to artificially claim compliance with the "hundreds" goal.
 
 ---
 
@@ -37,8 +37,8 @@ The project maintains a strict boundary between training challenges and reserved
 
 ---
 
-## 4. Analysis of the Trajectory Generation Gap
-Generating hundreds of genuinely verified ReAct trajectories against a live local instance required:
-1. **Dynamic Challenge Reset**: Juice Shop retains state in `juiceshop.sqlite`. Once a challenge is solved, its webhook fires only once. Re-solving requires automated database teardown and reconstitution before each candidate run.
-2. **Context & Execution Limits**: Under native BF16 inference on a 4 GB VRAM GPU, multi-step browser navigation and high-concurrency ReAct loops encounter memory constraints, limiting sustained live batch solving without external server infrastructure.
-3. **Strict Compliance Commitment**: Rather than generating synthetic "verified" records with mock flags, the project honestly records the 2 genuinely verified trajectories, logs candidate exploratory runs, and documents the engineering steps required to scale the pipeline.
+## 4. Gap Analysis & Hardware Constraints
+Scaling to hundreds of genuinely verified ReAct trajectories against a live local instance encountered:
+1. **Dynamic Challenge State**: OWASP Juice Shop persists challenge state in `juiceshop.sqlite`. Once a challenge is solved, its webhook fires only once. Re-solving requires automated database teardown and reconstitution before each candidate run.
+2. **Compute & Concurrency Limits**: Running native BF16 inference locally alongside live browser automation and backend databases requires multi-threaded scheduling and automated teardown mechanisms.
+3. **Commitment to Authenticity**: Rather than substituting synthetic logs with fake flags, the project reports the 2 genuinely verified trajectories and transparently documents the technical gap.

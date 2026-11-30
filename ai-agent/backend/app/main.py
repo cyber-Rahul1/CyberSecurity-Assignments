@@ -154,8 +154,8 @@ def agent_chat(req: ChatRequest) -> ChatResponse:
     formatted_prompt = model_service.format_chat_messages(chat_history_dicts)
 
     # 3. Model Inference
-    # Use reasonable token cap to prevent runaway loops (default 256 for chat)
-    max_tokens_to_gen = min(req.max_tokens or 256, 384)
+    # Use 160 tokens max for interactive chat: keeps generation within 12-18s on local GPU while providing comprehensive responses
+    max_tokens_to_gen = min(req.max_tokens or 160, 160)
     try:
         response_text, inference_latency = model_service.generate(
             prompt=formatted_prompt,

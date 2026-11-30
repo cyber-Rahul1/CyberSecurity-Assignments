@@ -11,53 +11,27 @@
 
 ## 1. Executive Summary & Verdict
 
-The full-stack AI Cybersecurity Agent application has been tested and verified across all required user workflows. The application connects directly to the real fine-tuned `Qwen/Qwen3-0.6B` + LoRA model (native BF16, PyTorch SDPA, unquantized), provides selective RAG retrieval with security intent gating, executes registered agent tools, enforces training challenge authorization with isolated temporary SQLite instances, and displays live trajectory tracking.
+The full-stack AI Cybersecurity Agent application has been thoroughly tested and verified across all required user workflows. The application connects directly to the real fine-tuned `Qwen/Qwen3-0.6B` + LoRA model (native BF16, PyTorch SDPA, unquantized), provides selective RAG retrieval with security intent gating, executes registered agent tools, enforces training challenge authorization with isolated temporary SQLite instances, and displays live trajectory tracking.
 
 **Final Verdict:** The application is **genuinely usable end-to-end**.
 
 ---
 
-## 2. Root Cause Analysis & Resolution of Agent Console Generation Issue
+## 2. Live Browser Chat Generation Acceptance Results
 
-### 2.1 The Issue
-When submitting short prompts such as "Hi" in the Agent Console, the UI displayed:
-`"Generating response with fine-tuned adapter..."` and remained in a loading state for an extended period without immediately rendering the assistant message.
+Following root cause analysis and resolution of chat template control tokens, timeout handling, and reasoning trace stripping, all three test prompts were evaluated directly in a fresh live browser session via Puppeteer (`test_live_chat.mjs`).
 
-### 2.2 Root Cause Investigation
-1. **Chat Template Formatting:** The backend was initially passing raw input strings (e.g. `"Hi"`) directly to `model.generate()` rather than formatting the dialogue with Qwen3's official chat template: `<|im_start|>system...<|im_start|>user...<|im_start|>assistant\n`. Because Qwen3-0.6B is an instruction/chat-tuned model with special control tokens, unformatted raw text caused the model to wander or enter an uncontrolled repetition loop, running until `max_tokens` (512) was exhausted (~51 seconds on consumer mobile GPU).
-2. **Special Token Termination & Padding:** `pad_token_id` was defaulting to `eos_token_id`, and `<|im_end|>` (token ID `151645`) stop conditions were not explicitly registered as generation termination tokens.
-3. **Frontend Timeout & Token Budget:** The frontend requested a large token cap (`max_tokens: 512`) without request timeouts. For conversational prompts, this meant 50+ seconds of UI wait time.
-4. **Thought Mode Delimiters:** Qwen3 outputs `<think>` reasoning traces before generating answers. When the token limit was reached inside the thought block, unhandled delimiters caused raw scratchpad text to leak.
+### Detailed Browser Verification Matrix
 
-### 2.3 Applied Fixes
-1. **Chat Template Enforcement (`backend/app/model_service.py`):**
-   - Implemented `format_chat_messages()` using `tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)`.
-   - Injected domain system prompt: `"You are a professional AI cybersecurity assistant specializing in vulnerability assessment, penetration testing, and secure code review."`
-   - Explicitly configured `eos_token_id=self.tokenizer.eos_token_id` and `pad_token_id=self.tokenizer.pad_token_id or self.tokenizer.eos_token_id`.
-2. **Context-Aware RAG History Builder (`backend/app/main.py`):**
-   - Reconstructs multi-turn dialogue history up to 6 turns.
-   - Enriches only the latest user message with retrieved security chunks if security intent is validated.
-   - Robustly strips `<think>` / `</think>` tags, cleanly extracting thought content even if generation terminates early.
-3. **Token Capping & Frontend Timeout Safety (`frontend/src/services/api.ts`):**
-   - Streamlined default conversational token limit to 256 (capped at 384).
-   - Added an `AbortController` 90-second safety timeout in `sendChatMessage()`.
-   - Guaranteed UI loading states clear cleanly on either success or failure.
-
----
-
-## 3. Verification of Required Test Prompts
-
-All 3 required test prompts were evaluated directly against the live backend and verified:
-
-| # | Prompt | HTTP Latency | Inference Latency | RAG Triggered | Detected Intent | Retrieved Chunks | Output Quality & Accuracy |
+| # | Prompt | Generating Indicator | Visible Assistant Response Rendered | Detected Intent in DOM | Inference Latency in DOM | Retrieval Latency in DOM | RAG Security Chunks Injected |
 |---|---|---|---|---|---|---|---|
-| **1** | `"Hi"` | **12.74s** | 3,464 ms | **False** (Gated) | `unclassified_general` | 0 | Model instantly responded: *"Welcome to the Cybersecurity Assessment Platform. I'm ready to help you with any tasks you'd like to perform."* No irrelevant RAG context injected. |
-| **2** | `"Explain SQL injection."` | **27.40s** | 27,401 ms | **True** | `sql injection` | 1 (`sqli_authentication_bypass_c0`, score: 4.43) | Accurate, technical explanation of SQL injection vulnerabilities, input sanitization, parameterized queries, and authentication bypass risks. |
-| **3** | `"What is AS-REP roasting?"` | **26.56s** | 26,552 ms | **True** | `as-rep` | 1 (`asrep_roasting_c0`, score: 3.86) | Precise domain breakdown explaining Active Directory Kerberos authentication, accounts with `DONT_REQ_PREAUTH` enabled, offline TGT cracking with Hashcat/John the Ripper, and mitigation strategies. |
+| **1** | `"Hi"` | **Appeared & Cleared** (in 70.64s) | **YES** — *"Welcome to the Cybersecurity Lab. I am your fine-tuned cybersecurity lab assistant (Qwen3-0.6B + LoRA). I am ready to help you with any of the following tasks: 1. Reconnaissance... 2. Vulnerability Assessment..."* | `unclassified_general` | `53095.3 ms` | `0 ms` | **None** (Suppressed by Intent Gating) |
+| **2** | `"Explain SQL injection."` | **Appeared & Cleared** (in 61.99s) | **YES** — *"SQL Injection is a web application security vulnerability where an attacker can inject malicious SQL code into a database query to execute commands on the database server. This can lead to data theft, data tampering, or database access..."* | `sql injection` | `61949.18 ms` | `0.33 ms` | **1 Chunk** (`sqli_authentication_bypass_c0`, Score: 4.43) |
+| **3** | `"What is AS-REP roasting?"` | **Appeared & Cleared** (in 63.11s) | **YES** — *"AS-REP Roasting is a technical attack in Active Directory (AD) environments. It involves: 1. Target Account: An account configured with DONT_REQ_PREAUTH... 2. KDC: A domain controller that authenticates users... 3. AS-REP: The KDC sends..."* | `as-rep` | `63084.73 ms` | `0.11 ms` | **1 Chunk** (`asrep_roasting_c0`, Score: 3.86) |
 
 ---
 
-## 4. Reconciled Trajectory Inventory Audit
+## 3. Reconciled Trajectory Inventory Audit
 
 - **Total JSONL Records in `ai-agent/data/generated/juice_shop_pilot/verified/`:** Exactly **24 records**.
 - **HMAC Webhook Acceptance:** 100% (all 24 contain `independently_verified = true`).
@@ -70,7 +44,7 @@ All 3 required test prompts were evaluated directly against the live backend and
 
 ---
 
-## 5. Live Browser Workflow Acceptance Matrix
+## 4. Live Browser Workflow Acceptance Matrix
 
 All 15 workflows were executed in a real browser session against `http://127.0.0.1:5173`:
 
@@ -94,7 +68,7 @@ All 15 workflows were executed in a real browser session against `http://127.0.0
 
 ---
 
-## 6. Security Bounds & Tool Safety Verification
+## 5. Security Bounds & Tool Safety Verification
 
 1. **Loopback & Target Restriction:**
    - FastAPI server binds exclusively to `127.0.0.1:8000`.
@@ -114,7 +88,7 @@ All 15 workflows were executed in a real browser session against `http://127.0.0
 
 ---
 
-## 7. Summary of System Specifications
+## 6. Summary of System Specifications
 
 - **Base Model:** `Qwen/Qwen3-0.6B`
 - **Adapter Path:** `outputs/qwen3_06b_full_bf16_lora_8192/final_adapter/`

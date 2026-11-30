@@ -159,6 +159,28 @@ export const AgentConsolePage: React.FC = () => {
       {/* Right Inspector Drawer */}
       <div className="w-80 border-l border-[#1F293D] bg-[#0E131F] flex flex-col justify-between p-4 overflow-y-auto">
         <div className="space-y-6">
+          {/* Registered Tools Drawer */}
+          <div>
+            <h3 className="text-xs uppercase font-bold text-slate-400 tracking-wider flex items-center space-x-2">
+              <Terminal className="w-3.5 h-3.5 text-cyan-400" />
+              <span>Registered Tools</span>
+            </h3>
+            <div className="mt-3 p-3 rounded-lg bg-[#141B2D] border border-[#1F293D] text-xs space-y-2 font-mono">
+              <div className="flex items-center space-x-2 text-cyan-300">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span>nmap_port_scan</span>
+              </div>
+              <div className="flex items-center space-x-2 text-cyan-300">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span>http_request_juice_shop</span>
+              </div>
+              <div className="flex items-center space-x-2 text-cyan-300">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span>get_juice_shop_challenge_status</span>
+              </div>
+            </div>
+          </div>
+
           <div>
             <h3 className="text-xs uppercase font-bold text-slate-400 tracking-wider flex items-center space-x-2">
               <Layers className="w-3.5 h-3.5 text-cyan-400" />

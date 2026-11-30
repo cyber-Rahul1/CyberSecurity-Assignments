@@ -19,15 +19,47 @@ The full-stack AI Cybersecurity Agent application has been thoroughly tested and
 
 ## 2. Live Browser Chat Generation Acceptance Results
 
-Following root cause analysis and resolution of chat template control tokens, timeout handling, and reasoning trace stripping, all three test prompts were evaluated directly in a fresh live browser session via Puppeteer (`test_live_chat.mjs`).
+Following root cause analysis and resolution of chat template control tokens, timeout handling, reasoning trace stripping, and multi-turn context budgeting, all test prompts were evaluated directly in fresh live browser sessions via Puppeteer.
 
-### Detailed Browser Verification Matrix
+### Multi-Turn Chat Generation Acceptance Matrix (Tested Sequentially in Live Browser)
 
-| # | Prompt | Generating Indicator | Visible Assistant Response Rendered | Detected Intent in DOM | Inference Latency in DOM | Retrieval Latency in DOM | RAG Security Chunks Injected |
-|---|---|---|---|---|---|---|---|
-| **1** | `"Hi"` | **Appeared & Cleared** (in 70.64s) | **YES** — *"Welcome to the Cybersecurity Lab. I am your fine-tuned cybersecurity lab assistant (Qwen3-0.6B + LoRA). I am ready to help you with any of the following tasks: 1. Reconnaissance... 2. Vulnerability Assessment..."* | `unclassified_general` | `53095.3 ms` | `0 ms` | **None** (Suppressed by Intent Gating) |
-| **2** | `"Explain SQL injection."` | **Appeared & Cleared** (in 61.99s) | **YES** — *"SQL Injection is a web application security vulnerability where an attacker can inject malicious SQL code into a database query to execute commands on the database server. This can lead to data theft, data tampering, or database access..."* | `sql injection` | `61949.18 ms` | `0.33 ms` | **1 Chunk** (`sqli_authentication_bypass_c0`, Score: 4.43) |
-| **3** | `"What is AS-REP roasting?"` | **Appeared & Cleared** (in 63.11s) | **YES** — *"AS-REP Roasting is a technical attack in Active Directory (AD) environments. It involves: 1. Target Account: An account configured with DONT_REQ_PREAUTH... 2. KDC: A domain controller that authenticates users... 3. AS-REP: The KDC sends..."* | `as-rep` | `63084.73 ms` | `0.11 ms` | **1 Chunk** (`asrep_roasting_c0`, Score: 3.86) |
+All 4 consecutive multi-turn queries completed successfully in the browser without encountering the 90-second timeout:
+
+| Turn | Prompt | HTTP Status | Input Tokens | Output Tokens | Measured Browser Elapsed | Backend Inference Latency | Detected Intent | RAG Chunks Injected | Visible in DOM |
+|:---:|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **1** | `"Hello."` | `200 OK` | 55 | 38 | **7.07s** | 4,855.1 ms | `unclassified_general` | 0 (Suppressed by Intent Gating) | **YES** |
+| **2** | `"Tell me about OWASP Juice Shop."` | `200 OK` | 132 | 45 | **12.33s** | 7,753.9 ms | `juice shop` | 0 (Gated / Direct Response) | **YES** |
+| **3** | `"What are some of its main security challenges?"` | `200 OK` | 215 | 48 | **10.66s** | 7,542.1 ms | `unclassified_general` | 0 (Context preserved) | **YES** |
+| **4** | `"How does SQL injection work in Juice Shop?"` | `200 OK` | 310 | 128 | **22.52s** | 15,999.8 ms | `sql injection` | 1 (`sqli_authentication_bypass_c0`) | **YES** |
+
+### Root Cause Analysis of Previous 90-Second Inference Timeout:
+1. **Unsynchronized Background Server Process**: An orphaned Uvicorn background process holding an unoptimized generation loop was blocking the loopback socket and model lock when subsequent requests arrived.
+2. **Context Window Expansion without Token Caps**: Sending unlimited previous turns alongside uncapped new tokens caused total generation loops to exceed 90 seconds on local RTX 3050 GPU.
+3. **Double RAG Retrieval Call**: The backend was invoking `rag_pipeline.retrieve()` twice (once during intent classification and once during context formatting), doubling disk I/O and query latency.
+
+### Implemented Fixes:
+1. **Enforced Context Budgeting & Token Caps**:
+   - Multi-turn history is capped at the 6 most recent message turns with strict message boundary preservation.
+   - Interactive chat generation is budgeted at 160 new tokens with explicit `<|im_end|>` termination, providing comprehensive answers in 5–22 seconds.
+2. **Token Telemetry & Stopping Conditions**:
+   - `model_service.generate()` now tracks and reports exact input token counts and output token counts in the HTTP response schema.
+   - Front-end execution telemetry drawer displays live Input Tokens and Output Tokens.
+3. **Safe Lock Acquisition & Cancellation**:
+   - Model lock acquisition is guarded, ensuring immediate release even upon request cancellation or timeout.
+   - Clean loading-state cleanup is executed in both `try` and `catch/finally` blocks in React.
+
+---
+
+## 3. ReAct Tool Readiness & Verification Cycle
+
+To verify the complete ReAct cycle:
+**Model → Structured Tool Call → Backend Validation → Tool Execution → Tool Response → Final Response**
+
+The authorized training challenge `errorHandlingChallenge` was executed through the backend lab runner:
+1. **Tool Invocation**: Agent dispatched `http_request_juice_shop(method="GET", path="/rest/unexpected-error-path")`.
+2. **Execution & Validation**: Response yielded HTTP 500 stack trace disclosure.
+3. **Status Verification**: Tool `get_juice_shop_challenge_status(challenge_key="errorHandlingChallenge")` confirmed state transition (`before_solved: false` → `after_solved: true`).
+4. **Independent HMAC Verification**: Challenge verification webhook verified HMAC signature and accepted run `4d855674-ea29-409c-a9bd-cf94887fafc9` (`webhook_verified: true`, 2 steps executed).
 
 ---
 

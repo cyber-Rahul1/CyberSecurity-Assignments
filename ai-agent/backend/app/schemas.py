@@ -63,6 +63,8 @@ class ChatResponse(BaseModel):
     intent: Optional[str] = None
     inference_latency_ms: float = 0.0
     retrieval_latency_ms: float = 0.0
+    input_tokens: int = 0
+    output_tokens: int = 0
 
 
 class KnowledgeQueryRequest(BaseModel):

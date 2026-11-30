@@ -124,13 +124,14 @@ class ModelService:
         prompt: str,
         max_new_tokens: int = 512,
         temperature: float = 0.0,
-    ) -> Tuple[str, float]:
+    ) -> Tuple[str, float, int, int]:
         if not self.is_loaded or self.model is None or self.tokenizer is None:
             self.load_model()
 
         t0 = time.perf_counter()
         with self.model_lock:
             inputs = self.tokenizer(prompt, return_tensors="pt").to(self.device)
+            input_token_count = int(inputs.input_ids.shape[1])
             with torch.no_grad():
                 outputs = self.model.generate(
                     **inputs,
@@ -141,10 +142,11 @@ class ModelService:
                     eos_token_id=self.tokenizer.eos_token_id,
                 )
             generated_tokens = outputs[0][inputs.input_ids.shape[1]:]
+            output_token_count = int(len(generated_tokens))
             result_text = self.tokenizer.decode(generated_tokens, skip_special_tokens=True)
 
         latency_ms = (time.perf_counter() - t0) * 1000
-        return result_text.strip(), round(latency_ms, 2)
+        return result_text.strip(), round(latency_ms, 2), input_token_count, output_token_count
 
     def get_status(self) -> Dict[str, Any]:
         vram_alloc = 0.0

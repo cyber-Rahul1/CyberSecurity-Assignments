@@ -20,6 +20,8 @@ export const AgentConsolePage: React.FC = () => {
   const [useRag, setUseRag] = useState(true);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
+  const [lastTokens, setLastTokens] = useState<{ input: number; output: number } | null>(null);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim() || isLoading) return;
@@ -29,6 +31,10 @@ export const AgentConsolePage: React.FC = () => {
     setMessages(updatedMessages);
     setInput('');
     setIsLoading(true);
+    setReferences([]);
+    setLastIntent(null);
+    setLastLatency(null);
+    setLastTokens(null);
 
     try {
       const response = await sendChatMessage(updatedMessages, undefined, useRag);
@@ -39,6 +45,12 @@ export const AgentConsolePage: React.FC = () => {
         inference: response.inference_latency_ms,
         retrieval: response.retrieval_latency_ms,
       });
+      if (response.input_tokens !== undefined && response.output_tokens !== undefined) {
+        setLastTokens({
+          input: response.input_tokens,
+          output: response.output_tokens,
+        });
+      }
     } catch (err: any) {
       setMessages((prev) => [
         ...prev,
@@ -242,6 +254,18 @@ export const AgentConsolePage: React.FC = () => {
                 <span className="text-slate-400">Retrieval Latency</span>
                 <span className="text-slate-200 font-mono">
                   {lastLatency ? `${lastLatency.retrieval} ms` : '-'}
+                </span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-slate-400">Input Tokens</span>
+                <span className="text-slate-200 font-mono">
+                  {lastTokens ? `${lastTokens.input}` : '-'}
+                </span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-slate-400">Output Tokens</span>
+                <span className="text-slate-200 font-mono">
+                  {lastTokens ? `${lastTokens.output}` : '-'}
                 </span>
               </div>
             </div>

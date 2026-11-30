@@ -43,6 +43,8 @@ export interface ChatResponse {
   intent: string | null;
   inference_latency_ms: number;
   retrieval_latency_ms: number;
+  input_tokens?: number;
+  output_tokens?: number;
 }
 
 export interface KnowledgeResponse {

@@ -154,10 +154,10 @@ def agent_chat(req: ChatRequest) -> ChatResponse:
     formatted_prompt = model_service.format_chat_messages(chat_history_dicts)
 
     # 3. Model Inference
-    # Use 160 tokens max for interactive chat: keeps generation within 12-18s on local GPU while providing comprehensive responses
+    # Use 160 tokens max for interactive chat: keeps generation within 5-18s on local GPU while providing comprehensive responses
     max_tokens_to_gen = min(req.max_tokens or 160, 160)
     try:
-        response_text, inference_latency = model_service.generate(
+        response_text, inference_latency, input_tokens, output_tokens = model_service.generate(
             prompt=formatted_prompt,
             max_new_tokens=max_tokens_to_gen,
             temperature=req.temperature,
@@ -184,6 +184,8 @@ def agent_chat(req: ChatRequest) -> ChatResponse:
         intent=intent,
         inference_latency_ms=inference_latency,
         retrieval_latency_ms=retrieval_latency,
+        input_tokens=input_tokens,
+        output_tokens=output_tokens,
     )
 
 

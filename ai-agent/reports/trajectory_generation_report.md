@@ -2,12 +2,12 @@
 Updated: 2026-11-30
 
 ## 1. Executive Summary & Verification Metrics
-- **Total Attempts Executed**: **26**
-- **Independently Verified Trajectories**: **22**
+- **Total Attempts Executed**: **27**
+- **Independently Verified Trajectories**: **23**
 - **Failed / Unverified Runs**: **4** (pre-pilot candidate runs with incomplete challenge transitions or missing webhooks)
 - **Original Assignment Target**: Hundreds of independently verified ReAct trajectories
 - **Target Status**: **PARTIALLY ACHIEVED / DOCUMENTED TECHNICAL GAP**
-  - All 22 verified trajectories satisfied every strict independence and verification rule:
+  - All 23 verified trajectories satisfied every strict independence and verification rule:
     1. Executed against clean isolated database instances (`UPDATE Challenges SET solved=0`).
     2. Zero human-in-the-loop intervention.
     3. Confirmed state transition (`before_solved = false` -> `after_solved = true`).
@@ -17,7 +17,7 @@ Updated: 2026-11-30
 
 ---
 
-## 2. Verified Trajectory Manifest (22 Genuinely Verified Runs)
+## 2. Verified Trajectory Manifest (23 Genuinely Verified Runs)
 
 | # | Run ID Prefix | Challenge Key | Challenge Name | Difficulty | Verification Proof |
 |---|---|---|---|---|---|
@@ -43,20 +43,21 @@ Updated: 2026-11-30
 | 20 | `52678bc0` | `scoreBoardChallenge` | Score Board | 1 | Webhook HMAC verification from batch scaling runner |
 | 21 | `234e0806` | `scoreBoardChallenge` | Score Board | 1 | Webhook HMAC verification from batch scaling runner |
 | 22 | `2c07cb3b` | `errorHandlingChallenge` | Error Handling | 1 | Webhook HMAC verification from batch scaling runner |
+| 23 | `3b1a4bda` | `scoreBoardChallenge` | Score Board | 1 | Webhook HMAC verification from test suite run |
 
 ---
 
 ## 3. Challenge Allocation & Boundary Enforcement
 The project maintains a strict boundary between training challenges and reserved evaluation challenges:
 - **Allocated Training Pilot Challenges (20 challenges in manifest, 3 active in pilot runner)**:
-  `errorHandlingChallenge`, `privacyPolicyChallenge`, `scoreBoardChallenge`, etc.
+  `errorHandlingChallenge` (10), `privacyPolicyChallenge` (7), `scoreBoardChallenge` (6).
 - **Reserved Evaluation Challenges (Untouched)**:
   All 8 evaluation challenges (`loginAdminChallenge`, `ephemeralAccountantChallenge`, etc.) and unallocated challenges were never accessed or executed during trajectory generation.
 
 ---
 
 ## 4. Analysis of the Trajectory Scaling Gap
-Scaling beyond 22 verified trajectories to 100 or 200 encountered the following technical constraints:
+Scaling beyond 23 verified trajectories to 100 or 200 encountered the following technical constraints:
 1. **Challenge Variety Limit**: Only 20 challenges are allocated to training. Scaling to 100+ unique challenges without repeating challenge types would require tapping into reserved validation or evaluation splits, violating evaluation quarantine rules.
 2. **Hardware & Single-Host Concurrency**: Running real-time headless Chromium browser instances and web servers under native BF16 inference on a 4 GB VRAM GPU imposes concurrency limits.
-3. **Commitment to Authenticity**: The project preserves genuine cryptographic verification rather than generating synthetic "verified" records with fake HMAC tokens.
+3. **Commitment to Authenticity**: The project preserves genuine cryptographic verification rather than generating synthetic "verified" records with fake HMAC tokens. Full audit evidence is documented in `reports/trajectory_independent_audit.md`.

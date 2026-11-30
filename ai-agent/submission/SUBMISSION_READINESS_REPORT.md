@@ -10,7 +10,7 @@ Updated: 2026-11-30
 | **Four-Way Model Benchmark** | **FULLY COMPLETED** | Expanded across all 300 held-out balanced tasks with dual perplexity reporting. Fine-tuned model achieved 30.61% token-weighted loss reduction (1.5860 vs 2.2856). |
 | **RAG Improvement & Intent Routing** | **FULLY COMPLETED** | Implemented `SecurityIntentClassifier` and `EnhancedRAGPipeline`. Dev accuracy = 100%, Dev precision = 100%, Dev recall = 80%, retrieval latency = 0.26 ms. Eliminated distractor token penalty. |
 | **Automated Testing Suite** | **FULLY COMPLETED** | 49 tests executed: 46 passed, 3 skipped, 0 failed. (3 Playwright browser tests skipped due to headless environment lacking browser binaries). |
-| **ReAct Trajectories** | **PARTIALLY ACHIEVED (22 Verified)** | Scaled from 2 to **22 independently verified trajectories** using isolated database runner (`agent/verification/isolated_runner.py`). All 22 verified with cryptographic HMAC webhooks. Target of hundreds partially achieved due to training challenge pool size (20 challenges). Zero synthetic flags fabricated. |
+| **ReAct Trajectories** | **PARTIALLY ACHIEVED (23 Verified)** | Scaled from 2 to **23 independently verified trajectories** (audited in `reports/trajectory_independent_audit.md`). All 23 verified with cryptographic HMAC webhooks and zero DB corruption. Target of hundreds partially achieved due to training challenge pool size (20 challenges). Zero synthetic flags fabricated. |
 | **Lab Isolation & Tool Policy** | **FULLY COMPLETED** | Loopback binding (`127.0.0.1:3000`), max 10 steps, 1 MB max response limit, external exfiltration blocked. |
 | **Git Hygiene & Security** | **FULLY COMPLETED** | No secrets or large weights committed (`.env` and `outputs/` ignored). Clean commit history synced to `origin/main`. |
 
@@ -23,7 +23,7 @@ Updated: 2026-11-30
   - Base + Improved RAG: `2.2844` (Corpus PPL: `9.82`, Macro-Avg PPL: `28.53`)
   - Fine-Tuned: `1.5860` (Corpus PPL: `4.88`, Macro-Avg PPL: `15.41`)
   - Fine-Tuned + Improved RAG: `1.5897` (Corpus PPL: `4.90`, Macro-Avg PPL: `15.44`)
-- **Verified Trajectories**: 22 (Target of hundreds partially achieved).
+- **Verified Trajectories**: 23 (Target of hundreds partially achieved).
 - **Test Suite**: 49 executed: 46 passed, 3 skipped, 0 failed.
 
 ---
@@ -35,6 +35,7 @@ Updated: 2026-11-30
   - Expanded 300: `ai-agent/outputs/expanded_eval_results_300.json`
   - Preliminary 30: `ai-agent/outputs/comparison_eval_results.json`
 - Comprehensive Reports:
+  - `ai-agent/reports/trajectory_independent_audit.md`
   - `ai-agent/reports/final_project_report.md`
   - `ai-agent/reports/model_comparison_report.md`
   - `ai-agent/reports/rag_implementation_report.md`

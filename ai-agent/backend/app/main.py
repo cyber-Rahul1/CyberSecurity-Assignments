@@ -220,9 +220,41 @@ def agent_chat(req: ChatRequest) -> ChatResponse:
     def get_iso_now() -> str:
         return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
+    # Detect requested actions in user query for plan orchestration & completion validation
+    planned_actions = []
+    if re.search(r"(products|/rest/products|get\s+products)", query_lower):
+        planned_actions.append(("http_request_juice_shop", {"method": "GET", "path": "/rest/products/search?q=1"}))
+    if re.search(r"errorhandlingchallenge", query_lower):
+        planned_actions.append(("get_juice_shop_challenge_status", {"challenge_key": "errorHandlingChallenge"}))
+    elif re.search(r"privacypolicychallenge", query_lower):
+        planned_actions.append(("get_juice_shop_challenge_status", {"challenge_key": "privacyPolicyChallenge"}))
+    elif re.search(r"scoreboardchallenge", query_lower):
+        planned_actions.append(("get_juice_shop_challenge_status", {"challenge_key": "scoreBoardChallenge"}))
+
+    for p_name, p_args in planned_actions:
+        timeline.append(
+            ExecutionTimelineStep(
+                step_type="task_planning",
+                name=p_name,
+                status="planned",
+                duration_ms=0.0,
+                timestamp=get_iso_now(),
+                details={"planned_arguments": p_args},
+            )
+        )
+
     # ReAct execution loop (strict maximum 3 tool iterations)
     max_iterations = 3
     for iteration in range(max_iterations):
+        # Check if all planned actions have already been completed
+        executed_tool_names = {e.tool_name for e in tool_events if e.status == "completed"}
+        all_planned_done = bool(planned_actions) and all(p[0] in executed_tool_names for p in planned_actions)
+
+        # In iteration > 0, if all planned tools are done or model provided text, we can move to final synthesis
+        if iteration > 0 and all_planned_done:
+            # Let the model synthesize final answer with observation history without tool schemas
+            break
+
         formatted_prompt = model_service.format_chat_messages(
             chat_history_dicts,
             tools=available_tools,
@@ -450,6 +482,22 @@ def agent_chat(req: ChatRequest) -> ChatResponse:
 
         if executed_in_this_round == 0:
             break
+
+    # Completion validation against planned actions
+    if planned_actions:
+        executed_tool_names = {e.tool_name for e in tool_events if e.status == "completed"}
+        for p_name, p_args in planned_actions:
+            if p_name not in executed_tool_names:
+                timeline.append(
+                    ExecutionTimelineStep(
+                        step_type="task_validation",
+                        name=p_name,
+                        status="unattempted",
+                        duration_ms=0.0,
+                        timestamp=get_iso_now(),
+                        details={"planned_arguments": p_args, "reason": "Model loop ended before generating action"},
+                    )
+                )
 
     # If the loop exhausted without final prose, do one final synthesis
     if not final_text and tool_events:

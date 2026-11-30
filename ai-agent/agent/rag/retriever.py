@@ -29,10 +29,20 @@ class BM25Retriever:
         self.term_freqs: List[Counter] = []
         self._build_index()
 
-    @staticmethod
-    def tokenize(text: str) -> List[str]:
-        # Lowercase and extract alphanumeric terms
-        return re.findall(r"\b[a-zA-Z0-9_\-\./#]{2,}\b", text.lower())
+    STOPWORDS = {
+        "a", "an", "the", "and", "or", "of", "to", "in", "on", "at", "by", "for",
+        "with", "about", "against", "between", "into", "through", "during", "before",
+        "after", "above", "below", "from", "up", "down", "is", "are", "was", "were",
+        "be", "been", "being", "have", "has", "had", "do", "does", "did", "doing",
+        "not", "that", "this", "these", "those", "it", "its", "as", "if", "each",
+        "first", "then", "finally", "both", "either", "neither", "using", "use"
+    }
+
+    @classmethod
+    def tokenize(cls, text: str) -> List[str]:
+        # Lowercase, extract terms, and filter common English stopwords
+        raw_tokens = re.findall(r"\b[a-zA-Z0-9_\-\./#]{2,}\b", text.lower())
+        return [t for t in raw_tokens if t not in cls.STOPWORDS]
 
     def _build_index(self) -> None:
         total_len = 0

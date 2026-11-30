@@ -39,6 +39,14 @@ class EnhancedRAGPipeline:
             return []
 
         raw_results = self.retriever.retrieve(query, top_k=self.top_k, min_score=self.min_relevance_score)
+
+        # Context alignment: If the primary detected intent is Juice Shop / web challenge,
+        # prevent injecting unrelated domain chunks (such as Active Directory / AS-REP roasting)
+        if "juice" in cat.lower() or "shop" in cat.lower():
+            filtered = [r for r in raw_results if r.chunk.category in {"juice_shop", "web_security"}]
+            if filtered:
+                return filtered
+
         return raw_results
 
     def augment_prompt(self, user_prompt: str) -> str:

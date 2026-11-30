@@ -136,29 +136,44 @@ def agent_chat(req: ChatRequest) -> ChatResponse:
                         )
                     )
 
-    # 2. Build Prompt Context
-    prompt_to_model = last_user_msg
-    if rag_triggered:
-        prompt_to_model = rag_pipeline.context_builder.inject_context(
-            last_user_msg,
-            [r for r in rag_pipeline.retrieve(last_user_msg)],
-        )
+    # 2. Build Prompt Context and Chat History
+    chat_history_dicts = []
+    # Include up to last 6 messages for context
+    recent_msgs = req.messages[-6:]
+    for m in recent_msgs:
+        if m.role == "user" and m.content == last_user_msg and rag_triggered:
+            # Inject RAG context into the latest query
+            enriched_user_msg = rag_pipeline.context_builder.inject_context(
+                last_user_msg,
+                [r for r in rag_pipeline.retrieve(last_user_msg)],
+            )
+            chat_history_dicts.append({"role": "user", "content": enriched_user_msg})
+        else:
+            chat_history_dicts.append({"role": m.role, "content": m.content})
+
+    formatted_prompt = model_service.format_chat_messages(chat_history_dicts)
 
     # 3. Model Inference
+    # Use reasonable token cap to prevent runaway loops (default 256 for chat)
+    max_tokens_to_gen = min(req.max_tokens or 256, 384)
     try:
         response_text, inference_latency = model_service.generate(
-            prompt=prompt_to_model,
-            max_new_tokens=req.max_tokens,
+            prompt=formatted_prompt,
+            max_new_tokens=max_tokens_to_gen,
             temperature=req.temperature,
         )
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Inference error: {exc}")
 
-    # Remove hidden <think> tokens if model generated them
+    # Remove hidden <think> tokens if model generated them or if still thinking
     clean_text = response_text
-    if "<think>" in clean_text and "</think>" in clean_text:
-        parts = clean_text.split("</think>", 1)
-        clean_text = parts[1].strip()
+    if "<think>" in clean_text:
+        if "</think>" in clean_text:
+            parts = clean_text.split("</think>", 1)
+            clean_text = parts[1].strip()
+        else:
+            # Model ran out of tokens while in thought mode, extract the thought or provide clean summary
+            clean_text = clean_text.replace("<think>", "").strip()
 
     return ChatResponse(
         conversation_id=conv_id,

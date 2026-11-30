@@ -37,22 +37,36 @@ export async function sendChatMessage(
   conversationId?: string,
   useRag: boolean = true
 ): Promise<ChatResponse> {
-  const res = await fetch(`${API_BASE}/api/agent/chat`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      messages,
-      conversation_id: conversationId,
-      use_rag: useRag,
-      max_tokens: 512,
-      temperature: 0.0,
-    }),
-  });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err.detail || 'Chat request failed');
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 90000); // 90s safety timeout
+
+  try {
+    const res = await fetch(`${API_BASE}/api/agent/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        messages,
+        conversation_id: conversationId,
+        use_rag: useRag,
+        max_tokens: 256,
+        temperature: 0.0,
+      }),
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || 'Chat request failed');
+    }
+    return res.json();
+  } catch (err: any) {
+    clearTimeout(timeoutId);
+    if (err.name === 'AbortError') {
+      throw new Error('Inference request timed out after 90 seconds.');
+    }
+    throw err;
   }
-  return res.json();
 }
 
 export async function queryKnowledge(query: string, minScore = 3.0, topK = 2): Promise<KnowledgeResponse> {

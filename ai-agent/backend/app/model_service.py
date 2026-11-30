@@ -88,7 +88,43 @@ class ModelService:
 
             return {"status": "loaded", "device": self.device, "sha256": digest}
 
-    def generate(self, prompt: str, max_new_tokens: int = 512, temperature: float = 0.0) -> Tuple[str, float]:
+    def format_chat_messages(self, messages: List[Dict[str, str]], system_prompt: Optional[str] = None) -> str:
+        """Format dialogue using the Qwen3 tokenizer chat template."""
+        if not self.is_loaded or self.tokenizer is None:
+            self.load_model()
+
+        formatted_msgs = []
+        if system_prompt:
+            formatted_msgs.append({"role": "system", "content": system_prompt})
+        elif not any(m.get("role") == "system" for m in messages):
+            formatted_msgs.append({
+                "role": "system",
+                "content": "You are a professional AI cybersecurity assistant specializing in vulnerability assessment, penetration testing, and secure code review."
+            })
+
+        for m in messages:
+            formatted_msgs.append({"role": m["role"], "content": m["content"]})
+
+        try:
+            return self.tokenizer.apply_chat_template(
+                formatted_msgs,
+                tokenize=False,
+                add_generation_prompt=True,
+            )
+        except Exception:
+            # Fallback format if template fails
+            text = ""
+            for m in formatted_msgs:
+                text += f"<|im_start|>{m['role']}\n{m['content']}<|im_end|>\n"
+            text += "<|im_start|>assistant\n"
+            return text
+
+    def generate(
+        self,
+        prompt: str,
+        max_new_tokens: int = 512,
+        temperature: float = 0.0,
+    ) -> Tuple[str, float]:
         if not self.is_loaded or self.model is None or self.tokenizer is None:
             self.load_model()
 
@@ -101,7 +137,8 @@ class ModelService:
                     max_new_tokens=max_new_tokens,
                     do_sample=temperature > 0.0,
                     temperature=temperature if temperature > 0.0 else None,
-                    pad_token_id=self.tokenizer.eos_token_id,
+                    pad_token_id=self.tokenizer.pad_token_id or self.tokenizer.eos_token_id,
+                    eos_token_id=self.tokenizer.eos_token_id,
                 )
             generated_tokens = outputs[0][inputs.input_ids.shape[1]:]
             result_text = self.tokenizer.decode(generated_tokens, skip_special_tokens=True)

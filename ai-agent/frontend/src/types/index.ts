@@ -33,6 +33,7 @@ export interface ChatMessage {
   role: 'user' | 'assistant' | 'system';
   content: string;
   tool_events?: ToolExecutionRecord[];
+  timeline?: ExecutionTimelineStep[];
 }
 
 export interface ToolExecutionRecord {
@@ -42,6 +43,19 @@ export interface ToolExecutionRecord {
   output?: string;
   error?: string;
   duration_ms: number;
+  parse_duration_ms?: number;
+  validation_duration_ms?: number;
+  exec_duration_ms?: number;
+  timestamp?: string;
+}
+
+export interface ExecutionTimelineStep {
+  step_type: string;
+  name: string;
+  status: string;
+  duration_ms: number;
+  timestamp: string;
+  details?: Record<string, any>;
 }
 
 export interface ChatResponse {
@@ -50,6 +64,7 @@ export interface ChatResponse {
   references: RetrievedReference[];
   tool_calls: any[];
   tool_events?: ToolExecutionRecord[];
+  timeline?: ExecutionTimelineStep[];
   rag_triggered: boolean;
   intent: string | null;
   inference_latency_ms: number;

@@ -49,6 +49,7 @@ export const AgentConsolePage: React.FC = () => {
           role: 'assistant',
           content: response.response,
           tool_events: response.tool_events,
+          timeline: response.timeline,
         },
       ]);
       setReferences(response.references);
@@ -198,6 +199,23 @@ export const AgentConsolePage: React.FC = () => {
 
                           {isExpanded && (
                             <div className="p-3.5 space-y-2.5 border-t border-[#1C253B] font-mono text-[11px]">
+                              {/* Timing Breakdown */}
+                              {(evt.parse_duration_ms !== undefined || evt.validation_duration_ms !== undefined || evt.exec_duration_ms !== undefined) && (
+                                <div className="grid grid-cols-3 gap-2 p-2 rounded-lg bg-[#060810] border border-[#1A2234] text-[10px] text-slate-400">
+                                  <div>
+                                    <span className="block text-slate-500">Parse</span>
+                                    <span className="text-cyan-300">{evt.parse_duration_ms ?? 0} ms</span>
+                                  </div>
+                                  <div>
+                                    <span className="block text-slate-500">Validation</span>
+                                    <span className="text-cyan-300">{evt.validation_duration_ms ?? 0} ms</span>
+                                  </div>
+                                  <div>
+                                    <span className="block text-slate-500">Execution</span>
+                                    <span className="text-emerald-300">{evt.exec_duration_ms ?? 0} ms</span>
+                                  </div>
+                                </div>
+                              )}
                               <div>
                                 <span className="text-slate-400 font-semibold block mb-1">Validated Arguments:</span>
                                 <pre className="bg-[#060810] p-2 rounded-lg border border-[#1A2234] text-cyan-300/90 overflow-x-auto whitespace-pre-wrap">

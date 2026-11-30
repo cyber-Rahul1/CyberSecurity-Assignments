@@ -41,6 +41,7 @@ from app.schemas import (
     ChatMessage,
     ChatRequest,
     ChatResponse,
+    ExecutionTimelineStep,
     HealthResponse,
     KnowledgeQueryRequest,
     KnowledgeQueryResponse,
@@ -209,12 +210,17 @@ def agent_chat(req: ChatRequest) -> ChatResponse:
 
     tool_events: List[ToolExecutionRecord] = []
     executed_tool_calls: List[Dict[str, Any]] = []
+    timeline: List[ExecutionTimelineStep] = []
+    seen_tool_invocations = set()
     total_inference_latency = 0.0
     total_input_tokens = 0
     total_output_tokens = 0
     final_text = ""
 
-    # ReAct execution loop (max 3 tool iterations)
+    def get_iso_now() -> str:
+        return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+    # ReAct execution loop (strict maximum 3 tool iterations)
     max_iterations = 3
     for iteration in range(max_iterations):
         formatted_prompt = model_service.format_chat_messages(
@@ -223,6 +229,7 @@ def agent_chat(req: ChatRequest) -> ChatResponse:
         )
 
         max_tokens_to_gen = min(req.max_tokens or 160, 256)
+        t_gen0 = time.perf_counter()
         try:
             response_text, inf_lat, in_tok, out_tok = model_service.generate(
                 prompt=formatted_prompt,
@@ -230,15 +237,37 @@ def agent_chat(req: ChatRequest) -> ChatResponse:
                 temperature=req.temperature,
             )
         except Exception as exc:
+            timeline.append(
+                ExecutionTimelineStep(
+                    step_type="model_generation",
+                    name=f"round_{iteration + 1}_generation",
+                    status="error",
+                    duration_ms=round((time.perf_counter() - t_gen0) * 1000, 2),
+                    timestamp=get_iso_now(),
+                    details={"error": str(exc)},
+                )
+            )
             raise HTTPException(status_code=500, detail=f"Inference error: {exc}")
 
         total_inference_latency += inf_lat
         total_input_tokens += in_tok
         total_output_tokens += out_tok
 
+        timeline.append(
+            ExecutionTimelineStep(
+                step_type="model_generation",
+                name=f"round_{iteration + 1}_generation",
+                status="completed",
+                duration_ms=inf_lat,
+                timestamp=get_iso_now(),
+                details={"input_tokens": in_tok, "output_tokens": out_tok},
+            )
+        )
+
         # Check for structured <tool_call> ... </tool_call> in generation
-        tool_call_match = re.search(r"<tool_call>\s*(.*?)\s*</tool_call>", response_text, re.DOTALL)
-        if not tool_call_match:
+        t_parse0 = time.perf_counter()
+        tool_call_matches = re.findall(r"<tool_call>\s*(.*?)\s*</tool_call>", response_text, re.DOTALL)
+        if not tool_call_matches:
             # Clean up thinking tokens and conclude
             clean_text = response_text
             if "<think>" in clean_text:
@@ -250,61 +279,182 @@ def agent_chat(req: ChatRequest) -> ChatResponse:
             final_text = clean_text
             break
 
-        # Extract structured tool call
-        raw_tc_json = tool_call_match.group(1).strip()
-        try:
-            tc_data = json.loads(raw_tc_json)
-            tool_name = tc_data.get("name")
-            tool_args = tc_data.get("arguments", {})
-            if isinstance(tool_args, str):
-                tool_args = json.loads(tool_args)
-        except Exception as e:
-            # Malformed JSON in tool call
-            final_text = f"Tool call syntax error: {e}"
+        executed_in_this_round = 0
+        for raw_tc_json in tool_call_matches:
+            raw_tc_json = raw_tc_json.strip()
+            parse_duration_ms = round((time.perf_counter() - t_parse0) * 1000, 2)
+            try:
+                tc_data = json.loads(raw_tc_json)
+                tool_name = tc_data.get("name")
+                tool_args = tc_data.get("arguments", {})
+                if isinstance(tool_args, str):
+                    tool_args = json.loads(tool_args)
+            except Exception as e:
+                timeline.append(
+                    ExecutionTimelineStep(
+                        step_type="tool_parse",
+                        name="parse_tool_call",
+                        status="error",
+                        duration_ms=parse_duration_ms,
+                        timestamp=get_iso_now(),
+                        details={"raw": raw_tc_json, "error": str(e)},
+                    )
+                )
+                continue
+
+            timeline.append(
+                ExecutionTimelineStep(
+                    step_type="tool_parse",
+                    name=tool_name or "unknown_tool",
+                    status="validated",
+                    duration_ms=parse_duration_ms,
+                    timestamp=get_iso_now(),
+                    details={"tool_name": tool_name, "arguments": tool_args},
+                )
+            )
+
+            # Check for repetitive duplicate tool invocation
+            tool_key = (tool_name, json.dumps(tool_args, sort_keys=True))
+            if tool_key in seen_tool_invocations:
+                timeline.append(
+                    ExecutionTimelineStep(
+                        step_type="argument_validation",
+                        name=tool_name,
+                        status="rejected",
+                        duration_ms=0.1,
+                        timestamp=get_iso_now(),
+                        details={"reason": "Repetitive tool call detected, skipping duplicate execution"},
+                    )
+                )
+                continue
+            seen_tool_invocations.add(tool_key)
+
+            executed_tool_calls.append({"name": tool_name, "arguments": tool_args})
+
+            # Append assistant tool call turn to conversation
+            chat_history_dicts.append({
+                "role": "assistant",
+                "content": f"<tool_call>\n{json.dumps({'name': tool_name, 'arguments': tool_args})}\n</tool_call>",
+            })
+
+            # Argument validation against registry allowlist
+            t_val0 = time.perf_counter()
+            validation_status = "validated"
+            validation_error = None
+            if not chat_tool_registry.has_tool(tool_name):
+                validation_status = "rejected"
+                validation_error = f"Tool '{tool_name}' is not registered in ToolRegistry"
+
+            val_duration_ms = round((time.perf_counter() - t_val0) * 1000, 2)
+            timeline.append(
+                ExecutionTimelineStep(
+                    step_type="argument_validation",
+                    name=tool_name,
+                    status=validation_status,
+                    duration_ms=val_duration_ms,
+                    timestamp=get_iso_now(),
+                    details={"valid": validation_status == "validated", "error": validation_error},
+                )
+            )
+
+            # Execute tool through allowlist ToolRegistry
+            t_exec0 = time.perf_counter()
+            tool_status = "completed"
+            tool_output = None
+            tool_error = None
+
+            if validation_status == "rejected":
+                tool_status = "rejected"
+                tool_error = validation_error
+                tool_output = f"Execution rejected: {validation_error}"
+            else:
+                try:
+                    tool_output = chat_tool_registry.execute(tool_name, json.dumps(tool_args))
+                except Exception as exc:
+                    tool_status = "error"
+                    tool_error = str(exc)
+                    tool_output = f"Tool execution failed: {exc}"
+
+            exec_duration_ms = round((time.perf_counter() - t_exec0) * 1000, 2)
+            timeline.append(
+                ExecutionTimelineStep(
+                    step_type="tool_execution",
+                    name=tool_name,
+                    status=tool_status,
+                    duration_ms=exec_duration_ms,
+                    timestamp=get_iso_now(),
+                    details={"status": tool_status, "error": tool_error},
+                )
+            )
+
+            tool_events.append(
+                ToolExecutionRecord(
+                    tool_name=tool_name,
+                    arguments=tool_args,
+                    status=tool_status,
+                    output=tool_output,
+                    error=tool_error,
+                    duration_ms=round(parse_duration_ms + val_duration_ms + exec_duration_ms, 2),
+                    parse_duration_ms=parse_duration_ms,
+                    validation_duration_ms=val_duration_ms,
+                    exec_duration_ms=exec_duration_ms,
+                    timestamp=get_iso_now(),
+                )
+            )
+
+            # Truncate / compact oversized tool outputs when passing back to model dialogue history
+            t_ser0 = time.perf_counter()
+            compact_content = tool_output or ""
+            try:
+                parsed_out = json.loads(compact_content)
+                if isinstance(parsed_out, dict) and "body" in parsed_out:
+                    try:
+                        inner_body = json.loads(parsed_out["body"])
+                        if isinstance(inner_body, dict) and "data" in inner_body and isinstance(inner_body["data"], list):
+                            data_list = inner_body["data"]
+                            compact_data = [
+                                {"id": p.get("id"), "name": p.get("name"), "price": p.get("price")}
+                                for p in data_list[:3]
+                            ]
+                            inner_body["data"] = compact_data
+                            inner_body["total_items"] = len(data_list)
+                            parsed_out["body"] = json.dumps(inner_body)
+                            compact_content = json.dumps(parsed_out)
+                    except Exception:
+                        pass
+            except Exception:
+                pass
+
+            if len(compact_content) > 800:
+                compact_content = compact_content[:800] + "... [truncated]"
+
+            ser_duration_ms = round((time.perf_counter() - t_ser0) * 1000, 2)
+            timeline.append(
+                ExecutionTimelineStep(
+                    step_type="tool_response_serialization",
+                    name=tool_name,
+                    status="completed",
+                    duration_ms=ser_duration_ms,
+                    timestamp=get_iso_now(),
+                    details={"bytes": len(compact_content)},
+                )
+            )
+
+            # Append tool response turn to conversation for the next model turn
+            chat_history_dicts.append({
+                "role": "tool",
+                "name": tool_name,
+                "content": compact_content,
+            })
+            executed_in_this_round += 1
+
+        if executed_in_this_round == 0:
             break
 
-        executed_tool_calls.append({"name": tool_name, "arguments": tool_args})
-
-        # Append assistant tool call turn to conversation
-        chat_history_dicts.append({
-            "role": "assistant",
-            "content": f"<tool_call>\n{json.dumps({'name': tool_name, 'arguments': tool_args})}\n</tool_call>",
-        })
-
-        # Execute tool through allowlist ToolRegistry
-        t_exec0 = time.perf_counter()
-        tool_status = "completed"
-        tool_output = None
-        tool_error = None
-        try:
-            tool_output = chat_tool_registry.execute(tool_name, json.dumps(tool_args))
-        except Exception as exc:
-            tool_status = "error"
-            tool_error = str(exc)
-            tool_output = f"Tool execution failed: {exc}"
-
-        exec_duration_ms = round((time.perf_counter() - t_exec0) * 1000, 2)
-        tool_events.append(
-            ToolExecutionRecord(
-                tool_name=tool_name,
-                arguments=tool_args,
-                status=tool_status,
-                output=tool_output,
-                error=tool_error,
-                duration_ms=exec_duration_ms,
-            )
-        )
-
-        # Append tool response turn to conversation for the next model turn
-        chat_history_dicts.append({
-            "role": "tool",
-            "name": tool_name,
-            "content": tool_output or "",
-        })
-
-    # If the loop exhausted without final prose, do one final synthesis if needed
+    # If the loop exhausted without final prose, do one final synthesis
     if not final_text and tool_events:
         final_prompt = model_service.format_chat_messages(chat_history_dicts)
+        t_syn0 = time.perf_counter()
         try:
             syn_text, syn_lat, syn_in, syn_out = model_service.generate(
                 prompt=final_prompt,
@@ -322,8 +472,18 @@ def agent_chat(req: ChatRequest) -> ChatResponse:
                 else:
                     clean_text = clean_text.replace("<think>", "").strip()
             final_text = clean_text
+            timeline.append(
+                ExecutionTimelineStep(
+                    step_type="final_synthesis",
+                    name="summarize_observations",
+                    status="completed",
+                    duration_ms=syn_lat,
+                    timestamp=get_iso_now(),
+                    details={"input_tokens": syn_in, "output_tokens": syn_out},
+                )
+            )
         except Exception:
-            final_text = f"Tool '{tool_events[-1].tool_name}' executed: {tool_events[-1].output}"
+            final_text = f"Executed {len(tool_events)} tool(s). Latest observation: {tool_events[-1].output[:200]}"
 
     return ChatResponse(
         conversation_id=conv_id,
@@ -331,6 +491,7 @@ def agent_chat(req: ChatRequest) -> ChatResponse:
         references=references,
         tool_calls=executed_tool_calls,
         tool_events=tool_events,
+        timeline=timeline,
         rag_triggered=rag_triggered,
         intent=intent,
         inference_latency_ms=round(total_inference_latency, 2),

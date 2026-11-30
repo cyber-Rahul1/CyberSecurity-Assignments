@@ -61,6 +61,19 @@ class ToolExecutionRecord(BaseModel):
     output: Optional[str] = None
     error: Optional[str] = None
     duration_ms: float = 0.0
+    parse_duration_ms: float = 0.0
+    validation_duration_ms: float = 0.0
+    exec_duration_ms: float = 0.0
+    timestamp: Optional[str] = None
+
+
+class ExecutionTimelineStep(BaseModel):
+    step_type: str  # "model_generation" | "tool_parse" | "argument_validation" | "tool_execution" | "tool_response_serialization" | "final_synthesis"
+    name: str
+    status: str     # "generated" | "validated" | "completed" | "error" | "rejected"
+    duration_ms: float
+    timestamp: str
+    details: Optional[Dict[str, Any]] = None
 
 
 class ChatResponse(BaseModel):
@@ -69,6 +82,7 @@ class ChatResponse(BaseModel):
     references: List[RetrievedReference] = []
     tool_calls: List[Dict[str, Any]] = []
     tool_events: List[ToolExecutionRecord] = []
+    timeline: List[ExecutionTimelineStep] = []
     rag_triggered: bool = False
     intent: Optional[str] = None
     inference_latency_ms: float = 0.0

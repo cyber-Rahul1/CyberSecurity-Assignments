@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, Bot, User, BookOpen, Layers, Terminal, Sparkles, Copy, Check } from 'lucide-react';
+import { Send, Bot, User, BookOpen, Layers, Terminal, Sparkles, Copy, Check, Shield, Cpu, RefreshCw } from 'lucide-react';
 import { sendChatMessage } from '../services/api';
 import { ChatMessage, RetrievedReference } from '../types';
 
@@ -54,151 +54,185 @@ export const AgentConsolePage: React.FC = () => {
   };
 
   return (
-    <div className="flex h-full w-full overflow-hidden">
+    <div className="flex h-full w-full overflow-hidden bg-[#06080F]">
       {/* Main Chat Stream */}
-      <div className="flex-1 flex flex-col justify-between h-full bg-[#080B12]">
-        {/* Chat Header */}
-        <div className="p-4 border-b border-[#1F293D] bg-[#0E131F] flex items-center justify-between">
-          <div>
-            <h2 className="text-sm font-bold text-white uppercase tracking-wider flex items-center space-x-2">
-              <Bot className="w-4 h-4 text-cyan-400" />
-              <span>AI Agent Interaction Console</span>
-            </h2>
-            <p className="text-xs text-slate-400">Live native BF16 inference through fine-tuned adapter</p>
+      <div className="flex-1 flex flex-col justify-between h-full relative">
+        {/* Chat Header with Glass Effect */}
+        <div className="px-6 py-4 border-b border-[#1B2438]/80 bg-[#0A0E1C]/80 backdrop-blur-md flex items-center justify-between z-10">
+          <div className="flex items-center space-x-3">
+            <div className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
+              <Bot className="w-5 h-5 text-cyan-400" />
+            </div>
+            <div>
+              <h2 className="text-sm font-bold text-white uppercase tracking-wider flex items-center space-x-2 font-mono">
+                <span>AI Agent Interaction Console</span>
+              </h2>
+              <p className="text-xs text-slate-400 flex items-center space-x-2 mt-0.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Live native BF16 inference through fine-tuned LoRA adapter</span>
+              </p>
+            </div>
           </div>
+
           <div className="flex items-center space-x-3 text-xs">
-            <label className="flex items-center space-x-2 cursor-pointer text-slate-300">
+            <label className="flex items-center space-x-2.5 cursor-pointer text-slate-300 px-3 py-1.5 rounded-lg bg-[#111728] border border-[#1E293B] hover:border-cyan-500/40 transition-colors">
               <input
                 type="checkbox"
                 checked={useRag}
                 onChange={(e) => setUseRag(e.target.checked)}
-                className="rounded border-[#1F293D] bg-[#141B2D] text-cyan-500 focus:ring-0"
+                className="rounded border-[#2A3754] bg-[#0A0E1C] text-cyan-500 focus:ring-0 focus:ring-offset-0 cursor-pointer"
               />
-              <span>Selective RAG</span>
+              <span className="font-medium text-xs">Selective RAG</span>
             </label>
             <button
               onClick={() => setMessages([messages[0]])}
-              className="px-2.5 py-1 rounded bg-[#141B2D] border border-[#1F293D] text-slate-400 hover:text-white"
+              className="px-3 py-1.5 rounded-lg bg-[#111728] border border-[#1E293B] text-slate-400 hover:text-white hover:border-slate-600 transition-colors font-medium text-xs flex items-center space-x-1.5"
             >
-              Clear
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>Clear</span>
             </button>
           </div>
         </div>
 
         {/* Messages Scroll Area */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-4">
+        <div className="flex-1 overflow-y-auto p-6 space-y-5">
           {messages.map((msg, idx) => (
             <div
               key={idx}
-              className={`flex items-start space-x-3 max-w-3xl ${
+              className={`flex items-start space-x-3.5 max-w-4xl transition-all duration-200 ${
                 msg.role === 'user' ? 'ml-auto flex-row-reverse space-x-reverse' : ''
               }`}
             >
+              {/* Message Avatar */}
               <div
-                className={`p-2 rounded-lg flex-shrink-0 ${
+                className={`p-2.5 rounded-xl flex-shrink-0 shadow-lg ${
                   msg.role === 'user'
-                    ? 'bg-cyan-500/10 border border-cyan-500/30 text-cyan-400'
-                    : 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-400'
+                    ? 'bg-gradient-to-br from-cyan-500/20 to-blue-600/30 border border-cyan-500/40 text-cyan-300 shadow-cyan-500/10'
+                    : 'bg-gradient-to-br from-emerald-500/20 to-teal-600/20 border border-emerald-500/40 text-emerald-300 shadow-emerald-500/10'
                 }`}
               >
                 {msg.role === 'user' ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
               </div>
+
+              {/* Message Body */}
               <div
-                className={`group relative p-4 rounded-xl text-sm leading-relaxed border ${
+                className={`group relative p-4 rounded-2xl text-sm leading-relaxed border shadow-md transition-all ${
                   msg.role === 'user'
-                    ? 'bg-cyan-950/20 border-cyan-500/30 text-slate-100'
-                    : 'bg-[#0E131F] border-[#1F293D] text-slate-200'
+                    ? 'bg-gradient-to-br from-cyan-950/40 via-[#0E1B33]/60 to-blue-950/30 border-cyan-500/30 text-slate-100 rounded-tr-sm'
+                    : 'bg-[#0D1221]/80 backdrop-blur-md border-[#1F2B45] text-slate-200 rounded-tl-sm'
                 }`}
               >
                 <div className="whitespace-pre-wrap">{msg.content}</div>
                 {msg.role === 'assistant' && (
                   <button
                     onClick={() => handleCopy(msg.content, idx)}
-                    className="absolute top-2 right-2 p-1.5 rounded bg-[#141B2D] text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity hover:text-white"
+                    className="absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-[#141B2D]/80 border border-[#232F48] text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity hover:text-white hover:bg-[#1E293B]"
+                    title="Copy response"
                   >
-                    {copiedIndex === idx ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                    {copiedIndex === idx ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   </button>
                 )}
               </div>
             </div>
           ))}
 
+          {/* User Request Requirement: Spinning Robot Icon instead of generic loader */}
           {isLoading && (
-            <div className="flex items-start space-x-3">
-              <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
-                <Bot className="w-4 h-4 animate-spin" />
+            <div className="flex items-start space-x-3.5 animate-fadeIn">
+              <div className="p-2.5 rounded-xl bg-gradient-to-br from-emerald-500/20 via-cyan-500/20 to-blue-500/20 border border-cyan-500/40 text-cyan-300 shadow-lg shadow-cyan-500/15">
+                <Bot className="w-5 h-5 text-cyan-400 animate-spin" />
               </div>
-              <div className="p-4 rounded-xl bg-[#0E131F] border border-[#1F293D] text-xs text-slate-400 flex items-center space-x-2">
-                <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-                <span>Generating response with fine-tuned adapter...</span>
+              <div className="p-4 rounded-2xl rounded-tl-sm bg-[#0D1221]/90 backdrop-blur-md border border-cyan-500/30 text-xs text-slate-300 flex items-center space-x-3 shadow-md shadow-cyan-500/5">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-500"></span>
+                </span>
+                <span className="font-mono text-cyan-300 font-medium">Generating response with fine-tuned adapter...</span>
               </div>
             </div>
           )}
         </div>
 
-        {/* Input Bar */}
-        <form onSubmit={handleSubmit} className="p-4 border-t border-[#1F293D] bg-[#0E131F] flex space-x-3">
-          <input
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Type a cybersecurity query (e.g. 'How does AS-REP roasting work?' or 'Scan ports on 127.0.0.1')..."
-            className="flex-1 bg-[#141B2D] border border-[#1F293D] rounded-lg px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50"
-          />
-          <button
-            type="submit"
-            disabled={isLoading || !input.trim()}
-            className="px-5 py-2.5 rounded-lg bg-cyan-500 text-slate-950 font-semibold text-sm hover:bg-cyan-400 disabled:opacity-50 flex items-center space-x-2"
-          >
-            <span>Send</span>
-            <Send className="w-4 h-4" />
-          </button>
-        </form>
+        {/* Input Bar with Floating Glass Design */}
+        <div className="p-4 border-t border-[#1B2438]/80 bg-[#090D1A]/90 backdrop-blur-lg">
+          <form onSubmit={handleSubmit} className="flex space-x-3 max-w-5xl mx-auto">
+            <div className="relative flex-1">
+              <input
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Ask about vulnerabilities, Active Directory attacks, or OWASP Juice Shop..."
+                disabled={isLoading}
+                className="w-full bg-[#101628]/80 border border-[#232F48] rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/30 transition-all shadow-inner disabled:opacity-50"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={isLoading || !input.trim()}
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/35 flex items-center space-x-2"
+            >
+              {isLoading ? (
+                <>
+                  <Bot className="w-4 h-4 animate-spin text-slate-950" />
+                  <span>Thinking...</span>
+                </>
+              ) : (
+                <>
+                  <span>Send</span>
+                  <Send className="w-4 h-4" />
+                </>
+              )}
+            </button>
+          </form>
+        </div>
       </div>
 
-      {/* Right Inspector Drawer */}
-      <div className="w-80 border-l border-[#1F293D] bg-[#0E131F] flex flex-col justify-between p-4 overflow-y-auto">
+      {/* Right Inspector Drawer with Clean Enterprise Layout */}
+      <div className="w-80 border-l border-[#1B2438]/80 bg-[#090D1A]/95 backdrop-blur-xl flex flex-col justify-between p-5 overflow-y-auto shadow-2xl">
         <div className="space-y-6">
           {/* Registered Tools Drawer */}
           <div>
-            <h3 className="text-xs uppercase font-bold text-slate-400 tracking-wider flex items-center space-x-2">
+            <h3 className="text-[11px] uppercase font-bold text-slate-400 tracking-wider flex items-center space-x-2 font-mono">
               <Terminal className="w-3.5 h-3.5 text-cyan-400" />
               <span>Registered Tools</span>
             </h3>
-            <div className="mt-3 p-3 rounded-lg bg-[#141B2D] border border-[#1F293D] text-xs space-y-2 font-mono">
-              <div className="flex items-center space-x-2 text-cyan-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                <span>nmap_port_scan</span>
+            <div className="mt-3 p-3.5 rounded-xl bg-[#0F1424] border border-[#1E293B] text-xs space-y-2.5 font-mono shadow-inner">
+              <div className="flex items-center space-x-2.5 text-slate-300">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400/50"></span>
+                <span className="text-cyan-300 font-semibold">nmap_port_scan</span>
               </div>
-              <div className="flex items-center space-x-2 text-cyan-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                <span>http_request_juice_shop</span>
+              <div className="flex items-center space-x-2.5 text-slate-300">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400/50"></span>
+                <span className="text-cyan-300 font-semibold">http_request_juice_shop</span>
               </div>
-              <div className="flex items-center space-x-2 text-cyan-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                <span>get_juice_shop_challenge_status</span>
+              <div className="flex items-center space-x-2.5 text-slate-300">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400/50"></span>
+                <span className="text-cyan-300 font-semibold">get_juice_shop_challenge_status</span>
               </div>
             </div>
           </div>
 
+          {/* Execution Metadata */}
           <div>
-            <h3 className="text-xs uppercase font-bold text-slate-400 tracking-wider flex items-center space-x-2">
+            <h3 className="text-[11px] uppercase font-bold text-slate-400 tracking-wider flex items-center space-x-2 font-mono">
               <Layers className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Execution Metadata</span>
+              <span>Execution Telemetry</span>
             </h3>
-            <div className="mt-3 p-3 rounded-lg bg-[#141B2D] border border-[#1F293D] text-xs space-y-2">
-              <div className="flex justify-between">
-                <span className="text-slate-400">Detected Intent:</span>
-                <span className="text-slate-200 font-mono">{lastIntent || 'None'}</span>
+            <div className="mt-3 p-3.5 rounded-xl bg-[#0F1424] border border-[#1E293B] text-xs space-y-2.5 shadow-inner">
+              <div className="flex justify-between items-center">
+                <span className="text-slate-400">Detected Intent</span>
+                <span className="text-cyan-300 font-mono font-medium px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/20">
+                  {lastIntent || 'None'}
+                </span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Inference Latency:</span>
+              <div className="flex justify-between items-center">
+                <span className="text-slate-400">Inference Latency</span>
                 <span className="text-slate-200 font-mono">
                   {lastLatency ? `${lastLatency.inference} ms` : '-'}
                 </span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Retrieval Latency:</span>
+              <div className="flex justify-between items-center">
+                <span className="text-slate-400">Retrieval Latency</span>
                 <span className="text-slate-200 font-mono">
                   {lastLatency ? `${lastLatency.retrieval} ms` : '-'}
                 </span>
@@ -206,24 +240,25 @@ export const AgentConsolePage: React.FC = () => {
             </div>
           </div>
 
+          {/* Retrieved Security Context */}
           <div>
-            <h3 className="text-xs uppercase font-bold text-slate-400 tracking-wider flex items-center space-x-2">
+            <h3 className="text-[11px] uppercase font-bold text-slate-400 tracking-wider flex items-center space-x-2 font-mono">
               <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
               <span>Retrieved Security Context</span>
             </h3>
             {references.length === 0 ? (
-              <div className="mt-3 p-4 rounded-lg bg-[#141B2D]/40 border border-[#1F293D] text-xs text-slate-500 text-center">
+              <div className="mt-3 p-4 rounded-xl bg-[#0F1424]/60 border border-[#1E293B] text-xs text-slate-400 text-center leading-relaxed">
                 No external context injected (intent gating suppressed distractor tokens).
               </div>
             ) : (
-              <div className="mt-3 space-y-2">
+              <div className="mt-3 space-y-2.5">
                 {references.map((ref) => (
-                  <div key={ref.chunk_id} className="p-3 rounded-lg bg-[#141B2D] border border-[#1F293D] text-xs space-y-1">
+                  <div key={ref.chunk_id} className="p-3.5 rounded-xl bg-[#0F1424] border border-[#1E293B] text-xs space-y-1.5 shadow-md">
                     <div className="flex items-center justify-between text-cyan-400 font-mono text-[10px]">
-                      <span>[{ref.chunk_id}]</span>
-                      <span>Score: {ref.score}</span>
+                      <span className="font-semibold">[{ref.chunk_id}]</span>
+                      <span className="bg-cyan-500/10 px-1.5 py-0.5 rounded border border-cyan-500/20">Score: {ref.score}</span>
                     </div>
-                    <div className="text-slate-300 line-clamp-3">{ref.content}</div>
+                    <div className="text-slate-300 line-clamp-4 leading-relaxed">{ref.content}</div>
                   </div>
                 ))}
               </div>
@@ -231,9 +266,10 @@ export const AgentConsolePage: React.FC = () => {
           </div>
         </div>
 
-        <div className="pt-4 border-t border-[#1F293D] text-[11px] text-slate-500 flex items-center justify-between font-mono">
-          <span>Qwen3-0.6B • LoRA r8</span>
-          <span>BF16 SDPA</span>
+        {/* Footer Specification */}
+        <div className="pt-4 border-t border-[#1B2438] text-[11px] text-slate-400 flex items-center justify-between font-mono">
+          <span className="text-cyan-400/80 font-medium">Qwen3-0.6B • LoRA r8</span>
+          <span className="bg-[#141B2D] px-2 py-0.5 rounded border border-[#232F48] text-slate-300">BF16 SDPA</span>
         </div>
       </div>
     </div>

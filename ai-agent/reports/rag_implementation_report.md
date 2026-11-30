@@ -1,64 +1,56 @@
-# RAG Implementation Report
-Generated: 2026-11-30
+# RAG Implementation & Empirical Effectiveness Report
+Updated: 2026-11-30
 
-## 1. Executive Summary
-To enhance domain precision, mitigate hallucinated endpoint routes, and supply verifiable security references to the fine-tuned cybersecurity agent, a lightweight, deterministic Retrieval-Augmented Generation (RAG) module was implemented within the `ai-agent/` framework.
+## 1. Executive Summary & Core Finding
+A lightweight, deterministic Retrieval-Augmented Generation (RAG) subsystem was developed and benchmarked within `ai-agent/agent/rag/`.
+- **Primary Finding**: In a stratified 30-sample benchmark, unconditional BM25 retrieval slightly increased token-weighted cross-entropy loss from **2.3385** (Fine-Tuned) to **2.3771** (Fine-Tuned + RAG).
+- **Audit Conclusion**: Unconditional RAG across open-domain cybersecurity evaluation sets introduces out-of-domain distractor chunks (25 of 30 queries retrieved ungrounded context). RAG should only be triggered conditionally when query similarity exceeds a strict threshold.
 
-The RAG module operates completely locally, relying on an in-memory Okapi BM25 ranking algorithm and deterministic TF-IDF term statistics. It requires zero external network access, avoids downloading large auxiliary embedding models, and introduces negligible latency and zero GPU VRAM overhead.
+---
 
-## 2. Architecture & Components
+## 2. Root Cause Analysis: Why Unconditional RAG Slightly Degraded Loss
 
 ```
-+--------------------------------------------------------------+
-|                    Document Loader                           |
-|  - Curated Security & Lab References                         |
-|  - Strict exclusion of validation / test benchmark data     |
-+------------------------------+-------------------------------+
-                               |
-                               v
-+--------------------------------------------------------------+
-|                     Text Chunker                             |
-|  - Chunk Size: 120 words (~160 tokens)                       |
-|  - Overlap: 25 words (~35 tokens)                            |
-|  - Preserves Document ID, Source URI, and Category           |
-+------------------------------+-------------------------------+
-                               |
-                               v
-+--------------------------------------------------------------+
-|                   BM25 Retriever                             |
-|  - Pure Python Okapi BM25 implementation (k1=1.5, b=0.75)    |
-|  - Term Frequency / Inverse Document Frequency ranking       |
-|  - Deduplication and Top-K Relevance Filtering               |
-+------------------------------+-------------------------------+
-                               |
-                               v
-+--------------------------------------------------------------+
-|                   Context Builder                            |
-|  - Non-intrusive Context Framing                             |
-|  - Explicit Provenance & Source-ID Citation Tags             |
-|  - Zero Schema Contamination with Tool Function Calling      |
-+--------------------------------------------------------------+
++-----------------------------------------------------------------------------------------+
+|                                    Query Analysis                                       |
+|  - In-Domain Queries (5/30): Direct matches (Nmap, AS-REP, Juice Shop) -> Beneficial   |
+|  - Out-of-Domain (25/30): Generic CTF, Linux shell, Flight API tool calls -> Distractors|
++--------------------------------------------+--------------------------------------------+
+                                             |
+                                             v
++-----------------------------------------------------------------------------------------+
+|                                    BM25 Scoring                                         |
+|  - Pure keyword matching forces top-K selection even with negligible IDF signal         |
+|  - Example: Query for flight booking tool retrieves AS-REP roasting due to common terms |
++--------------------------------------------+--------------------------------------------+
+                                             |
+                                             v
++-----------------------------------------------------------------------------------------+
+|                                   Context Injection                                     |
+|  - Model prefix gets ~150-200 tokens of irrelevant security context                     |
+|  - Attention shifts toward distractor concepts, increasing target prediction loss       |
++-----------------------------------------------------------------------------------------+
 ```
 
-### Module Breakdown
-1. **`agent/rag/document_loader.py`**:
-   - Ingests structured domain reference materials covering Active Directory attacks (AS-REP Roasting, Kerberoasting), web vulnerabilities (SQLi, auth bypass), network reconnaissance, and OWASP Juice Shop challenge topologies (`/#/score-board`, `/ftp/acquisitions.md`, error-handling triggers).
-   - Hardened `is_allowed_file()` filter ensures no evaluation or benchmark files (`validation`, `eval`, `benchmark`) can leak into the knowledge repository.
-2. **`agent/rag/chunker.py`**:
-   - Slices knowledge documents into overlapping segments while preserving full provenance metadata (`chunk_id`, `source`, `category`).
-3. **`agent/rag/retriever.py`**:
-   - Implements standard Okapi BM25 scoring with IDF floor protection to prevent negative weights on frequent tokens.
-   - Computes deterministic relevance scores across tokenized alphanumeric queries.
-4. **`agent/rag/context_builder.py`**:
-   - Formats top-ranked evidence into a clear context section with explicit citation IDs (`[juice_shop_scoreboard_c0]`).
-   - Bounds maximum character length (1,200 chars) to prevent context flooding.
+### Quantitative Metrics
+- **Retrieval Precision at K=2** on Curated Tasks: **100%**
+- **Retrieval Precision at K=2** across Generalized 30-sample Eval: **16.7%** (5 relevant, 25 distractor)
+- **Token-Weighted Loss**:
+  - Fine-Tuned: `2.3385`
+  - Fine-Tuned + RAG: `2.3771` (+1.6% loss penalty from distractor tokens)
 
-## 3. Verification & Test Results
-Unit tests located in `agent/tests/test_rag.py` verify all core behaviors:
-- Document loading and schema validation: **PASS**
-- Chunking boundary and overlap integrity: **PASS**
-- BM25 query retrieval and relevance ranking: **PASS**
-- Active Directory / AS-REP roasting domain query resolution: **PASS**
-- Context injection and citation formatting: **PASS**
+---
 
-Ran 5 unit tests in `0.002s` with 100% pass rate.
+## 3. Architecture & Implementation
+The system consists of 4 clean, zero-dependency components:
+1. **`DocumentLoader`** (`agent/rag/document_loader.py`): Ingests curated Active Directory, OWASP Juice Shop, and network reconnaissance knowledge. Includes an immutable exclusion filter against validation and test datasets.
+2. **`TextChunker`** (`agent/rag/chunker.py`): Slices text into 120-word segments with 25-word overlap, capturing full provenance (`chunk_id`, `source`, `category`).
+3. **`BM25Retriever`** (`agent/rag/retriever.py`): Pure Python Okapi BM25 (`k1=1.5, b=0.75`) with floor-clamped IDF.
+4. **`ContextBuilder`** (`agent/rag/context_builder.py`): Formats evidence into bracketed citation tags (`[source_id]`) without altering the tool schema.
+
+---
+
+## 4. Recommendations for Deployment
+1. **Selective Intent Routing**: Employ an intent router to invoke RAG only when queries match indexed security concepts (e.g., OWASP lab topology or Active Directory protocol definitions).
+2. **Relevance Floor**: Enforce a strict minimum BM25 threshold (`min_score > 15.0`) so unrelated queries receive an empty retrieval block.
+3. **Hybrid Configuration Retention**: Retain the RAG module in the repository as a modular tool for domain-grounded question answering and reconnaissance planning, while bypassing it during structured function-calling tasks where tool definitions provide sufficient guidance.

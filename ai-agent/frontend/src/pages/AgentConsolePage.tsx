@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { Send, Bot, User, BookOpen, Layers, Terminal, Sparkles, Copy, Check, Shield, Cpu, RefreshCw, Loader2 } from 'lucide-react';
 import { sendChatMessage } from '../services/api';
 import { ChatMessage, RetrievedReference } from '../types';
@@ -122,7 +124,15 @@ export const AgentConsolePage: React.FC = () => {
                     : 'bg-[#0D1221]/80 backdrop-blur-md border-[#1F2B45] text-slate-200 rounded-tl-sm'
                 }`}
               >
-                <div className="whitespace-pre-wrap">{msg.content}</div>
+                {msg.role === 'user' ? (
+                  <div className="whitespace-pre-wrap">{msg.content}</div>
+                ) : (
+                  <div className="prose prose-invert prose-sm max-w-none prose-p:my-1 prose-ul:my-1 prose-ol:my-1 prose-li:my-0.5 prose-strong:text-cyan-300 prose-strong:font-bold prose-headings:text-white prose-headings:my-2 prose-code:text-cyan-300 prose-code:bg-[#141B2D] prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none">
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                      {msg.content}
+                    </ReactMarkdown>
+                  </div>
+                )}
                 {msg.role === 'assistant' && (
                   <button
                     onClick={() => handleCopy(msg.content, idx)}

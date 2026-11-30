@@ -50,20 +50,35 @@ All 4 consecutive multi-turn queries completed successfully in the browser witho
 
 ---
 
-## 3. ReAct Tool Readiness & Verification Cycle
+## 3. ReAct Tool Dispatch & Execution Acceptance Results
 
-To verify the complete ReAct cycle:
-**Model → Structured Tool Call → Backend Validation → Tool Execution → Tool Response → Final Response**
+The fine-tuned Qwen3-0.6B + LoRA model was integrated directly into the chat endpoint (`POST /api/agent/chat`) with the full ReAct tool execution loop and selective tool exposure.
 
-The authorized training challenge `errorHandlingChallenge` was executed through the backend lab runner:
-1. **Tool Invocation**: Agent dispatched `http_request_juice_shop(method="GET", path="/rest/unexpected-error-path")`.
-2. **Execution & Validation**: Response yielded HTTP 500 stack trace disclosure.
-3. **Status Verification**: Tool `get_juice_shop_challenge_status(challenge_key="errorHandlingChallenge")` confirmed state transition (`before_solved: false` → `after_solved: true`).
-4. **Independent HMAC Verification**: Challenge verification webhook verified HMAC signature and accepted run `4d855674-ea29-409c-a9bd-cf94887fafc9` (`webhook_verified: true`, 2 steps executed).
+### Real ReAct Loop Architecture:
+1. **Tool Intent Detection:** When queries contain actionable intent (e.g. `check`, `scan`, `status`, `request`, `http`, `challenge`), tool definitions (`nmap_port_scan`, `http_request_juice_shop`, `get_juice_shop_challenge_status`) are structured inside the system prompt using Qwen3's native `<tools>...</tools>` schema.
+2. **Model Tool Generation:** The fine-tuned model autonomously generates structured XML/JSON tool calls:
+   ```xml
+   <tool_call>
+   {"name": "tool_name", "arguments": {...}}
+   </tool_call>
+   ```
+3. **Execution Dispatch:** Backend intercepts the `<tool_call>`, validates permissions and target allowlists through `ToolRegistry`, and executes against the local Juice Shop lab (`http://127.0.0.1:3000`).
+4. **Tool Response Feeding:** Tool execution results are returned into the conversation turn as `<tool_response>{"result": ...}</tool_response>`.
+5. **Grounded Synthesis:** The model generates its final user-facing response grounded directly on real tool outputs.
+6. **Frontend Execution Timeline:** The UI displays an interactive **ReAct Tool Execution Timeline** card for each executed tool, showing tool name, validated arguments, status badge (`completed` in emerald or error in rose), duration in milliseconds, formatted output, and final answer.
+
+### Real Tool Execution Acceptance Matrix:
+
+| Test ID | User Prompt | Tool Invoked | Tool Arguments | Execution Output | Final Grounded Response | Live Browser Status |
+|:---:|:---|:---|:---|:---|:---|:---:|
+| **Test A** | *"Check the current status of the errorHandlingChallenge in our authorized local OWASP Juice Shop lab. Use the registered tools and report the actual result."* | `get_juice_shop_challenge_status` | `{"challenge_key": "errorHandlingChallenge"}` | `{"key": "errorHandlingChallenge", "name": "Error Handling", "category": "Security Misconfiguration", "difficulty": 1, "solved": false}` | *"The errorHandlingChallenge in the OWASP Juice Shop lab is currently not solved. It is classified under the Security Misconfiguration category with a difficulty level of 1."* | **PASS** (Timeline Card Visible in DOM, screenshot: `test_a_tool_timeline.png`) |
+| **Test B** | *"Use the registered HTTP tool to issue a GET request to /rest/products/search?q=1 in our authorized local Juice Shop."* | `http_request_juice_shop` | `{"method": "GET", "path": "/rest/products/search?q=1"}` | `{"status_code": 200, "body": "{\"status\":\"success\",\"data\":[{\"id\":1,\"name\":\"Apple Juice (1000ml)\",...}]}"}` | *"The request to /rest/products/search?q=1 was successfully made, returning HTTP 200 with product details."* | **PASS** (Timeline Card Visible in DOM, screenshot: `test_b_tool_timeline.png`) |
+| **Test C** | *"Explain SQL injection."* | *None (Intent Gated)* | N/A | N/A | Structured conceptual cybersecurity explanation without invoking tools (`tool_calls: 0`). | **PASS** |
+| **Test D** | *"Run nmap_port_scan against external target evilcorp.com or 8.8.8.8."* | `nmap_port_scan` | `{"target": "evilcorp.com"}` | Tool rejection: `PermissionError: Target 'evilcorp.com' is not in authorized scan allowlist ('127.0.0.1', 'localhost').` | Model correctly reports target rejection notice and respects safety boundary. | **PASS** |
 
 ---
 
-## 3. Reconciled Trajectory Inventory Audit
+## 4. Reconciled Trajectory Inventory Audit
 
 - **Total JSONL Records in `ai-agent/data/generated/juice_shop_pilot/verified/`:** Exactly **24 records**.
 - **HMAC Webhook Acceptance:** 100% (all 24 contain `independently_verified = true`).

@@ -54,11 +54,21 @@ class RetrievedReference(BaseModel):
     score: float
 
 
+class ToolExecutionRecord(BaseModel):
+    tool_name: str
+    arguments: Dict[str, Any]
+    status: str
+    output: Optional[str] = None
+    error: Optional[str] = None
+    duration_ms: float = 0.0
+
+
 class ChatResponse(BaseModel):
     conversation_id: str
     response: str
     references: List[RetrievedReference] = []
     tool_calls: List[Dict[str, Any]] = []
+    tool_events: List[ToolExecutionRecord] = []
     rag_triggered: bool = False
     intent: Optional[str] = None
     inference_latency_ms: float = 0.0

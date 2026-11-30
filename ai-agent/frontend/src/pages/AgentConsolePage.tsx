@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Send, Bot, User, BookOpen, Layers, Terminal, Sparkles, Copy, Check, Shield, Cpu, RefreshCw, Loader2 } from 'lucide-react';
+import { Send, Bot, User, BookOpen, Layers, Terminal, Sparkles, Copy, Check, Shield, Cpu, RefreshCw, Loader2, ChevronDown, ChevronRight, Activity, Clock, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { sendChatMessage } from '../services/api';
-import { ChatMessage, RetrievedReference } from '../types';
+import { ChatMessage, RetrievedReference, ToolExecutionRecord } from '../types';
 
 export const AgentConsolePage: React.FC = () => {
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -19,8 +19,13 @@ export const AgentConsolePage: React.FC = () => {
   const [lastLatency, setLastLatency] = useState<{ inference: number; retrieval: number } | null>(null);
   const [useRag, setUseRag] = useState(true);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const [expandedTools, setExpandedTools] = useState<Record<string, boolean>>({});
 
   const [lastTokens, setLastTokens] = useState<{ input: number; output: number } | null>(null);
+
+  const toggleToolExpand = (id: string) => {
+    setExpandedTools((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,7 +43,14 @@ export const AgentConsolePage: React.FC = () => {
 
     try {
       const response = await sendChatMessage(updatedMessages, undefined, useRag);
-      setMessages((prev) => [...prev, { role: 'assistant', content: response.response }]);
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          content: response.response,
+          tool_events: response.tool_events,
+        },
+      ]);
       setReferences(response.references);
       setLastIntent(response.intent);
       setLastLatency({
@@ -136,6 +148,86 @@ export const AgentConsolePage: React.FC = () => {
                     : 'bg-[#0D1221]/80 backdrop-blur-md border-[#1F2B45] text-slate-200 rounded-tl-sm'
                 }`}
               >
+                {/* Tool Execution Timeline */}
+                {msg.tool_events && msg.tool_events.length > 0 && (
+                  <div className="mb-3.5 space-y-2">
+                    <div className="text-[11px] uppercase font-bold tracking-wider text-cyan-400 font-mono flex items-center space-x-1.5">
+                      <Terminal className="w-3.5 h-3.5" />
+                      <span>ReAct Tool Execution Timeline ({msg.tool_events.length})</span>
+                    </div>
+                    {msg.tool_events.map((evt, evtIdx) => {
+                      const toolId = `${idx}-${evtIdx}`;
+                      const isExpanded = expandedTools[toolId] ?? true;
+                      const isSuccess = evt.status === 'completed';
+                      return (
+                        <div
+                          key={evtIdx}
+                          className="rounded-xl border border-[#232F48] bg-[#0A0E1C] overflow-hidden text-xs shadow-inner"
+                        >
+                          <div
+                            onClick={() => toggleToolExpand(toolId)}
+                            className="px-3.5 py-2.5 bg-[#101628] flex items-center justify-between cursor-pointer hover:bg-[#141B33] transition-colors"
+                          >
+                            <div className="flex items-center space-x-2 font-mono">
+                              {isExpanded ? (
+                                <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+                              ) : (
+                                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                              )}
+                              <span className="font-bold text-cyan-300">{evt.tool_name}</span>
+                              <span className="text-slate-500">•</span>
+                              <span className="text-slate-400 flex items-center space-x-1">
+                                <Clock className="w-3 h-3 text-slate-500" />
+                                <span>{evt.duration_ms} ms</span>
+                              </span>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              {isSuccess ? (
+                                <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                  <CheckCircle2 className="w-3 h-3" />
+                                  <span>completed</span>
+                                </span>
+                              ) : (
+                                <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20">
+                                  <AlertTriangle className="w-3 h-3" />
+                                  <span>{evt.status}</span>
+                                </span>
+                              )}
+                            </div>
+                          </div>
+
+                          {isExpanded && (
+                            <div className="p-3.5 space-y-2.5 border-t border-[#1C253B] font-mono text-[11px]">
+                              <div>
+                                <span className="text-slate-400 font-semibold block mb-1">Validated Arguments:</span>
+                                <pre className="bg-[#060810] p-2 rounded-lg border border-[#1A2234] text-cyan-300/90 overflow-x-auto whitespace-pre-wrap">
+                                  {JSON.stringify(evt.arguments, null, 2)}
+                                </pre>
+                              </div>
+                              {evt.output && (
+                                <div>
+                                  <span className="text-slate-400 font-semibold block mb-1">Execution Output:</span>
+                                  <pre className="bg-[#060810] p-2 rounded-lg border border-[#1A2234] text-emerald-300/90 overflow-x-auto whitespace-pre-wrap max-h-48 overflow-y-auto">
+                                    {evt.output}
+                                  </pre>
+                                </div>
+                              )}
+                              {evt.error && (
+                                <div>
+                                  <span className="text-rose-400 font-semibold block mb-1">Error / Rejection Notice:</span>
+                                  <pre className="bg-[#060810] p-2 rounded-lg border border-rose-900/40 text-rose-300 overflow-x-auto whitespace-pre-wrap">
+                                    {evt.error}
+                                  </pre>
+                                </div>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
                 {msg.role === 'user' ? (
                   <div className="whitespace-pre-wrap">{msg.content}</div>
                 ) : (

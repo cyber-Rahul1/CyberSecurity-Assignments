@@ -32,6 +32,16 @@ export interface RetrievedReference {
 export interface ChatMessage {
   role: 'user' | 'assistant' | 'system';
   content: string;
+  tool_events?: ToolExecutionRecord[];
+}
+
+export interface ToolExecutionRecord {
+  tool_name: string;
+  arguments: Record<string, any>;
+  status: string;
+  output?: string;
+  error?: string;
+  duration_ms: number;
 }
 
 export interface ChatResponse {
@@ -39,6 +49,7 @@ export interface ChatResponse {
   response: string;
   references: RetrievedReference[];
   tool_calls: any[];
+  tool_events?: ToolExecutionRecord[];
   rag_triggered: boolean;
   intent: string | null;
   inference_latency_ms: number;

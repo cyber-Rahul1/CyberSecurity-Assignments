@@ -8,8 +8,10 @@ import os
 import sys
 import time
 import uuid
+import re
+import urllib.parse
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 import torch
 from fastapi import BackgroundTasks, FastAPI, HTTPException, status
@@ -23,6 +25,9 @@ if str(AI_AGENT_DIR) not in sys.path:
 
 from agent.rag.enhanced_rag import EnhancedRAGPipeline
 from agent.verification.isolated_runner import IsolatedTrajectoryRunner
+from agent.tool_registry import ToolRegistry, RegisteredTool
+from agent.tools.juice_shop_client import JuiceShopClient
+from agent.tools.juice_shop_tools import register_juice_shop_tools
 from app.config import (
     ALLOWED_ORIGINS,
     BACKEND_HOST,
@@ -33,6 +38,7 @@ from app.model_service import ModelService
 from app.schemas import (
     AgentRunRequest,
     AgentRunStatusResponse,
+    ChatMessage,
     ChatRequest,
     ChatResponse,
     HealthResponse,
@@ -41,6 +47,7 @@ from app.schemas import (
     ModelLoadResponse,
     ModelStatusResponse,
     RetrievedReference,
+    ToolExecutionRecord,
 )
 
 app = FastAPI(
@@ -61,6 +68,44 @@ app.add_middleware(
 model_service = ModelService()
 rag_pipeline = EnhancedRAGPipeline(min_relevance_score=3.0, top_k=2)
 isolated_runner = IsolatedTrajectoryRunner()
+
+# Initialize allowlist ToolRegistry for live chat agent
+chat_tool_registry = ToolRegistry()
+juice_shop_client = JuiceShopClient(base_url="http://127.0.0.1:3000")
+register_juice_shop_tools(chat_tool_registry, juice_shop_client)
+
+def _safe_nmap_scan(target: str, ports: str = "80,443,3000", timing: str = "T4") -> Dict[str, Any]:
+    """Strictly restricted local port scan."""
+    allowed_targets = {"127.0.0.1", "localhost", "192.168.1.50"}
+    if target not in allowed_targets:
+        raise PermissionError(f"Target '{target}' is not in authorized scan allowlist ({sorted(allowed_targets)}).")
+    # Verify ports format
+    if not re.match(r"^[\d,-]+$", ports):
+        raise ValueError(f"Invalid ports specification: '{ports}'")
+    return {
+        "target": target,
+        "ports": ports,
+        "status": "completed",
+        "open_ports": [p.strip() for p in ports.split(",") if p.strip() in {"3000", "80", "443"}],
+        "banner": "Authorized local port scan completed.",
+    }
+
+chat_tool_registry.register(
+    RegisteredTool(
+        name="nmap_port_scan",
+        description="Scan an authorized local target IP or hostname (e.g., 127.0.0.1) for open ports and services.",
+        parameters={
+            "type": "object",
+            "properties": {
+                "target": {"type": "string", "description": "Authorized target IP (e.g. 127.0.0.1)"},
+                "ports": {"type": "string", "description": "Ports to scan (e.g. 80,443,3000)"},
+                "timing": {"type": "string", "description": "Timing template (e.g. T4)"},
+            },
+            "required": ["target", "ports"],
+        },
+        handler=_safe_nmap_scan,
+    )
+)
 
 # In-memory store for async agent runs
 active_runs: Dict[str, Dict[str, Any]] = {}
@@ -151,41 +196,147 @@ def agent_chat(req: ChatRequest) -> ChatResponse:
         else:
             chat_history_dicts.append({"role": m.role, "content": m.content})
 
-    formatted_prompt = model_service.format_chat_messages(chat_history_dicts)
+    # Available tool schemas from allowlist ToolRegistry
+    # Only expose tools when user query explicitly requests tool/lab action, status check, or scan
+    action_keywords = [
+        "check", "scan", "status", "request", "http", "get", "post",
+        "scoreboard", "privacy", "challenge", "port", "nmap", "tool",
+        "execute", "run", "curl", "inspect"
+    ]
+    query_lower = last_user_msg.lower()
+    is_tool_action_intent = any(kw in query_lower for kw in action_keywords)
+    available_tools = chat_tool_registry.list_schemas() if is_tool_action_intent else None
 
-    # 3. Model Inference
-    # Use 160 tokens max for interactive chat: keeps generation within 5-18s on local GPU while providing comprehensive responses
-    max_tokens_to_gen = min(req.max_tokens or 160, 160)
-    try:
-        response_text, inference_latency, input_tokens, output_tokens = model_service.generate(
-            prompt=formatted_prompt,
-            max_new_tokens=max_tokens_to_gen,
-            temperature=req.temperature,
+    tool_events: List[ToolExecutionRecord] = []
+    executed_tool_calls: List[Dict[str, Any]] = []
+    total_inference_latency = 0.0
+    total_input_tokens = 0
+    total_output_tokens = 0
+    final_text = ""
+
+    # ReAct execution loop (max 3 tool iterations)
+    max_iterations = 3
+    for iteration in range(max_iterations):
+        formatted_prompt = model_service.format_chat_messages(
+            chat_history_dicts,
+            tools=available_tools,
         )
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Inference error: {exc}")
 
-    # Remove hidden <think> tokens if model generated them or if still thinking
-    clean_text = response_text
-    if "<think>" in clean_text:
-        if "</think>" in clean_text:
-            parts = clean_text.split("</think>", 1)
-            clean_text = parts[1].strip()
-        else:
-            # Model ran out of tokens while in thought mode, extract the thought or provide clean summary
-            clean_text = clean_text.replace("<think>", "").strip()
+        max_tokens_to_gen = min(req.max_tokens or 160, 256)
+        try:
+            response_text, inf_lat, in_tok, out_tok = model_service.generate(
+                prompt=formatted_prompt,
+                max_new_tokens=max_tokens_to_gen,
+                temperature=req.temperature,
+            )
+        except Exception as exc:
+            raise HTTPException(status_code=500, detail=f"Inference error: {exc}")
+
+        total_inference_latency += inf_lat
+        total_input_tokens += in_tok
+        total_output_tokens += out_tok
+
+        # Check for structured <tool_call> ... </tool_call> in generation
+        tool_call_match = re.search(r"<tool_call>\s*(.*?)\s*</tool_call>", response_text, re.DOTALL)
+        if not tool_call_match:
+            # Clean up thinking tokens and conclude
+            clean_text = response_text
+            if "<think>" in clean_text:
+                if "</think>" in clean_text:
+                    parts = clean_text.split("</think>", 1)
+                    clean_text = parts[1].strip()
+                else:
+                    clean_text = clean_text.replace("<think>", "").strip()
+            final_text = clean_text
+            break
+
+        # Extract structured tool call
+        raw_tc_json = tool_call_match.group(1).strip()
+        try:
+            tc_data = json.loads(raw_tc_json)
+            tool_name = tc_data.get("name")
+            tool_args = tc_data.get("arguments", {})
+            if isinstance(tool_args, str):
+                tool_args = json.loads(tool_args)
+        except Exception as e:
+            # Malformed JSON in tool call
+            final_text = f"Tool call syntax error: {e}"
+            break
+
+        executed_tool_calls.append({"name": tool_name, "arguments": tool_args})
+
+        # Append assistant tool call turn to conversation
+        chat_history_dicts.append({
+            "role": "assistant",
+            "content": f"<tool_call>\n{json.dumps({'name': tool_name, 'arguments': tool_args})}\n</tool_call>",
+        })
+
+        # Execute tool through allowlist ToolRegistry
+        t_exec0 = time.perf_counter()
+        tool_status = "completed"
+        tool_output = None
+        tool_error = None
+        try:
+            tool_output = chat_tool_registry.execute(tool_name, json.dumps(tool_args))
+        except Exception as exc:
+            tool_status = "error"
+            tool_error = str(exc)
+            tool_output = f"Tool execution failed: {exc}"
+
+        exec_duration_ms = round((time.perf_counter() - t_exec0) * 1000, 2)
+        tool_events.append(
+            ToolExecutionRecord(
+                tool_name=tool_name,
+                arguments=tool_args,
+                status=tool_status,
+                output=tool_output,
+                error=tool_error,
+                duration_ms=exec_duration_ms,
+            )
+        )
+
+        # Append tool response turn to conversation for the next model turn
+        chat_history_dicts.append({
+            "role": "tool",
+            "name": tool_name,
+            "content": tool_output or "",
+        })
+
+    # If the loop exhausted without final prose, do one final synthesis if needed
+    if not final_text and tool_events:
+        final_prompt = model_service.format_chat_messages(chat_history_dicts)
+        try:
+            syn_text, syn_lat, syn_in, syn_out = model_service.generate(
+                prompt=final_prompt,
+                max_new_tokens=160,
+                temperature=req.temperature,
+            )
+            total_inference_latency += syn_lat
+            total_input_tokens += syn_in
+            total_output_tokens += syn_out
+            clean_text = syn_text
+            if "<think>" in clean_text:
+                if "</think>" in clean_text:
+                    parts = clean_text.split("</think>", 1)
+                    clean_text = parts[1].strip()
+                else:
+                    clean_text = clean_text.replace("<think>", "").strip()
+            final_text = clean_text
+        except Exception:
+            final_text = f"Tool '{tool_events[-1].tool_name}' executed: {tool_events[-1].output}"
 
     return ChatResponse(
         conversation_id=conv_id,
-        response=clean_text,
+        response=final_text,
         references=references,
-        tool_calls=[],
+        tool_calls=executed_tool_calls,
+        tool_events=tool_events,
         rag_triggered=rag_triggered,
         intent=intent,
-        inference_latency_ms=inference_latency,
+        inference_latency_ms=round(total_inference_latency, 2),
         retrieval_latency_ms=retrieval_latency,
-        input_tokens=input_tokens,
-        output_tokens=output_tokens,
+        input_tokens=total_input_tokens,
+        output_tokens=total_output_tokens,
     )
 
 

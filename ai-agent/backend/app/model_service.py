@@ -88,8 +88,13 @@ class ModelService:
 
             return {"status": "loaded", "device": self.device, "sha256": digest}
 
-    def format_chat_messages(self, messages: List[Dict[str, str]], system_prompt: Optional[str] = None) -> str:
-        """Format dialogue using the Qwen3 tokenizer chat template."""
+    def format_chat_messages(
+        self,
+        messages: List[Dict[str, Any]],
+        system_prompt: Optional[str] = None,
+        tools: Optional[List[Dict[str, Any]]] = None,
+    ) -> str:
+        """Format dialogue using the Qwen3 tokenizer chat template with optional tools."""
         if not self.is_loaded or self.tokenizer is None:
             self.load_model()
 
@@ -103,11 +108,17 @@ class ModelService:
             })
 
         for m in messages:
-            formatted_msgs.append({"role": m["role"], "content": m["content"]})
+            msg_dict = {"role": m["role"], "content": m.get("content") or ""}
+            if "tool_calls" in m and m["tool_calls"]:
+                msg_dict["tool_calls"] = m["tool_calls"]
+            if "name" in m and m["name"]:
+                msg_dict["name"] = m["name"]
+            formatted_msgs.append(msg_dict)
 
         try:
             return self.tokenizer.apply_chat_template(
                 formatted_msgs,
+                tools=tools,
                 tokenize=False,
                 add_generation_prompt=True,
             )
@@ -115,7 +126,7 @@ class ModelService:
             # Fallback format if template fails
             text = ""
             for m in formatted_msgs:
-                text += f"<|im_start|>{m['role']}\n{m['content']}<|im_end|>\n"
+                text += f"<|im_start|>{m['role']}\n{m.get('content') or ''}<|im_end|>\n"
             text += "<|im_start|>assistant\n"
             return text
 
